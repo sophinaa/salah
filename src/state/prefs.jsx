@@ -61,7 +61,7 @@ export function PrefsProvider({ children }) {
     root.dataset.text = prefs.textSize;
     root.dataset.motion = prefs.reduceMotion ? 'reduce' : 'auto';
     root.style.setProperty('--ar-scale', AR_SCALE[prefs.arabicSize] ?? 1.2);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#1d2b33' : '#FDF3E3');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#1d120e' : '#F8F0DC');
   }, [prefs.theme, prefs.textSize, prefs.reduceMotion, prefs.arabicSize, systemDark]);
 
   const update = useCallback(

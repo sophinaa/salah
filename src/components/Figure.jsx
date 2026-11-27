@@ -10,7 +10,8 @@ import { useReducedMotion } from '../hooks.js';
 
 // Joints: head [x, y, r], S shoulder, H hip, K knee, A ankle, T toe, E elbow, W wrist/hand.
 const STAND = { head: [101, 40, 13], S: [100, 62], H: [100, 112], K: [100, 141], A: [100, 170], T: [115, 170] };
-const IFTIRASH = { head: [94, 80, 13], S: [92, 100], H: [90, 152], K: [128, 166], A: [80, 170], T: [78, 153], E: [102, 132], W: [124, 158] };
+// Sitting: the shin rests on the floor and rises to a raised heel; the upright foot runs down to toes bent on the floor.
+const IFTIRASH = { head: [94, 80, 13], S: [92, 100], H: [90, 152], K: [128, 167], A: [76, 160], T: [82, 170], E: [102, 132], W: [124, 158] };
 
 const ARROW_RIGHT = [
   { d: 'M136 104 L176 104' },
@@ -32,16 +33,18 @@ export const POSES = {
   qiblah: { label: 'Standing, facing the direction of the qiblah', j: { ...STAND, E: [103, 87], W: [105, 110] }, accents: ARROW_RIGHT },
   ruku: {
     label: 'Bowing in ruku‘: back straight and level, hands on the knees',
-    j: { head: [150, 112, 13], S: [131, 111], H: [78, 111], K: [78, 141], A: [78, 170], T: [93, 170], E: [107, 127], W: [84, 141] },
+    // Legs straight, weight over the feet; foot flat on the floor with toes towards the qiblah, as in standing.
+    j: { head: [150, 111, 13], S: [131, 110], H: [80, 110], K: [83, 140], A: [86, 170], T: [102, 170], E: [108, 126], W: [86, 140] },
   },
   sujud: {
     label: 'Prostrating in sujud: forehead, nose, hands, knees and toes on the ground, elbows raised',
-    j: { head: [154, 158, 12], S: [138, 149], H: [96, 124], K: [104, 169], A: [60, 170], T: [56, 159], E: [127, 162], W: [146, 170] },
+    // Knees on the floor; shin lifts to a raised heel; foot runs down to the toes, which rest on the ground.
+    j: { head: [154, 158, 12], S: [138, 149], H: [96, 124], K: [103, 167], A: [62, 160], T: [72, 170], E: [127, 162], W: [146, 170] },
   },
   iftirash: { label: 'Sitting in iftirash: sitting on the left foot with the right foot upright', j: IFTIRASH },
   tawarruk: {
     label: 'Sitting in tawarruk: seated on the left hip, left foot coming out beneath the right shin, right foot upright',
-    j: { head: [92, 94, 13], S: [90, 114], H: [88, 165], K: [130, 165], A: [96, 170], T: [93, 155], E: [102, 144], W: [124, 161] },
+    j: { head: [92, 94, 13], S: [90, 114], H: [88, 165], K: [130, 166], A: [100, 160], T: [106, 170], E: [102, 144], W: [124, 161] },
     accents: [{ d: 'M130 171 L150 171', w: 7 }],
   },
   taslim: { label: 'Seated, turning the head to the right and then to the left for the salam', j: IFTIRASH, accents: HEAD_TURN },

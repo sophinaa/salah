@@ -1,45 +1,49 @@
 /* ==========================================================================
    Pray With Understanding — styles
-   Palette: Navajo White #FBE1B5 · Limed Spruce #2E434F · Faded Orange #F89254
-            Asparagus #8DA249 · Regent Blue #759CA9
-   The raw orange, green and blue are too light for text on a pale background,
-   so they are used for decoration; text uses the deeper shades below
-   (all text pairs meet WCAG AA 4.5:1 in both themes).
-   Token names (--olive, --gold, --sage) are kept from the first palette and
-   now hold the colours noted beside them.
+   Palette ("The color archive", Autumn 2026):
+     Transparent Yellow #F3E5C2 · Java Brown #1D120E · Sceptre Red #490B0C
+     Potting Soil #462E24 · Cerulean Blue #A4BCD4
+   The browns and Sceptre Red are used as text directly (11–16:1 on cream).
+   Cerulean is too pale for text on cream (1.7:1), so in the light theme it is
+   decorative and links use a deeper cerulean (5.6:1). All text pairs meet
+   WCAG AA (4.5:1) in both themes.
+   Token names (--olive, --gold, --sage …) are kept from earlier palettes; the
+   comments say which colour each now holds.
    ========================================================================== */
 
 :root {
-  --bg: #fdf3e3;            /* light Navajo White */
-  --surface: #fffaf2;
-  --surface-2: #fbe1b5;     /* Navajo White */
-  --sage: #e3eacb;          /* light Asparagus */
-  --sage-deep: #8da249;     /* Asparagus */
-  --olive: #2e434f;         /* Limed Spruce */
-  --gold: #f89254;          /* Faded Orange (decorative) */
-  --gold-text: #9a4512;     /* deep orange for small text */
-  --regent: #759ca9;        /* Regent Blue (decorative) */
-  --focus: #b8551b;
-  --wrong: #a8402f;
-  --text: #2e434f;
-  --heading: #22343e;
-  --muted: #52626b;
-  --line: rgba(46, 67, 79, 0.16);
-  --line-strong: rgba(46, 67, 79, 0.32);
-  --primary: #2e434f;
-  --primary-hover: #22333c;
-  --on-primary: #fdf3e3;
-  --link: #2e434f;
-  --fig: #2e434f;
-  --fig-soft: #d6e3e8;      /* light Regent Blue */
-  --mat: #a9c3cc;           /* soft Regent Blue */
-  --badge-bg: #fde3d2;
-  --badge-text: #7a3510;
-  --badge-line: #f7b98f;
-  --ok-bg: #e6edcf;
-  --backdrop: rgba(20, 32, 38, 0.55);
-  --shadow: 0 1px 2px rgba(46, 67, 79, 0.06), 0 10px 30px -16px rgba(46, 67, 79, 0.28);
-  --shadow-lift: 0 2px 4px rgba(46, 67, 79, 0.07), 0 18px 40px -18px rgba(46, 67, 79, 0.36);
+  --bg: #f8f0dc;            /* light Transparent Yellow */
+  --surface: #fcf8ee;
+  --surface-2: #f3e5c2;     /* Transparent Yellow */
+  --sage: #dce6f0;          /* light Cerulean Blue */
+  --sage-deep: #a4bcd4;     /* Cerulean Blue */
+  --olive: #462e24;         /* Potting Soil */
+  --gold: #a4bcd4;          /* Cerulean Blue (decorative accent) */
+  --gold-text: #490b0c;     /* Sceptre Red for small accent text */
+  --on-accent: #1d120e;     /* Java Brown text on cerulean */
+  --accent-on-primary: #a4bcd4; /* cerulean text on Sceptre Red */
+  --regent: #a4bcd4;
+  --focus: #3f6283;         /* deep cerulean */
+  --wrong: #9b2c20;
+  --text: #1d120e;          /* Java Brown */
+  --heading: #1d120e;
+  --muted: #5e4a40;
+  --line: rgba(70, 46, 36, 0.15);
+  --line-strong: rgba(70, 46, 36, 0.32);
+  --primary: #490b0c;       /* Sceptre Red */
+  --primary-hover: #350708;
+  --on-primary: #f8f0dc;
+  --link: #3f6283;          /* deep cerulean */
+  --fig: #462e24;           /* Potting Soil */
+  --fig-soft: #dce6f0;
+  --mat: #a4bcd4;           /* Cerulean Blue */
+  --badge-bg: #f1dcd5;
+  --badge-text: #490b0c;
+  --badge-line: #d9b3a8;
+  --ok-bg: #dce6f0;
+  --backdrop: rgba(29, 18, 14, 0.55);
+  --shadow: 0 1px 2px rgba(29, 18, 14, 0.06), 0 10px 30px -16px rgba(29, 18, 14, 0.28);
+  --shadow-lift: 0 2px 4px rgba(29, 18, 14, 0.07), 0 18px 40px -18px rgba(29, 18, 14, 0.36);
   --radius: 18px;
   --radius-sm: 12px;
   --font-serif: 'EB Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
@@ -47,42 +51,44 @@
   --font-ar: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Geeza Pro', serif;
   --ar-scale: 1.2;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23759CA9' stroke-opacity='.3' stroke-width='1'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3Cpath d='M0 32h8M56 32h8M32 0v8M32 56v8'/%3E%3C/g%3E%3C/svg%3E");
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23462E24' stroke-opacity='.14' stroke-width='1'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3Cpath d='M0 32h8M56 32h8M32 0v8M32 56v8'/%3E%3C/g%3E%3C/svg%3E");
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg: #1d2b33;            /* deep Limed Spruce */
-  --surface: #263842;
-  --surface-2: #2e434f;     /* Limed Spruce */
-  --sage: #3b4a2a;          /* deep Asparagus */
-  --sage-deep: #8da249;
-  --olive: #fbe1b5;         /* Navajo White */
-  --gold: #f89254;
-  --gold-text: #f8a06b;
-  --regent: #759ca9;
-  --focus: #f89254;
-  --wrong: #f2907f;
-  --text: #f3e6cf;
-  --heading: #fdf1de;
-  --muted: #b9c3c6;
-  --line: rgba(251, 225, 181, 0.14);
-  --line-strong: rgba(251, 225, 181, 0.3);
-  --primary: #fbe1b5;
-  --primary-hover: #fdeccf;
-  --on-primary: #1d2b33;
-  --link: #f8a06b;
-  --fig: #fbe1b5;
-  --fig-soft: #2e434f;
-  --mat: #4f6f7b;
-  --badge-bg: rgba(248, 146, 84, 0.16);
-  --badge-text: #fcc8a5;
-  --badge-line: rgba(248, 146, 84, 0.45);
-  --ok-bg: rgba(141, 162, 73, 0.2);
-  --backdrop: rgba(8, 14, 18, 0.65);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px -16px rgba(0, 0, 0, 0.6);
-  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 40px -18px rgba(0, 0, 0, 0.7);
-  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23759CA9' stroke-opacity='.2' stroke-width='1'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3Cpath d='M0 32h8M56 32h8M32 0v8M32 56v8'/%3E%3C/g%3E%3C/svg%3E");
+  --bg: #1d120e;            /* Java Brown */
+  --surface: #2a1c16;
+  --surface-2: #462e24;     /* Potting Soil */
+  --sage: #2c3540;          /* deep Cerulean */
+  --sage-deep: #a4bcd4;
+  --olive: #a4bcd4;         /* Cerulean Blue */
+  --gold: #a4bcd4;
+  --gold-text: #e8a59a;     /* light Sceptre Red */
+  --on-accent: #1d120e;
+  --accent-on-primary: #1d120e;
+  --regent: #a4bcd4;
+  --focus: #a4bcd4;
+  --wrong: #e8a59a;
+  --text: #f3e5c2;          /* Transparent Yellow */
+  --heading: #f8f0dc;
+  --muted: #c7b8a6;
+  --line: rgba(243, 229, 194, 0.13);
+  --line-strong: rgba(243, 229, 194, 0.28);
+  --primary: #a4bcd4;       /* Cerulean Blue buttons */
+  --primary-hover: #b8cce0;
+  --on-primary: #1d120e;
+  --link: #a4bcd4;
+  --fig: #f3e5c2;
+  --fig-soft: #462e24;
+  --mat: #6b4a3b;
+  --badge-bg: rgba(73, 11, 12, 0.45);
+  --badge-text: #f0bfb5;
+  --badge-line: rgba(232, 165, 154, 0.4);
+  --ok-bg: rgba(164, 188, 212, 0.16);
+  --backdrop: rgba(0, 0, 0, 0.7);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 30px -16px rgba(0, 0, 0, 0.65);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 40px -18px rgba(0, 0, 0, 0.75);
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23A4BCD4' stroke-opacity='.12' stroke-width='1'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3Cpath d='M0 32h8M56 32h8M32 0v8M32 56v8'/%3E%3C/g%3E%3C/svg%3E");
   color-scheme: dark;
 }
 
@@ -750,10 +756,10 @@ h1, h2, h3, .choice-name, .quiz-q, .pm-title { overflow-wrap: break-word; }
 }
 .next-step:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); text-decoration: none; }
 .next-step > span:first-child { display: grid; gap: 0.15rem; }
-.next-step .eyebrow { color: var(--gold); margin: 0; }
+.next-step .eyebrow { color: var(--accent-on-primary); margin: 0; }
 .next-title { font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.2; }
 .next-text { opacity: 0.85; font-size: 0.98rem; }
-.next-arrow { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #2e434f; }
+.next-arrow { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--on-accent); }
 
 /* Home: the learning path */
 .journey { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
@@ -767,8 +773,8 @@ h1, h2, h3, .choice-name, .quiz-q, .pm-title { overflow-wrap: break-word; }
   width: 2.3rem; height: 2.3rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-serif); font-size: 1.2rem;
   border: 1.5px solid var(--gold); color: var(--gold-text);
 }
-.journey-step.is-done .journey-mark { background: var(--sage-deep); border-color: var(--sage-deep); color: #fff; }
-.journey-step.is-current .journey-mark { background: var(--gold); border-color: var(--gold); color: #2e434f; }
+.journey-step.is-done .journey-mark { background: var(--sage-deep); border-color: var(--sage-deep); color: var(--on-accent); }
+.journey-step.is-current .journey-mark { background: var(--gold); border-color: var(--gold); color: var(--on-accent); }
 .journey-mark .icon { width: 1.1rem; height: 1.1rem; }
 .journey-body h3 { font-size: 1.25rem; margin: 0; }
 .journey-body h3 a { color: var(--heading); text-decoration: none; }
@@ -945,7 +951,7 @@ h1, h2, h3, .choice-name, .quiz-q, .pm-title { overflow-wrap: break-word; }
   content: ''; position: absolute; left: calc(1.15rem - 1px); top: 2.5rem; bottom: 0.25rem; width: 2px; background: var(--line);
 }
 .journey-mark { background: var(--bg); position: relative; }
-.journey-step.is-done .journey-mark { background: var(--sage-deep); border-color: var(--sage-deep); color: #fff; }
+.journey-step.is-done .journey-mark { background: var(--sage-deep); border-color: var(--sage-deep); color: var(--on-accent); }
 .journey-step.is-current .journey-mark { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .journey-body { padding-top: 0.2rem; }
 .journey-title { font-family: var(--font-serif); font-size: 1.3rem; color: var(--heading); text-decoration: none; }
@@ -953,7 +959,7 @@ h1, h2, h3, .choice-name, .quiz-q, .pm-title { overflow-wrap: break-word; }
 .journey-step.is-done .journey-title { color: var(--muted); }
 .journey-here {
   display: inline-block; margin-left: 0.5rem; vertical-align: 0.2rem; font-size: 0.75rem; font-weight: 700;
-  background: var(--gold); color: #2e434f; padding: 0.1rem 0.5rem; border-radius: 999px;
+  background: var(--gold); color: var(--on-accent); padding: 0.1rem 0.5rem; border-radius: 999px;
 }
 .shared-plain { color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.25rem; margin-top: 0.5rem; }
 
@@ -1108,7 +1114,7 @@ body.immersive .tabbar, body.immersive .sidebar, body.immersive .topbar { displa
 .continue-title { font-family: var(--font-serif); font-size: 1.45rem; line-height: 1.2; }
 .continue-text { font-size: 0.93rem; opacity: 0.85; }
 .continue-go {
-  display: inline-flex; align-items: center; gap: 0.3rem; background: var(--gold); color: #2e434f; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 0.3rem; background: var(--gold); color: var(--on-accent); font-weight: 700;
   padding: 0.6rem 1rem; border-radius: 999px; white-space: nowrap;
 }
 .continue-go .icon { width: 1rem; height: 1rem; }
