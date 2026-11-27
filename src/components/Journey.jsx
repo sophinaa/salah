@@ -47,7 +47,6 @@ export function useJourney() {
       title: 'Learn the prayer step by step',
       text: inProgress ? `You reached step ${inProgress.n} of ${inProgress.prayer.name}.` : 'Begin with the gentle two-rak‘ah practice.',
       to: inProgress ? `/guide/${inProgress.prayer.id}/${inProgress.n}` : '/guide/practice',
-      action: inProgress ? 'Continue' : 'Start',
       done: !!seen.guideDone,
     },
     {
@@ -69,22 +68,18 @@ export function JourneyList() {
       {steps.map((s, i) => {
         const isCurrent = current?.id === s.id;
         return (
-          <li key={s.id} className={`journey-step${s.done ? ' is-done' : ''}${isCurrent ? ' is-current' : ''}`}>
+          <li key={s.id} className={`journey-step${s.done ? ' is-done' : ''}${isCurrent ? ' is-current' : ''}`} aria-current={isCurrent ? 'step' : undefined}>
             <span className="journey-mark" aria-hidden="true">
               {s.done ? <Icon name="check" /> : i + 1}
             </span>
             <div className="journey-body">
-              <h3>
-                <Link to={s.to}>{s.title}</Link>
-                {s.done && <span className="sr-only"> (done)</span>}
-              </h3>
+              <Link to={s.to} className="journey-title">
+                {s.title}
+              </Link>
+              {s.done && <span className="sr-only"> (done)</span>}
+              {isCurrent && <span className="journey-here">Next</span>}
               <p>{s.text}</p>
             </div>
-            {isCurrent && (
-              <Link className="btn btn-primary btn-small journey-go" to={s.to} aria-label={`${s.action || 'Start'}: ${s.title}`}>
-                {s.action || 'Start'} <Icon name="next" />
-              </Link>
-            )}
           </li>
         );
       })}

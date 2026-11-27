@@ -1,14 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { PRAYERS, PRAYER_BY_ID } from '../data/prayers.js';
 import { RECITATIONS, SHORT_SURAH_CHOICES } from '../data/recitations.js';
 import { buildSteps, GUIDES } from '../guide/builder.js';
 import { Icon } from '../components/Icon.jsx';
 import { Figure, poseLabel } from '../components/Figure.jsx';
-import { PageHead, ReviewBadge, RulingList, SourceList, RecitationCard, MadhhabChooser, madhhabName, NextStep } from '../components/common.jsx';
+import { PageHead, ReviewNote, RulingList, SourceList, RecitationCard, MadhhabChooser, madhhabName, NextStep } from '../components/common.jsx';
 import { usePrefs } from '../state/prefs.jsx';
 import { useUI } from '../state/ui.jsx';
-import { useMarkSeen, useStepKeys, useTitle } from '../hooks.js';
+import { useMarkSeen, useStepKeys, useSwipe, useTitle } from '../hooks.js';
 
 export const stepHref = (mode, prayer, n) => `/${mode}/${prayer}/${n}`;
 
@@ -298,6 +298,8 @@ export function GuideStep() {
   const prev = route && route.n > 1 ? stepHref('guide', route.prayer.id, route.n - 1) : null;
   const next = route && route.n < route.steps.length ? stepHref('guide', route.prayer.id, route.n + 1) : null;
   useStepKeys({ prev, next });
+  const swipeRef = useRef(null);
+  useSwipe(swipeRef, { prev, next });
   useTitle(route ? `${route.step.title} · ${route.prayer.name} (${madhhabName(route.madhhab)})` : 'Prayer Guide');
   useEffect(() => {
     if (route) saveProgress(route.madhhab, route.prayer.id, route.n);
@@ -313,7 +315,6 @@ export function GuideStep() {
   const moves = prevPose && prevPose !== step.pose;
   const shortNotes = step.contextNotes.filter((c) => c.length < 80);
   const longNotes = step.contextNotes.filter((c) => c.length >= 80);
-  const mainRuling = step.rulings[0];
 
   return (
     <div className="container guide">
@@ -326,7 +327,7 @@ export function GuideStep() {
 
       <SectionProgress sections={sections} n={n} total={total} />
 
-      <article className="step" aria-labelledby="page-title">
+      <article className="step" aria-labelledby="page-title" ref={swipeRef}>
         <div className="step-fig">
           <figure>
             <Figure pose={step.pose} size="lg" from={prevPose} replay={replay} />
@@ -348,14 +349,7 @@ export function GuideStep() {
               {step.title}
             </h1>
             <div className="step-meta">
-              {mainRuling && (
-                <span className={`ruling-chip ruling-${mainRuling.category}`}>
-                  <span className="ruling-dot" aria-hidden="true" />
-                  {mainRuling.term}
-                  <span className="sr-only"> (provisional classification)</span>
-                </span>
-              )}
-              <ReviewBadge status={step.reviewStatus} />
+              <ReviewNote statuses={[step.reviewStatus]} />
               <button
                 type="button"
                 className="icon-btn bookmark-btn"
@@ -455,6 +449,7 @@ export function GuideStep() {
           </Link>
         )}
       </nav>
+      <p className="fine swipe-hint">Swipe left or right to move between steps.</p>
     </div>
   );
 }

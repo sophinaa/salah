@@ -4,7 +4,7 @@ import { MADHHABS } from '../data/madhhabs.js';
 import { COMPARISON_TOPICS, COMPARISON_CATEGORIES, COMPARISON_NOTE } from '../data/comparison.js';
 import { Icon } from '../components/Icon.jsx';
 import { Figure, SittingDiagram } from '../components/Figure.jsx';
-import { PageHead, ReviewBadge, SourceList, MadhhabChooser } from '../components/common.jsx';
+import { PageHead, ReviewNote, SourceList, MadhhabChooser } from '../components/common.jsx';
 import { usePrefs } from '../state/prefs.jsx';
 import { useMarkSeen, useTitle } from '../hooks.js';
 
@@ -83,6 +83,7 @@ export default function Compare() {
     <div className="container narrow-wide">
       <PageHead title="Compare prayer differences" lede="One topic at a time. The schools agree on the essentials — these are the details where their practice differs." />
 
+      <ReviewNote statuses={COMPARISON_TOPICS.map((t) => t.reviewStatus)} />
       <div className="topic-bar">
         <label className="topic-select">
           <span className="topic-count">
@@ -130,7 +131,6 @@ export default function Compare() {
           <h2 id="cmp-h" tabIndex={-1}>
             {topic.title}
           </h2>
-          <ReviewBadge status={topic.reviewStatus} />
         </header>
         {topic.intro && <p className="lede-sm">{topic.intro}</p>}
         {topic.id === 'sitting' && (

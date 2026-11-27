@@ -1,10 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, Navigate } from 'react-router';
 import { RECITATIONS } from '../data/recitations.js';
 import { Icon } from '../components/Icon.jsx';
 import { Figure } from '../components/Figure.jsx';
 import { usePrefs } from '../state/prefs.jsx';
-import { useStepKeys, useTitle } from '../hooks.js';
+import { useStepKeys, useSwipe, useTitle } from '../hooks.js';
 import { stepHref, stepRecitations, useGuideRoute } from './Guide.jsx';
 
 export const PRAYER_MODE_NOTE = 'This learning mode is intended for practice. Once you know the prayer, avoid relying on a screen during salah.';
@@ -17,6 +17,8 @@ export default function PrayerMode() {
   const next = route && route.n < route.steps.length ? stepHref('pray', route.prayer.id, route.n + 1) : null;
   const exit = route ? stepHref('guide', route.prayer.id, route.n) : '/guide';
   useStepKeys({ prev, next, exit });
+  const swipeRef = useRef(null);
+  useSwipe(swipeRef, { prev, next });
   useTitle(route ? `Prayer Mode · ${route.step.title}` : 'Prayer Mode');
 
   useEffect(() => {
@@ -31,7 +33,7 @@ export default function PrayerMode() {
     .filter((r) => r?.lines);
 
   return (
-    <div className="pm">
+    <div className="pm" ref={swipeRef}>
       <header className="pm-top">
         <p className="pm-note">
           <Icon name="info" /> {PRAYER_MODE_NOTE}

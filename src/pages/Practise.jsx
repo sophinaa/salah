@@ -2,11 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Icon } from '../components/Icon.jsx';
 import { Figure } from '../components/Figure.jsx';
-import { PageHead, ReviewBadge, MadhhabChooser, madhhabName } from '../components/common.jsx';
+import { PageHead, ReviewNote, MadhhabChooser, madhhabName } from '../components/common.jsx';
 import { RECITATIONS } from '../data/recitations.js';
 import { usePrefs } from '../state/prefs.jsx';
 import { useUI } from '../state/ui.jsx';
-import { useTitle } from '../hooks.js';
+import { haptic, useTitle } from '../hooks.js';
 import { shuffle, orderItems, poseQuestions, recitationQuestions, differenceQuestions } from '../practice/questions.js';
 
 const GAMES = [
@@ -42,6 +42,7 @@ function QuizRound({ game, questions, renderPrompt, renderExplain, onRestart }) 
     setPicked(id);
     const right = id === q.correct;
     if (right) setScore((s) => s + 1);
+    haptic(right ? 12 : [12, 60, 12]);
     announce(right ? 'Correct' : 'Not quite');
   };
 
@@ -353,6 +354,7 @@ export default function Practise() {
         <Link to="/practise">Practise</Link> <span aria-hidden="true">›</span> <span>{game.title}</span>
       </nav>
       <PageHead title={game.title} />
+      <ReviewNote />
       {game.needsSchool && !prefs.madhhab ? (
         <section className="choose-section" aria-labelledby="choose-h">
           <h2 id="choose-h">This exercise follows one school</h2>
@@ -361,10 +363,6 @@ export default function Practise() {
         </section>
       ) : (
         <div className="panel game-panel">
-          <div className="panel-head">
-            <span />
-            <ReviewBadge />
-          </div>
           <Game id={game.id} madhhab={prefs.madhhab} />
         </div>
       )}

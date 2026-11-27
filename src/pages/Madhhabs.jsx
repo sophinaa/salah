@@ -1,7 +1,7 @@
 import { Link, useNavigate, useParams } from 'react-router';
 import { MADHHABS, MADHHAB_BY_ID, SHARED_REMINDER } from '../data/madhhabs.js';
 import { Icon } from '../components/Icon.jsx';
-import { PageHead, ReviewBadge, SourceList, NextStep } from '../components/common.jsx';
+import { PageHead, ReviewNote, SourceList, NextStep } from '../components/common.jsx';
 import { usePrefs } from '../state/prefs.jsx';
 import { useMarkSeen, useTitle } from '../hooks.js';
 
@@ -21,7 +21,7 @@ function Detail({ m }) {
             </span>
           </h2>
         </div>
-        <ReviewBadge status={m.reviewStatus} />
+        <ReviewNote statuses={[m.reviewStatus]} />
       </header>
       <dl className="facts">
         <div>

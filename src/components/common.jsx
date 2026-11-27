@@ -373,3 +373,16 @@ export function NextStep({ to, title, text, eyebrow = 'Next step', onClick }) {
     </Link>
   );
 }
+
+/**
+ * One quiet line per page saying its content awaits scholarly review — instead of a
+ * badge on every item. Renders nothing once every item on the page is reviewed.
+ */
+export function ReviewNote({ statuses = ['awaiting-review'] }) {
+  if (statuses.every((st) => st === 'reviewed')) return null;
+  return (
+    <p className="review-note">
+      <Icon name="info" /> Awaiting scholarly review — please check with a qualified teacher.
+    </p>
+  );
+}

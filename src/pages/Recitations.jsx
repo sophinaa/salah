@@ -1,7 +1,7 @@
 import { Link, useSearchParams } from 'react-router';
 import { RECITATIONS, RECITATION_GROUPS } from '../data/recitations.js';
 import { Icon } from '../components/Icon.jsx';
-import { PageHead, RecitationCard, ReviewBadge, NextStep } from '../components/common.jsx';
+import { PageHead, RecitationCard, ReviewNote, NextStep } from '../components/common.jsx';
 import { Toggle } from '../components/Dialogs.jsx';
 import { usePrefs } from '../state/prefs.jsx';
 import { useTitle } from '../hooks.js';
@@ -89,6 +89,7 @@ export default function Recitations() {
         <Link to="/recitations">All recitations</Link>
       </nav>
       <PageHead eyebrow={`Group ${gi + 1} of ${RECITATION_GROUPS.length}`} title={group} />
+      <ReviewNote statuses={idsIn(group).map((id) => RECITATIONS[id].reviewStatus)} />
       <ReadingBar />
       <div className="rec-stack">
         {idsIn(group).map((id) => (
@@ -97,9 +98,6 @@ export default function Recitations() {
           </div>
         ))}
       </div>
-      <p className="review-line">
-        <ReviewBadge />
-      </p>
       <nav className="topic-nav" aria-label="Recitation groups">
         {prevG ? (
           <Link className="btn btn-secondary" to={groupHref(prevG)}>

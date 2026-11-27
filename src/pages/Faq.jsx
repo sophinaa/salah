@@ -1,7 +1,7 @@
 import { Link, useSearchParams } from 'react-router';
 import { FAQ } from '../data/faq.js';
 import { Icon } from '../components/Icon.jsx';
-import { PageHead, ReviewBadge } from '../components/common.jsx';
+import { PageHead, ReviewNote } from '../components/common.jsx';
 import { useTitle } from '../hooks.js';
 
 // Data files store links as "#/compare?…" (hash style); convert to router paths.
@@ -14,6 +14,7 @@ export default function Faq() {
   return (
     <div className="container narrow">
       <PageHead title="Frequently asked questions" lede="Short, gentle answers to common questions. For anything personal or detailed, please speak to a qualified teacher." />
+      <ReviewNote statuses={FAQ.map((f) => f.reviewStatus)} />
       <div className="faq">
         {FAQ.map((f) => (
           <details key={f.id} className="disclosure faq-item" id={`faq-${f.id}`} open={open === f.id || undefined}>
@@ -30,7 +31,6 @@ export default function Faq() {
                   ))}
                 </p>
               )}
-              <ReviewBadge status={f.reviewStatus} />
             </div>
           </details>
         ))}

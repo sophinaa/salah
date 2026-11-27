@@ -1,24 +1,23 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
 import { Figure } from './Figure.jsx';
 import { Icon } from './Icon.jsx';
 import { useReducedMotion } from '../hooks.js';
 
 /**
- * A figure that moves through the positions of one rak‘ah. Auto-advances
- * with a visible pause control (and never auto-plays when reduced motion is on).
+ * A figure that moves gently through the positions of one rak‘ah, with a
+ * single pause control. Never auto-plays when reduced motion is on.
  */
 const SEQUENCE = [
   { pose: 'standing', label: 'Standing' },
   { pose: 'takbir', label: 'Opening takbir' },
-  { pose: 'standing', label: 'Standing and reciting' },
-  { pose: 'ruku', label: 'Ruku‘ — bowing' },
-  { pose: 'sides', label: 'Rising from ruku‘' },
-  { pose: 'sujud', label: 'Sujud — prostration' },
-  { pose: 'iftirash', label: 'Sitting between the prostrations' },
-  { pose: 'sujud', label: 'Second sujud' },
+  { pose: 'standing', label: 'Reciting' },
+  { pose: 'ruku', label: 'Bowing' },
+  { pose: 'sides', label: 'Rising' },
+  { pose: 'sujud', label: 'Prostrating' },
+  { pose: 'iftirash', label: 'Sitting' },
+  { pose: 'sujud', label: 'Prostrating again' },
   { pose: 'iftirash', label: 'Sitting for the tashahhud' },
-  { pose: 'taslim', label: 'Taslim — ending the prayer' },
+  { pose: 'taslim', label: 'Ending with salam' },
 ];
 
 export function MovementLoop() {
@@ -32,43 +31,19 @@ export function MovementLoop() {
 
   useEffect(() => {
     if (!playing) return;
-    const t = setInterval(() => setI((n) => (n + 1) % SEQUENCE.length), 2200);
+    const t = setInterval(() => setI((n) => (n + 1) % SEQUENCE.length), 2400);
     return () => clearInterval(t);
   }, [playing]);
 
-  const cur = SEQUENCE[i];
   return (
-    <figure className="movement-loop" aria-label="The positions of the prayer">
-      <div className="loop-stage">
-        <Figure pose={cur.pose} size="lg" decorative />
-      </div>
+    <figure className="movement-loop" aria-label="An outline moving through the positions of the prayer">
+      <Figure pose={SEQUENCE[i].pose} size="lg" decorative />
       <figcaption>
-        <span className="loop-count">
-          {i + 1} / {SEQUENCE.length}
-        </span>
-        <span className="loop-label" aria-live={playing ? 'off' : 'polite'}>
-          {cur.label}
-        </span>
-      </figcaption>
-      <div className="loop-controls">
-        <button type="button" className="icon-btn" aria-label="Previous position" onClick={() => { setPlaying(false); setI((n) => (n - 1 + SEQUENCE.length) % SEQUENCE.length); }}>
-          <Icon name="prev" />
-        </button>
-        <button type="button" className="btn btn-small btn-secondary" aria-pressed={playing} onClick={() => setPlaying((p) => !p)}>
+        <span className="loop-label">{SEQUENCE[i].label}</span>
+        <button type="button" className="loop-toggle" aria-pressed={!playing} onClick={() => setPlaying((p) => !p)}>
           <Icon name={playing ? 'pause' : 'play'} /> {playing ? 'Pause' : 'Play'}
         </button>
-        <button type="button" className="icon-btn" aria-label="Next position" onClick={() => { setPlaying(false); setI((n) => (n + 1) % SEQUENCE.length); }}>
-          <Icon name="next" />
-        </button>
-      </div>
-      <div className="loop-dots" role="group" aria-label="Jump to a position">
-        {SEQUENCE.map((s, n) => (
-          <button key={n} type="button" className="loop-dot" aria-label={`${n + 1}: ${s.label}`} aria-current={n === i} onClick={() => { setPlaying(false); setI(n); }} />
-        ))}
-      </div>
-      <p className="fine loop-note">
-        A simplified outline. Hand positions and sitting differ between the schools — <Link to="/compare">see how</Link>.
-      </p>
+      </figcaption>
     </figure>
   );
 }

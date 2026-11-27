@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, Outlet, Route, Routes, useLocation } from 'react-router';
-import { Header, NavDrawer } from './components/Header.jsx';
+import { Sidebar, TopBar, TabBar, useMeta, useTransition } from './components/AppShell.jsx';
 import { PickerDialog, SettingsDialog } from './components/Dialogs.jsx';
 import { PageHead } from './components/common.jsx';
 import { useUI } from './state/ui.jsx';
@@ -17,6 +17,8 @@ import About from './pages/About.jsx';
 import Bookmarks from './pages/Bookmarks.jsx';
 import Search from './pages/Search.jsx';
 import Practise from './pages/Practise.jsx';
+import Learn from './pages/Learn.jsx';
+import More from './pages/More.jsx';
 
 /**
  * On navigation: scroll to top, move focus to the new page's heading and
@@ -58,34 +60,24 @@ function useRouteFocus() {
 }
 
 function Layout() {
+  const { meta, key } = useMeta();
+  const dir = useTransition(meta, key);
   return (
-    <>
+    <div className={`app${meta.focus ? ' is-focus' : ''}`}>
       <a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); (document.getElementById('page-title') || document.getElementById('main'))?.focus(); }}>
         Skip to main content
       </a>
-      <Header />
-      <NavDrawer />
-      <main id="main" tabIndex={-1}>
-        <Outlet />
-      </main>
-      <footer className="site-footer pattern-bg">
-        <div className="footer-inner">
-          <div>
-            <p className="footer-brand">Pray With Understanding</p>
-            <p className="fine">An educational guide, not a replacement for learning from a qualified teacher. Content on this site is awaiting scholarly review.</p>
+      <Sidebar meta={meta} />
+      <div className="app-main">
+        <TopBar meta={meta} />
+        <main id="main" tabIndex={-1}>
+          <div key={key} className={`screen screen-${dir}`}>
+            <Outlet />
           </div>
-          <nav aria-label="Footer">
-            <ul>
-              {[['/madhhabs', 'The Four Madhhabs'], ['/compare', 'Compare Prayer'], ['/guide', 'Prayer Guide'], ['/recitations', 'Recitations'], ['/practise', 'Practise'], ['/faq', 'FAQ'], ['/sources', 'Sources'], ['/about', 'About & reviewers']].map(([to, label]) => (
-                <li key={to}>
-                  <Link to={to}>{label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </footer>
-    </>
+        </main>
+      </div>
+      {!meta.focus && <TabBar meta={meta} />}
+    </div>
   );
 }
 
@@ -119,6 +111,8 @@ export default function App() {
           <Route path="recitations" element={<Recitations />} />
           <Route path="practise" element={<Practise />} />
           <Route path="faq" element={<Faq />} />
+          <Route path="learn" element={<Learn />} />
+          <Route path="more" element={<More />} />
           <Route path="sources" element={<Sources />} />
           <Route path="about" element={<About />} />
           <Route path="bookmarks" element={<Bookmarks />} />

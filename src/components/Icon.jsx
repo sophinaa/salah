@@ -35,6 +35,45 @@ const PATHS = {
     </>
   ),
   check: <path d="M5 12.5l4.5 4.5L19 7" />,
+  back: <path d="M14.5 5l-7 7 7 7" />,
+  home: (
+    <>
+      <path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" />
+    </>
+  ),
+  learn: (
+    <>
+      <path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z" />
+      <path d="M12 6.5V19.5" />
+    </>
+  ),
+  pray: (
+    <>
+      <rect x="4" y="18" width="16" height="2.5" rx="1.25" />
+      <circle cx="12" cy="5" r="2" />
+      <path d="M12 8v6M9 10.5l3-1.5 3 1.5M12 14l-2 4M12 14l2 4" />
+    </>
+  ),
+  recite: (
+    <>
+      <path d="M5 5h14v10H9l-4 4z" />
+      <path d="M9 9h6M9 12h4" />
+    </>
+  ),
+  practise: (
+    <>
+      <circle cx="12" cy="12" r="8" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="12" cy="12" r="0.8" fill="currentColor" />
+    </>
+  ),
+  more: (
+    <>
+      <circle cx="6" cy="12" r="1.3" fill="currentColor" />
+      <circle cx="12" cy="12" r="1.3" fill="currentColor" />
+      <circle cx="18" cy="12" r="1.3" fill="currentColor" />
+    </>
+  ),
 };
 
 export function Icon({ name }) {

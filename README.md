@@ -32,9 +32,20 @@ src/
   practice/questions.js  ← Practise-page questions, generated only from the data files above
   state/prefs.jsx        ← preferences context (persisted to localStorage)
   state/ui.jsx           ← open dialog + screen-reader announcements
-  App.jsx                ← routes, layout, focus management on navigation
+  components/AppShell.jsx← app layout: tabs, top bar, sidebar, which tab/title/back each screen has
+  App.jsx                ← routes, focus management on navigation
+public/
+  manifest.webmanifest   ← installable app ("Add to Home Screen")
+  sw.js                  ← offline support
+  icons/                 ← app icons (icon.svg is the source for the PNGs)
   styles.css
 ```
+
+## App behaviour
+
+- **Phones:** a top bar (back button + screen title) and a bottom tab bar — Home, Learn, Pray, Recite, Practise. The tab bar hides while a prayer is in progress. Settings and the madhhab picker open as bottom sheets. Swipe left/right to move between prayer steps.
+- **Larger screens (≥900px):** a left sidebar replaces the tabs.
+- **Installable and offline:** in production the site registers `public/sw.js`, so it can be added to a phone's home screen and keeps working offline once visited. When you deploy changes to the service worker's caching, bump `VERSION` in `sw.js`. Page and asset updates are picked up automatically.
 
 ## Interactive features
 

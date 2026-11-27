@@ -7,7 +7,7 @@ import { createContext, useCallback, useContext, useMemo, useRef, useState } fro
 const UIContext = createContext(null);
 
 export function UIProvider({ children }) {
-  const [dialog, setDialog] = useState(null); // 'nav' | 'settings' | 'picker' | null
+  const [dialog, setDialog] = useState(null); // 'settings' | 'picker' | null
   const [message, setMessage] = useState('');
   const timer = useRef();
 
