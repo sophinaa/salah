@@ -37,3 +37,11 @@ export function useReducedMotion() {
   );
   return prefs.reduceMotion || system;
 }
+
+/** Record that a page on the learning path has been visited (drives the home-page path). */
+export function useMarkSeen(page) {
+  const { markSeen } = usePrefs();
+  useEffect(() => {
+    markSeen(page);
+  }, [page]); // eslint-disable-line react-hooks/exhaustive-deps
+}

@@ -19,6 +19,7 @@ export const DEFAULTS = {
   progress: {}, // { [`${madhhab}:${prayer}`]: stepNumber }
   recitationStatus: {}, // { [recitationId]: 'learned' | 'learning' }
   quizBest: {}, // { [gameId]: { score, total } }
+  seen: {}, // pages visited on the learning path, e.g. { madhhabs: true, compare: true }
 };
 
 const AR_SCALE = [0.85, 1, 1.2, 1.45, 1.75];
@@ -60,7 +61,7 @@ export function PrefsProvider({ children }) {
     root.dataset.text = prefs.textSize;
     root.dataset.motion = prefs.reduceMotion ? 'reduce' : 'auto';
     root.style.setProperty('--ar-scale', AR_SCALE[prefs.arabicSize] ?? 1.2);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#1b201a' : '#F5F0E6');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#1d2b33' : '#FDF3E3');
   }, [prefs.theme, prefs.textSize, prefs.reduceMotion, prefs.arabicSize, systemDark]);
 
   const update = useCallback(
@@ -92,6 +93,7 @@ export function PrefsProvider({ children }) {
           const best = s.quizBest[game];
           return !best || score / total > best.score / best.total ? { quizBest: { ...s.quizBest, [game]: { score, total } } } : {};
         }),
+      markSeen: (page) => update((s) => (s.seen[page] ? {} : { seen: { ...s.seen, [page]: true } })),
       saveProgress: (m, p, n) =>
         update((s) => (s.progress[`${m}:${p}`] === n ? {} : { progress: { ...s.progress, [`${m}:${p}`]: n } })),
     };

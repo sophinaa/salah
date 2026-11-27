@@ -1,9 +1,9 @@
 import { Link, useNavigate, useParams } from 'react-router';
 import { MADHHABS, MADHHAB_BY_ID, SHARED_REMINDER } from '../data/madhhabs.js';
 import { Icon } from '../components/Icon.jsx';
-import { PageHead, ReviewBadge, SourceList } from '../components/common.jsx';
+import { PageHead, ReviewBadge, SourceList, NextStep } from '../components/common.jsx';
 import { usePrefs } from '../state/prefs.jsx';
-import { useTitle } from '../hooks.js';
+import { useMarkSeen, useTitle } from '../hooks.js';
 
 function Detail({ m }) {
   const { prefs, chooseMadhhab } = usePrefs();
@@ -80,12 +80,16 @@ export default function Madhhabs() {
   const { id } = useParams();
   const current = MADHHAB_BY_ID[id];
   useTitle(current ? `The ${current.name} school` : 'The Four Madhhabs');
+  useMarkSeen('madhhabs');
   return (
     <div className="container">
       <PageHead
         title="The four madhhabs"
-        lede="A madhhab is a school of Islamic law: a body of scholarship that sets out how to understand and practise the Qur’an and Sunnah. Select a school to read a short introduction."
+        lede="A madhhab is a school of Islamic law: a body of scholarship that sets out how to understand and practise the Qur’an and Sunnah."
       />
+      <p className="shared-line">
+        <Icon name="info" /> All four agree on the essentials of prayer — its times, rak‘ahs, purification, the qiblah, standing, recitation, bowing, prostration and sitting. They differ in particular details. Choose a school to read about it.
+      </p>
       <ul className="card-grid four select-cards" role="list">
         {MADHHABS.map((m) => (
           <li key={m.id} style={{ listStyle: 'none' }}>
@@ -108,16 +112,10 @@ export default function Madhhabs() {
         <Detail m={current} />
       ) : (
         <p className="hint">
-          <Icon name="info" /> Choose one of the four cards above to read about it.
+          Select a card to read a short introduction.
         </p>
       )}
-      <section className="section soft-panel" aria-labelledby="share-h">
-        <h2 id="share-h">What the schools share</h2>
-        <p>
-          All four schools agree on the obligation of the five daily prayers, their times and number of rak‘ahs, purification, facing the qiblah, the opening takbir, standing, recitation, bowing, prostration and the closing sitting. Their differences are in particular details — such as where the hands are placed or whether something is said aloud — and in how certain acts are classified.
-        </p>
-        <p>{SHARED_REMINDER}</p>
-      </section>
+      <NextStep to="/compare" title="See where their prayer differs" text="Walk through eight topics, one at a time." />
     </div>
   );
 }

@@ -34,7 +34,17 @@ function useRouteFocus() {
     closeDialog();
     if (last === pathname) {
       // Only the query changed (e.g. a new comparison topic): stay in place.
-      if (pathname === '/compare') document.getElementById('cmp-h')?.focus({ preventScroll: true });
+      if (pathname === '/compare') {
+        // New topic: bring the topic panel into view and put focus on its heading.
+        const h = document.getElementById('cmp-h');
+        h?.focus({ preventScroll: true });
+        h?.closest('section')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      } else if (pathname === '/recitations' || pathname === '/practise') {
+        // A new group or game is effectively a new page.
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        document.getElementById('page-title')?.focus({ preventScroll: true });
+        announce(document.title);
+      }
       return;
     }
     window.scrollTo({ top: 0, behavior: 'instant' });

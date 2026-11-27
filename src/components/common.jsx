@@ -105,7 +105,7 @@ export function AudioButton({ id, src }) {
     return (
       <button type="button" className="btn btn-small btn-ghost audio-btn" disabled title="A verified slow recording has not been added yet">
         <Icon name="audioOff" />
-        <span>Audio awaiting verified recording</span>
+        <span>Audio coming after review</span>
       </button>
     );
   }
@@ -151,7 +151,7 @@ function Line({ l, prefs }) {
  * A recitation: Arabic, optional transliteration and meaning, audio and source.
  * "Memorise" mode hides the Arabic so the learner can test their recall line by line.
  */
-export function RecitationCard({ id, headingLevel = 3, memorise = true }) {
+export function RecitationCard({ id, headingLevel = 3, memorise = true, compact = false }) {
   const { prefs, setRecitationStatus } = usePrefs();
   const { announce } = useUI();
   const [mode, setMode] = useState('read');
@@ -264,12 +264,25 @@ export function RecitationCard({ id, headingLevel = 3, memorise = true }) {
 
       <footer className="rec-foot">
         {rec.lines && <AudioButton id={id} src={rec.audio} />}
-        {rec.note && <p className="fine">{rec.note}</p>}
-        {rec.refs?.length > 0 && (
-          <p className="fine rec-ref">
-            <span className="label">Source:</span> {refText(rec.refs)}
-          </p>
-        )}
+        {(rec.note || rec.refs?.length > 0) &&
+          (compact ? (
+            <details className="rec-more">
+              <summary>
+                Source{rec.note ? ' and notes' : ''} <Icon name="chevron" />
+              </summary>
+              {rec.note && <p className="fine">{rec.note}</p>}
+              {rec.refs?.length > 0 && <p className="fine rec-ref">{refText(rec.refs)}</p>}
+            </details>
+          ) : (
+            <>
+              {rec.note && <p className="fine">{rec.note}</p>}
+              {rec.refs?.length > 0 && (
+                <p className="fine rec-ref">
+                  <span className="label">Source:</span> {refText(rec.refs)}
+                </p>
+              )}
+            </>
+          ))}
       </footer>
     </article>
   );
@@ -342,5 +355,21 @@ export function Disclaimer({ compact = false }) {
         <strong>An educational guide, not a replacement for a teacher.</strong> All religious content on this site is <em>awaiting scholarly review</em> and should not be taken as a definite ruling. Please learn with a qualified teacher where you can.
       </p>
     </aside>
+  );
+}
+
+/** The single suggested next step at the end of a page, so the site reads as one path. */
+export function NextStep({ to, title, text, eyebrow = 'Next step', onClick }) {
+  return (
+    <Link className="next-step" to={to} onClick={onClick}>
+      <span>
+        <span className="eyebrow">{eyebrow}</span>
+        <span className="next-title">{title}</span>
+        {text && <span className="next-text">{text}</span>}
+      </span>
+      <span className="next-arrow" aria-hidden="true">
+        <Icon name="next" />
+      </span>
+    </Link>
   );
 }

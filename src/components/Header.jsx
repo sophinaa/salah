@@ -8,14 +8,20 @@ import { useUI } from '../state/ui.jsx';
 
 export const NAV = [
   { to: '/', label: 'Home', end: true },
-  { to: '/madhhabs', label: 'The Four Madhhabs' },
-  { to: '/compare', label: 'Compare Prayer' },
+  { to: '/madhhabs', label: 'The Four Madhhabs', short: 'Madhhabs' },
+  { to: '/compare', label: 'Compare Prayer', short: 'Compare' },
   { to: '/guide', label: 'Prayer Guide' },
   { to: '/recitations', label: 'Learn the Recitations', short: 'Recitations' },
   { to: '/practise', label: 'Practise' },
-  { to: '/faq', label: 'Frequently Asked Questions', short: 'FAQ' },
+];
+
+/** Reference pages: kept out of the main menu to keep it calm; in the drawer and footer. */
+export const MORE = [
+  { to: '/faq', label: 'Frequently Asked Questions' },
   { to: '/sources', label: 'Sources' },
   { to: '/about', label: 'About' },
+  { to: '/bookmarks', label: 'Bookmarked steps' },
+  { to: '/search', label: 'Search' },
 ];
 
 export function Header() {
@@ -58,7 +64,7 @@ export function Header() {
             <span className="chip-value">{prefs.madhhab ? madhhabName(prefs.madhhab) : 'Choose madhhab'}</span>
             <Icon name="chevron" />
           </button>
-          <Link className="icon-btn" to="/search" aria-label="Search">
+          <Link className="icon-btn search-link" to="/search" aria-label="Search">
             <Icon name="search" />
           </Link>
           <button type="button" className="icon-btn" aria-label="Reading and display settings" aria-haspopup="dialog" onClick={() => openDialog('settings')}>
@@ -95,9 +101,19 @@ export function NavDrawer() {
         </div>
         <nav aria-label="Main">
           <ul className="drawer-list">
-            {[...NAV, { to: '/bookmarks', label: 'Bookmarked steps' }, { to: '/search', label: 'Search' }].map((n) => (
+            {NAV.map((n) => (
               <li key={n.to}>
                 <NavLink to={n.to} end={n.end} onClick={closeDialog}>
+                  {n.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+          <p className="drawer-sub">More</p>
+          <ul className="drawer-list drawer-list-quiet">
+            {MORE.map((n) => (
+              <li key={n.to}>
+                <NavLink to={n.to} onClick={closeDialog}>
                   {n.label}
                 </NavLink>
               </li>
