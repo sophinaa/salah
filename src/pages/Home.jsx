@@ -36,13 +36,15 @@ export default function Home() {
   return (
     <div className="container home">
       <div className="home-grid">
-        <div className="home-main">
+        <div className="home-intro">
           <p className="greeting">As-salamu ‘alaykum</p>
           <h1 id="page-title" tabIndex={-1}>
-            Learn to Pray <em>With Understanding</em>
+            Learn salah, step by step.
           </h1>
-          <p className="lede">A calm, step-by-step guide to salah for new Muslims and beginners, following one of the four Sunni schools.</p>
-
+          <p className="lede">A calm guide for new Muslims and beginners, following one of the four Sunni schools.</p>
+        </div>
+        <MovementLoop />
+        <div className="home-cta">
           <Link to={cta.to} className="continue-card">
             <ProgressRing done={done} total={steps.length} />
             <span className="continue-body">
@@ -58,7 +60,6 @@ export default function Home() {
             Already know your madhhab? <Link to="/guide">Go straight to the prayer guide</Link>
           </p>
         </div>
-        <MovementLoop />
       </div>
 
       <section className="home-path" aria-labelledby="path-h">

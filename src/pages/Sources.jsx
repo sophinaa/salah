@@ -14,19 +14,15 @@ export default function Sources() {
       <PageHead title="Sources" lede="Which books this guide has actually been checked against, and which are still waiting." />
 
       <section className="section" aria-labelledby="labels-h">
-        <h2 id="labels-h">Two separate checks</h2>
+        <h2 id="labels-h">What the labels mean</h2>
         <ul className="label-key">
-          <li>
-            <SourceBadge status="awaiting-source" />
-            <p>The content has not yet been compared with a specific book. No book is listed as its source until that has been done.</p>
-          </li>
           <li>
             <SourceBadge status="source-checked" />
             <p>The content was compared with the book named, and the reference points to the right part of it.</p>
           </li>
           <li>
             <ReviewBadge status="awaiting-review" />
-            <p>A qualified teacher has not yet approved it. This is a separate step: a passage can match its source and still be waiting for review.</p>
+            <p>A qualified teacher has not yet approved it. A passage can match its source and still be waiting for review.</p>
           </li>
         </ul>
       </section>
@@ -73,12 +69,12 @@ export default function Sources() {
       </section>
 
       <section className="section" aria-labelledby="pending-h">
-        <h2 id="pending-h">Manuals awaiting verification</h2>
+        <h2 id="pending-h">Each school’s manuals</h2>
         <div className="callout">
           <Icon name="info" />
           <div>
             <p>
-              <strong>The prayer rulings have not yet been checked against any of these.</strong> They are recognised manuals of each school, and the guide’s rulings will be checked against them once copies are provided. Until a ruling has been checked, it is marked “Awaiting source verification” and no book is named as its source.
+              <strong>The prayer rulings have not yet been checked against any of these.</strong> They are recognised manuals of each school, and the guide’s rulings will be checked against them once copies are provided. Until a ruling has been checked against one of them, no book is named as its source.
             </p>
           </div>
         </div>
@@ -94,7 +90,7 @@ export default function Sources() {
                     {s.author && <p className="muted">{s.author}</p>}
                     <p>{s.note}</p>
                     <p className="fine">
-                      {s.kind} · <SourceBadge status="awaiting-source" />
+                      {s.kind}
                     </p>
                   </li>
                 ))}

@@ -309,7 +309,7 @@ export default function Practise() {
   if (!game) {
     return (
       <div className="container">
-        <PageHead title="Practise" lede="Short, gentle exercises to help the prayer settle in your memory. There are no timers, and your progress stays on this device." />
+        <PageHead title="Practise" lede="Short exercises with no timers. Your progress stays on this device." />
         <div className="practice-stats">
           <div>
             <span className="stat-num">{learned}</span>
@@ -342,7 +342,7 @@ export default function Practise() {
           ))}
         </ul>
         <p className="fine">
-          <Icon name="info" /> Questions are drawn only from content already in this guide, which is <em>awaiting source verification and scholarly review</em>.
+          <Icon name="info" /> Questions are drawn only from content already in this guide, which is <em>awaiting scholarly review</em>.
         </p>
       </div>
     );

@@ -7,7 +7,7 @@ import { REVIEW } from './review.js';
  * The Imam profiles and legal methodology live in data/imams.js, which was checked
  * against Abu Zahra's The Four Imams.
  * `regions` is our own general information. It is NOT from that book and has not been
- * checked against a source, so it is shown as "Awaiting source verification".
+ * checked against a source, so no source is named for it.
  */
 export const MADHHABS = [
   {

@@ -3,7 +3,7 @@ import { MADHHABS, MADHHAB_BY_ID, SHARED_REMINDER } from '../data/madhhabs.js';
 import { IMAMS, IMAMS_MESSAGE, IMAMS_STATUS, BOOK_CONTEXT } from '../data/imams.js';
 import { SOURCES } from '../data/sources.js';
 import { Icon } from '../components/Icon.jsx';
-import { PageHead, NextStep, StatusBadges, BookItem, bookRefText } from '../components/common.jsx';
+import { PageHead, NextStep, StatusBadges, ReviewBadge, BookItem, bookRefText } from '../components/common.jsx';
 import { usePrefs } from '../state/prefs.jsx';
 import { useMarkSeen, useTitle } from '../hooks.js';
 
@@ -79,10 +79,10 @@ function Detail({ m }) {
       <section className="section-tight" aria-labelledby="regions-h">
         <div className="sub-head">
           <h3 id="regions-h">Where it is commonly followed</h3>
-          <StatusBadges sourceStatus="awaiting-source" reviewStatus={m.reviewStatus} />
+          <ReviewBadge status={m.reviewStatus} />
         </div>
         <p>{m.regions}</p>
-        <p className="fine">General information of our own. It is not taken from Abu Zahra’s book and has not yet been checked against a source.</p>
+        <p className="fine">General information of our own, not taken from Abu Zahra’s book.</p>
       </section>
       <p className="reminder">
         <Icon name="info" /> {SHARED_REMINDER}

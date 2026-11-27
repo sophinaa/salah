@@ -57,8 +57,10 @@ export function RulingList({ rulings = [], madhhab, status }) {
   );
 }
 
+/** Shown only once something has actually been checked; unchecked content carries no source label. */
 export function SourceBadge({ status = 'awaiting-source' }) {
   const checked = status === 'source-checked';
+  if (!checked) return null;
   return (
     <span className={`badge ${checked ? 'badge-checked' : 'badge-awaiting'}`}>
       <Icon name={checked ? 'check' : 'info'} />
@@ -85,6 +87,7 @@ export function StatusBadges({ sourceStatus, reviewStatus }) {
 export function SourceStatus({ item, heading = 'Source' }) {
   const status = sourceStatusOf(item);
   const verified = item?.verifiedSources || [];
+  if (!verified.length) return null; // nothing checked yet, so no book is shown as a source
   return (
     <details className="disclosure disclosure-quiet">
       <summary>
@@ -180,9 +183,10 @@ export function AudioButton({ id, src }) {
   );
 }
 
-/** A Qur’an passage is identified by surah. Any other wording is shown as awaiting source verification until checked. */
+/** A Qur’an passage is identified by surah. Other wording names a source only once it has been checked. */
 function RecSource({ rec }) {
   const verified = rec.verifiedSources || [];
+  if (!rec.quranRef && !verified.length) return null;
   return (
     <p className="fine rec-ref">
       {rec.quranRef && (
@@ -198,7 +202,6 @@ function RecSource({ rec }) {
             {v.locator ? `, ${v.locator}` : ''}
           </span>
         ))}
-      {!rec.quranRef && !verified.length && <SourceBadge />}
     </p>
   );
 }
@@ -419,7 +422,7 @@ export function Disclaimer({ compact = false }) {
     <aside className={`disclaimer${compact ? ' disclaimer-compact' : ''}`} aria-label="About this content">
       <Icon name="info" />
       <p>
-        <strong>An educational guide, not a replacement for a teacher.</strong> The Imams’ lives and legal methods are based on Muhammad Abu Zahra’s <cite>The Four Imams</cite> (trans. Aisha Bewley, Dar Al-Taqwa, 1999). The prayer rulings are <em>awaiting source verification</em> against each school’s manuals and <em>awaiting scholarly review</em>, so they should not be taken as definite rulings. Please learn with a qualified teacher where you can. <Link to="/sources">See sources</Link></p>
+        <strong>An educational guide, not a replacement for a teacher.</strong> The Imams’ lives and legal methods are based on Muhammad Abu Zahra’s <cite>The Four Imams</cite> (trans. Aisha Bewley, Dar Al-Taqwa, 1999). The prayer rulings are <em>awaiting scholarly review</em> and should not be taken as definite rulings. Please learn with a qualified teacher where you can. <Link to="/sources">See sources</Link></p>
     </aside>
   );
 }
@@ -442,19 +445,17 @@ export function NextStep({ to, title, text, eyebrow = 'Next step', onClick }) {
 
 /**
  * One quiet line per page saying what its content is still waiting for, instead of a
- * badge on every item. Source verification and scholarly review are listed separately.
+ * badge on every item.
  * Renders nothing once every item on the page has passed both.
  */
-export function ReviewNote({ statuses = ['awaiting-review'], sourceStatuses = ['awaiting-source'] }) {
+export function ReviewNote({ statuses = ['awaiting-review'] }) {
   const needsReview = !statuses.every((st) => st === 'reviewed');
-  const needsSource = !sourceStatuses.every((st) => st === 'source-checked');
-  if (!needsReview && !needsSource) return null;
+  if (!needsReview) return null;
   return (
     <p className="review-note">
       <Icon name="info" />
       <span>
-        {[needsSource && 'Awaiting source verification', needsReview && 'Awaiting scholarly review'].filter(Boolean).join(' · ')}
-        {' — please check with a qualified teacher.'}
+        Awaiting scholarly review — please check with a qualified teacher.
       </span>
     </p>
   );

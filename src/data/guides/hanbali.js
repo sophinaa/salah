@@ -64,7 +64,7 @@ export default {
         { part: 'Folding the hands', term: 'Sunnah', category: 'sunnah' },
       ],
       notes: [
-        'Several reports are recognised within the school concerning the exact placement of the hands. The placement shown is the one commonly taught and is awaiting source verification and scholarly review.',
+        'Several reports are recognised within the school concerning the exact placement of the hands. The placement shown is the one commonly taught and is awaiting scholarly review.',
       ],
       differently:
         'Shafi‘is fold the hands above the navel and below the chest; the well-known Maliki practice is to rest them by the sides.',

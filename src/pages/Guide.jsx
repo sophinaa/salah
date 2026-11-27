@@ -10,6 +10,17 @@ import { usePrefs } from '../state/prefs.jsx';
 import { useUI } from '../state/ui.jsx';
 import { useMarkSeen, useStepKeys, useSwipe, useTitle } from '../hooks.js';
 
+/** One dot per obligatory rak‘ah: filled where the recitation is generally aloud. */
+function RakahDots({ prayer }) {
+  return (
+    <span className="rakah-dots" aria-hidden="true">
+      {Array.from({ length: prayer.rakahs }, (_, k) => (
+        <i key={k} className={prayer.audible.includes(k + 1) ? 'is-aloud' : undefined} />
+      ))}
+    </span>
+  );
+}
+
 export const stepHref = (mode, prayer, n) => `/${mode}/${prayer}/${n}`;
 
 /** Resolve the current madhhab + prayer + steps from the URL, or null. */
@@ -154,7 +165,10 @@ export function GuideIndex() {
                   <span className="row-ar" lang="ar" dir="rtl" aria-hidden="true">
                     {p.arabic}
                   </span>
-                  <span className="row-meta">{saved > 1 ? `Resume · step ${saved}` : `${p.rakahs} rak‘ahs`}</span>
+                  <span className="row-meta">
+                    <RakahDots prayer={p} />
+                    {saved > 1 ? <span>Resume at step {saved}</span> : <span className="sr-only">{p.rakahs} rak‘ahs</span>}
+                  </span>
                   <Icon name="next" />
                 </Link>
               </li>
@@ -169,6 +183,14 @@ export function GuideIndex() {
             </li>
           ))}
         </ul>
+        <p className="dots-key" aria-hidden="true">
+          <span>
+            <span className="rakah-dots"><i className="is-aloud" /></span> rak‘ah generally recited aloud
+          </span>
+          <span>
+            <span className="rakah-dots"><i /></span> recited quietly
+          </span>
+        </p>
       </section>
 
       {marks.length > 0 && (
@@ -410,7 +432,7 @@ export function GuideStep() {
             </details>
             <details className="disclosure">
               <summary>
-                Rulings, notes and sources <Icon name="chevron" />
+                Rulings and notes <Icon name="chevron" />
               </summary>
               <div className="disclosure-body">
                 <RulingList rulings={step.rulings} madhhab={madhhab} status={step.reviewStatus} />
