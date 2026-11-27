@@ -299,6 +299,41 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); bord
 .badge .icon { width: 1rem; height: 1rem; }
 .badge-awaiting { background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--badge-line); }
 .badge-reviewed { background: var(--ok-bg); color: var(--heading); border: 1px solid var(--line-strong); }
+.badge-checked { background: var(--ok-bg); color: var(--heading); border: 1px solid var(--line-strong); }
+.status-badges { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; }
+.disclosure summary .badge { margin-left: 0.4rem; font-size: 0.8rem; white-space: normal; }
+.disclosure-quiet summary { flex-wrap: wrap; row-gap: 0.3rem; }
+.source-pending { margin: 0; padding: 0 1rem 1rem; }
+
+/* ── Book quotes and our summaries (Imam profiles) ───── */
+.sub-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; margin: 1.5rem 0 0.4rem; }
+.sub-head h3 { margin: 0; }
+.imam-profile { margin-top: 1rem; }
+.imam-profile h4.eyebrow { margin: 1.5rem 0 0.5rem; }
+.book-key { background: var(--surface-2); border-radius: var(--radius-sm); padding: 0.7rem 0.9rem; }
+.book-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+.book-section { margin-bottom: 0.5rem; }
+.book-section .book-list { margin-top: 0.75rem; }
+.book-item { border-left: 3px solid var(--line-strong); padding: 0.15rem 0 0.15rem 0.9rem; }
+.book-item.is-quote { border-left-color: var(--primary); }
+.book-kind {
+  display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--primary); border: 1px solid currentColor; border-radius: 4px; padding: 0.05rem 0.35rem; margin-bottom: 0.3rem;
+}
+.book-kind.is-summary, .is-summary > .book-kind { color: var(--muted); border-style: dashed; }
+.book-quote { margin: 0; font-family: var(--font-serif, Georgia, serif); font-size: 1.05rem; line-height: 1.6; color: var(--heading); }
+.book-summary { margin: 0; }
+.book-ref, .book-note { margin: 0.3rem 0 0; }
+.book-ref cite { font-style: italic; }
+.book-source { margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: 0.75rem; }
+.imams-intro { margin: 1.5rem 0; }
+.imams-message { margin: 1rem 0 0; padding: 0.9rem 1rem; background: var(--ok-bg); border-radius: var(--radius-sm); }
+.imams-message .book-kind { margin-right: 0.4rem; }
+.label-key { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+.label-key li { display: grid; gap: 0.3rem; justify-items: start; }
+.label-key p { margin: 0; }
+.facts.compact > div { padding: 0.4rem 0; }
+.review-note span { display: inline; }
 
 .callout {
   display: flex; gap: 0.75rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--line);

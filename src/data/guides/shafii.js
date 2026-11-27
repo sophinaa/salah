@@ -9,7 +9,7 @@ export default {
   madhhab: 'shafii',
   standingPose: 'folded-mid',
   sittingNote:
-    'Shafi‘i manuals describe some differences in posture for women. These are awaiting scholarly review and are not yet shown.',
+    'The Shafi‘i school describes some differences in posture for women. These are awaiting scholarly review and are not yet shown.',
   stages: {
     intention: {
       title: 'Intention',
@@ -24,7 +24,7 @@ export default {
       notes: ['The intention is made in the heart. Some Shafi‘i teachers recommend saying it quietly beforehand to help focus the heart; this is not required.'],
       differently:
         'All four schools agree the intention is in the heart. Shafi‘is count it as the first essential part (rukn) of the prayer; others classify it as a condition.',
-      sources: ['shafii-minhaj', 'shafii-umdah'],
+      checkAgainst: ['shafii-minhaj', 'shafii-umdah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -37,7 +37,7 @@ export default {
       rulings: [{ part: 'Facing the qiblah', term: 'Shart', category: 'condition' }],
       notes: [],
       differently: 'Facing the qiblah is agreed upon by all four schools.',
-      sources: ['shafii-minhaj'],
+      checkAgainst: ['shafii-minhaj'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -53,7 +53,7 @@ export default {
       ],
       notes: [],
       differently: 'Descriptions of how high the hands are raised differ slightly between schools — from shoulder level to the earlobes.',
-      sources: ['shafii-minhaj', 'shafii-umdah'],
+      checkAgainst: ['shafii-minhaj', 'shafii-umdah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -69,8 +69,8 @@ export default {
       ],
       notes: [],
       differently:
-        'Hanafis fold the hands below the navel; the well-known Maliki practice is to rest them by the sides; Hanbali manuals record reports about the exact placement.',
-      sources: ['shafii-minhaj', 'shafii-umdah'],
+        'Hanafis fold the hands below the navel; the well-known Maliki practice is to rest them by the sides; the Hanbali school records reports about the exact placement.',
+      checkAgainst: ['shafii-minhaj', 'shafii-umdah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -84,7 +84,7 @@ export default {
       notes: [],
       differently:
         'Hanafis and Hanbalis recite “Subhanaka Allahumma…”. In the Maliki school no opening supplication is recited in obligatory prayers.',
-      sources: ['shafii-minhaj', 'hadith-muslim'],
+      checkAgainst: ['shafii-minhaj', 'hadith-muslim'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -101,7 +101,7 @@ export default {
       notes: [],
       differently:
         'Hanafis and Hanbalis say the basmalah quietly and do not count it as a verse of al-Fatihah. Maliki practice commonly does not recite it in obligatory prayers.',
-      sources: ['shafii-minhaj', 'shafii-majmu'],
+      checkAgainst: ['shafii-minhaj', 'shafii-majmu'],
       variants: {
         laterRakah: {
           movement: ['Quietly say the ta‘awwudh (recommended in every rak‘ah).', 'Then say the basmalah as the first verse of al-Fatihah.'],
@@ -119,7 +119,7 @@ export default {
       rulings: [{ part: 'Reciting al-Fatihah in every rak‘ah', term: 'Rukn', category: 'obligatory' }],
       notes: ['In the Shafi‘i school this applies to everyone, including the follower behind an imam.'],
       differently: 'Hanafis teach the follower to listen silently; Malikis have the follower listen in audible prayers.',
-      sources: ['shafii-minhaj', 'shafii-umdah'],
+      checkAgainst: ['shafii-minhaj', 'shafii-umdah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -132,7 +132,7 @@ export default {
       rulings: [{ part: 'Saying Ameen', term: 'Sunnah', category: 'sunnah' }],
       notes: [],
       differently: 'Hanafis and Malikis generally say Ameen quietly.',
-      sources: ['shafii-minhaj', 'shafii-umdah'],
+      checkAgainst: ['shafii-minhaj', 'shafii-umdah'],
       variants: {
         quiet: { movement: ['After al-Fatihah, say “Amin” quietly — this is a quiet rak‘ah.'] },
       },
@@ -149,7 +149,7 @@ export default {
       rulings: [{ part: 'Adding a surah in the first two rak‘ahs', term: 'Sunnah', category: 'sunnah' }],
       notes: ['Behind an imam who recites aloud, the follower listens rather than reciting a surah.'],
       differently: 'All four schools add a surah in the first two rak‘ahs; in the Hanafi school it is wajib.',
-      sources: ['shafii-minhaj'],
+      checkAgainst: ['shafii-minhaj'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -168,7 +168,7 @@ export default {
       ],
       notes: [],
       differently: 'Hanafis and Malikis do not regularly raise their hands here; they rely on narrations in which the hands are raised at the start of the prayer.',
-      sources: ['shafii-minhaj', 'shafii-umdah'],
+      checkAgainst: ['shafii-minhaj', 'shafii-umdah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -181,7 +181,7 @@ export default {
       rulings: [{ part: 'Glorification in ruku‘', term: 'Sunnah', category: 'sunnah' }],
       notes: [],
       differently: 'In the Hanbali school saying it once is wajib.',
-      sources: ['shafii-minhaj'],
+      checkAgainst: ['shafii-minhaj'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -201,7 +201,7 @@ export default {
       ],
       notes: ['In the Shafi‘i school the imam, the follower and someone praying alone all say both phrases.'],
       differently: 'Hanafis teach that the imam says the first phrase and the follower the second.',
-      sources: ['shafii-minhaj', 'shafii-umdah'],
+      checkAgainst: ['shafii-minhaj', 'shafii-umdah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -219,7 +219,7 @@ export default {
       notes: ['In the Shafi‘i school, if it is left out, a prostration of forgetfulness (sujud al-sahw) is recommended. Awaiting scholarly review.'],
       differently:
         'Malikis recite qunut before ruku‘. Hanafis and Hanbalis do not recite it regularly in Fajr, except — in the Hanbali school — at times of communal calamity.',
-      sources: ['shafii-minhaj', 'shafii-umdah'],
+      checkAgainst: ['shafii-minhaj', 'shafii-umdah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -239,7 +239,7 @@ export default {
       ],
       notes: [],
       differently: 'In the Maliki school the hands are commonly placed down before the knees.',
-      sources: ['shafii-minhaj'],
+      checkAgainst: ['shafii-minhaj'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -258,7 +258,7 @@ export default {
       ],
       notes: [],
       differently: 'Malikis sit in tawarruk here. Hanafis do not require a specific supplication.',
-      sources: ['shafii-minhaj', 'shafii-umdah'],
+      checkAgainst: ['shafii-minhaj', 'shafii-umdah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -271,7 +271,7 @@ export default {
       rulings: [{ part: 'Prostration with stillness', term: 'Rukn', category: 'obligatory' }],
       notes: [],
       differently: 'The two prostrations are agreed upon by all schools.',
-      sources: ['shafii-minhaj'],
+      checkAgainst: ['shafii-minhaj'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -287,7 +287,7 @@ export default {
       rulings: [{ part: 'Brief sitting and pushing up with the hands', term: 'Sunnah', category: 'sunnah' }],
       notes: [],
       differently: 'Hanafis, and many Hanbalis, rise directly without the sitting of rest.',
-      sources: ['shafii-minhaj', 'shafii-umdah'],
+      checkAgainst: ['shafii-minhaj', 'shafii-umdah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -302,11 +302,11 @@ export default {
       recitations: ['tashahhud-ibn-abbas'],
       rulings: [{ part: 'First sitting and tashahhud', term: 'Sunnah (ab‘ad)', category: 'sunnah' }],
       notes: [
-        'Shafi‘i manuals also recommend a short salawat after the first tashahhud. Awaiting scholarly review.',
+        'The Shafi‘i school also recommends a short salawat after the first tashahhud. Awaiting scholarly review.',
         'How the index finger is used during the tashahhud is awaiting review by a qualified Shafi‘i teacher.',
       ],
       differently: 'In the Hanbali school the first tashahhud is wajib, and in the Hanafi school wajib (in its own sense).',
-      sources: ['shafii-minhaj', 'hadith-muslim'],
+      checkAgainst: ['shafii-minhaj', 'hadith-muslim'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -323,7 +323,7 @@ export default {
       rulings: [{ part: 'Raising the hands and takbir', term: 'Sunnah', category: 'sunnah' }],
       notes: [],
       differently: 'Hanafis and Malikis do not raise their hands here.',
-      sources: ['shafii-minhaj'],
+      checkAgainst: ['shafii-minhaj'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -345,7 +345,7 @@ export default {
         'How the index finger is used during the tashahhud is awaiting review by a qualified Shafi‘i teacher.',
       ],
       differently: 'Hanafis sit in iftirash here. Hanbalis sit in tawarruk only in prayers that have two tashahhuds.',
-      sources: ['shafii-minhaj', 'shafii-umdah'],
+      checkAgainst: ['shafii-minhaj', 'shafii-umdah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -361,7 +361,7 @@ export default {
       ],
       notes: [],
       differently: 'Hanafis classify the salawat here as sunnah.',
-      sources: ['shafii-minhaj', 'shafii-umdah'],
+      checkAgainst: ['shafii-minhaj', 'shafii-umdah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -374,7 +374,7 @@ export default {
       rulings: [{ part: 'Supplication before the salam', term: 'Sunnah', category: 'sunnah' }],
       notes: [],
       differently: 'All schools encourage a supplication here.',
-      sources: ['shafii-minhaj', 'hadith-muslim'],
+      checkAgainst: ['shafii-minhaj', 'hadith-muslim'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -390,7 +390,7 @@ export default {
       ],
       notes: [],
       differently: 'In the Maliki school a single salam is commonly said. Hanbalis regard both salams as essential.',
-      sources: ['shafii-minhaj', 'shafii-umdah'],
+      checkAgainst: ['shafii-minhaj', 'shafii-umdah'],
       reviewStatus: REVIEW.AWAITING,
     },
   },

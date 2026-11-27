@@ -5,7 +5,7 @@ import { RECITATIONS, SHORT_SURAH_CHOICES } from '../data/recitations.js';
 import { buildSteps, GUIDES } from '../guide/builder.js';
 import { Icon } from '../components/Icon.jsx';
 import { Figure, poseLabel } from '../components/Figure.jsx';
-import { PageHead, ReviewNote, RulingList, SourceList, RecitationCard, MadhhabChooser, madhhabName, NextStep } from '../components/common.jsx';
+import { PageHead, ReviewNote, RulingList, SourceStatus, RecitationCard, MadhhabChooser, madhhabName, NextStep } from '../components/common.jsx';
 import { usePrefs } from '../state/prefs.jsx';
 import { useUI } from '../state/ui.jsx';
 import { useMarkSeen, useStepKeys, useSwipe, useTitle } from '../hooks.js';
@@ -421,7 +421,7 @@ export function GuideStep() {
                     ))}
                   </ul>
                 )}
-                <SourceList ids={step.sources} />
+                <SourceStatus item={step} />
               </div>
             </details>
           </div>

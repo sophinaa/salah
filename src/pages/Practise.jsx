@@ -342,7 +342,7 @@ export default function Practise() {
           ))}
         </ul>
         <p className="fine">
-          <Icon name="info" /> Questions are drawn only from content already in this guide, which is <em>awaiting scholarly review</em>.
+          <Icon name="info" /> Questions are drawn only from content already in this guide, which is <em>awaiting source verification and scholarly review</em>.
         </p>
       </div>
     );

@@ -1,9 +1,62 @@
 import { Link, useNavigate, useParams } from 'react-router';
 import { MADHHABS, MADHHAB_BY_ID, SHARED_REMINDER } from '../data/madhhabs.js';
+import { IMAMS, IMAMS_MESSAGE, IMAMS_STATUS, BOOK_CONTEXT } from '../data/imams.js';
+import { SOURCES } from '../data/sources.js';
 import { Icon } from '../components/Icon.jsx';
-import { PageHead, ReviewNote, SourceList, NextStep } from '../components/common.jsx';
+import { PageHead, NextStep, StatusBadges, BookItem, bookRefText } from '../components/common.jsx';
 import { usePrefs } from '../state/prefs.jsx';
 import { useMarkSeen, useTitle } from '../hooks.js';
+
+const BOOK = SOURCES['abu-zahra'];
+
+/** Life and legal method of the school's Imam, from Abu Zahra's The Four Imams. */
+function ImamProfile({ id }) {
+  const im = IMAMS[id];
+  if (!im) return null;
+  return (
+    <section className="imam-profile" aria-labelledby="imam-h">
+      <div className="sub-head">
+        <h3 id="imam-h">{im.name}</h3>
+        <StatusBadges sourceStatus={IMAMS_STATUS.sourceStatus} reviewStatus={IMAMS_STATUS.reviewStatus} />
+      </div>
+      <p className="muted">
+        {im.dates} · {im.place}
+        <span className="fine"> (dates: {bookRefText(im.datesRef)})</span>
+      </p>
+      <p className="fine book-key">
+        <strong>How to read this:</strong> <span className="book-kind">From the book</span> marks Abu Zahra’s exact words, in Aisha Bewley’s translation.{' '}
+        <span className="book-kind is-summary">Our summary</span> marks our own plain-English summary of that section. Page numbers show where each section begins in the book.
+      </p>
+
+      <h4 className="eyebrow">His life</h4>
+      {im.life.map((sec, i) => (
+        <details className="disclosure book-section" key={sec.heading} open={i === 0}>
+          <summary>
+            {sec.heading}
+            <Icon name="chevron" />
+          </summary>
+          <ul className="book-list">
+            {sec.items.map((it) => (
+              <BookItem key={it.text} item={it} />
+            ))}
+          </ul>
+        </details>
+      ))}
+
+      <h4 className="eyebrow">How he derived rulings</h4>
+      <ul className="book-list">
+        <BookItem item={im.method.intro} />
+        {im.method.items.map((it) => (
+          <BookItem key={it.text} item={it} />
+        ))}
+      </ul>
+
+      <p className="fine book-source">
+        <span className="label">Source:</span> {BOOK.author}, <cite>{BOOK.title}</cite>, translated by {BOOK.translator}, edited by {BOOK.editors} ({BOOK.edition}). Checked {IMAMS_STATUS.checkedOn}. This book is used only for the Imams’ lives and methods, not for prayer rulings.
+      </p>
+    </section>
+  );
+}
 
 function Detail({ m }) {
   const { prefs, chooseMadhhab } = usePrefs();
@@ -21,36 +74,19 @@ function Detail({ m }) {
             </span>
           </h2>
         </div>
-        <ReviewNote statuses={[m.reviewStatus]} />
       </header>
-      <dl className="facts">
-        <div>
-          <dt>The imam</dt>
-          <dd>
-            <strong>{m.imam.name}</strong>{' '}
-            <span className="muted">
-              ({m.imam.dates}, {m.imam.place})
-            </span>
-            <p>{m.imam.about}</p>
-          </dd>
+      <ImamProfile id={m.id} />
+      <section className="section-tight" aria-labelledby="regions-h">
+        <div className="sub-head">
+          <h3 id="regions-h">Where it is commonly followed</h3>
+          <StatusBadges sourceStatus="awaiting-source" reviewStatus={m.reviewStatus} />
         </div>
-        <div>
-          <dt>Where it is commonly followed</dt>
-          <dd>
-            <p>{m.regions}</p>
-          </dd>
-        </div>
-        <div>
-          <dt>General approach</dt>
-          <dd>
-            <p>{m.approach}</p>
-          </dd>
-        </div>
-      </dl>
+        <p>{m.regions}</p>
+        <p className="fine">General information of our own. It is not taken from Abu Zahra’s book and has not yet been checked against a source.</p>
+      </section>
       <p className="reminder">
         <Icon name="info" /> {SHARED_REMINDER}
       </p>
-      <SourceList ids={m.sources} heading="Further reading" />
       <div className="panel-actions">
         {selected ? (
           <Link className="btn btn-primary" to="/guide">
@@ -108,6 +144,16 @@ export default function Madhhabs() {
           </li>
         ))}
       </ul>
+      <section className="imams-intro" aria-label="From The Four Imams">
+        <ul className="book-list">
+          {BOOK_CONTEXT.map((it) => (
+            <BookItem key={it.text} item={it} />
+          ))}
+        </ul>
+        <p className="imams-message">
+          <span className="book-kind is-summary">Our summary</span> {IMAMS_MESSAGE}
+        </p>
+      </section>
       {current ? (
         <Detail m={current} />
       ) : (

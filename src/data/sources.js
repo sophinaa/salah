@@ -1,12 +1,35 @@
 /**
- * Source registry. Every step, comparison topic and recitation refers to these
- * ids. Chapter / page locators are deliberately left empty until a reviewer
- * supplies the exact reference from a specific edition — we do not guess them.
+ * Source registry.
+ *
+ * `use` says how a source is used on the site:
+ *  - 'checked': the site's content was actually checked against this book
+ *    (currently only Abu Zahra, for the Imam profiles and legal methodology).
+ *  - 'planned': a recognised manual that rulings are still waiting to be checked
+ *    against. Until that happens it is NEVER shown as the source of a ruling.
+ *    It appears only on the Sources page, in the list of manuals awaiting verification.
  */
 export const SOURCES = {
+  // ── Background: the Imams and their methods ─────────────
+  'abu-zahra': {
+    school: 'background',
+    use: 'checked',
+    title: 'The Four Imams: The Lives and Teaching of Their Founders',
+    author: 'Muhammad Abu Zahra',
+    translator: 'Aisha Bewley',
+    editors: 'Abdalhaqq Bewley and Muhammad Isa Waley',
+    edition: 'Dar Al-Taqwa, London, 1999',
+    kind: 'Biography and legal methodology',
+    usedFor: 'The four Imam profiles and the explanations of each school’s legal methodology.',
+    notUsedFor: 'Step-by-step prayer instructions or school rulings. It is a study of the Imams’ lives and legal methods, not a prayer manual.',
+    note: 'A study of the lives of the four Imams, the history of their schools, and the legal principles each one used.',
+    locatorNote: 'References give the book’s part and section heading, and the page that section begins on, as printed in the book’s table of contents. The copy we used does not show page numbers inside the text, so exact pages for single sentences are not given.',
+    checkedOn: '2026-11-27',
+  },
+
   // ── Hanafi ───────────────────────────────────────────────
   'hanafi-nur': {
     school: 'hanafi',
+    use: 'planned',
     title: 'Nur al-Idah and its commentary Maraqi al-Falah',
     author: 'Hasan al-Shurunbulali',
     kind: 'Classical manual',
@@ -14,6 +37,7 @@ export const SOURCES = {
   },
   'hanafi-hidayah': {
     school: 'hanafi',
+    use: 'planned',
     title: 'al-Hidayah',
     author: 'Burhan al-Din al-Marghinani',
     kind: 'Classical manual',
@@ -21,6 +45,7 @@ export const SOURCES = {
   },
   'hanafi-radd': {
     school: 'hanafi',
+    use: 'planned',
     title: 'Radd al-Muhtar',
     author: 'Ibn ‘Abidin',
     kind: 'Classical reference work',
@@ -30,6 +55,7 @@ export const SOURCES = {
   // ── Maliki ───────────────────────────────────────────────
   'maliki-risalah': {
     school: 'maliki',
+    use: 'planned',
     title: 'al-Risalah',
     author: 'Ibn Abi Zayd al-Qayrawani',
     kind: 'Classical manual',
@@ -37,6 +63,7 @@ export const SOURCES = {
   },
   'maliki-khalil': {
     school: 'maliki',
+    use: 'planned',
     title: 'al-Mukhtasar',
     author: 'Khalil ibn Ishaq al-Jundi',
     kind: 'Classical manual',
@@ -44,6 +71,7 @@ export const SOURCES = {
   },
   'maliki-muwatta': {
     school: 'maliki',
+    use: 'planned',
     title: 'al-Muwatta’',
     author: 'Imam Malik ibn Anas',
     kind: 'Hadith and legal compilation',
@@ -53,6 +81,7 @@ export const SOURCES = {
   // ── Shafi‘i ──────────────────────────────────────────────
   'shafii-minhaj': {
     school: 'shafii',
+    use: 'planned',
     title: 'Minhaj al-Talibin',
     author: 'Imam al-Nawawi',
     kind: 'Classical manual',
@@ -60,6 +89,7 @@ export const SOURCES = {
   },
   'shafii-umdah': {
     school: 'shafii',
+    use: 'planned',
     title: '‘Umdat al-Salik',
     author: 'Ibn al-Naqib al-Misri',
     kind: 'Classical manual',
@@ -67,6 +97,7 @@ export const SOURCES = {
   },
   'shafii-majmu': {
     school: 'shafii',
+    use: 'planned',
     title: 'al-Majmu‘ Sharh al-Muhadhdhab',
     author: 'Imam al-Nawawi',
     kind: 'Classical reference work',
@@ -76,6 +107,7 @@ export const SOURCES = {
   // ── Hanbali ──────────────────────────────────────────────
   'hanbali-zad': {
     school: 'hanbali',
+    use: 'planned',
     title: 'Zad al-Mustaqni‘',
     author: 'Sharaf al-Din al-Hajjawi',
     kind: 'Classical manual',
@@ -83,6 +115,7 @@ export const SOURCES = {
   },
   'hanbali-rawd': {
     school: 'hanbali',
+    use: 'planned',
     title: 'al-Rawd al-Murbi‘',
     author: 'Mansur al-Buhuti',
     kind: 'Classical commentary',
@@ -90,6 +123,7 @@ export const SOURCES = {
   },
   'hanbali-umdah': {
     school: 'hanbali',
+    use: 'planned',
     title: '‘Umdat al-Fiqh',
     author: 'Ibn Qudamah al-Maqdisi',
     kind: 'Classical manual',
@@ -99,6 +133,7 @@ export const SOURCES = {
   // ── Shared primary sources ───────────────────────────────
   quran: {
     school: 'shared',
+    use: 'planned',
     title: 'The Qur’an',
     author: '',
     kind: 'Primary source',
@@ -106,6 +141,7 @@ export const SOURCES = {
   },
   'hadith-bukhari': {
     school: 'shared',
+    use: 'planned',
     title: 'Sahih al-Bukhari',
     author: 'Imam al-Bukhari',
     kind: 'Hadith collection',
@@ -113,6 +149,7 @@ export const SOURCES = {
   },
   'hadith-muslim': {
     school: 'shared',
+    use: 'planned',
     title: 'Sahih Muslim',
     author: 'Imam Muslim',
     kind: 'Hadith collection',
@@ -120,6 +157,7 @@ export const SOURCES = {
   },
   'hadith-abudawud': {
     school: 'shared',
+    use: 'planned',
     title: 'Sunan Abi Dawud',
     author: 'Imam Abu Dawud',
     kind: 'Hadith collection',
@@ -127,6 +165,7 @@ export const SOURCES = {
   },
   'hadith-tirmidhi': {
     school: 'shared',
+    use: 'planned',
     title: 'Jami‘ al-Tirmidhi',
     author: 'Imam al-Tirmidhi',
     kind: 'Hadith collection',
@@ -134,4 +173,5 @@ export const SOURCES = {
   },
 };
 
-export const LOCATOR_PENDING = 'Chapter and page reference awaiting scholarly review';
+export const CHECKED_SOURCES = Object.keys(SOURCES).filter((id) => SOURCES[id].use === 'checked');
+

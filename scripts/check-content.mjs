@@ -21,8 +21,10 @@ for (const [mid, g] of Object.entries(GUIDES)) {
       (v.rulings || []).forEach((r) => RULING_CATEGORIES[r.category] || err(`${mid}.${key}: bad category ${r.category}`));
       if (v.pose && v.pose !== '@standing' && !POSES.includes(v.pose)) err(`${mid}.${key}: unknown pose ${v.pose}`);
     }
-    (s.sources || []).forEach((x) => SOURCES[x] || err(`${mid}.${key}: unknown source ${x}`));
-    if (!s.sources?.length) err(`${mid}.${key}: no sources`);
+    (s.checkAgainst || []).forEach((x) => SOURCES[x] || err(`${mid}.${key}: unknown manual ${x}`));
+    if (!s.checkAgainst?.length) err(`${mid}.${key}: no manual to check against`);
+    if (s.sources) err(`${mid}.${key}: uses "sources"; unchecked manuals belong in checkAgainst`);
+    (s.verifiedSources || []).forEach((v) => (SOURCES[v.source] && v.locator && v.checkedOn) || err(`${mid}.${key}: verifiedSources needs source, locator and checkedOn`));
     if (!s.differently) err(`${mid}.${key}: missing "differently"`);
     if (!s.rulings?.length) err(`${mid}.${key}: missing rulings`);
     if (!s.reviewStatus) err(`${mid}.${key}: missing reviewStatus`);
@@ -38,11 +40,32 @@ for (const [mid, g] of Object.entries(GUIDES)) {
     console.log(`  ${mid.padEnd(8)} ${p.id.padEnd(9)} ${String(steps.length).padStart(3)} steps`);
   }
 }
-Object.entries(RECITATIONS).forEach(([id, r]) => (r.refs || []).forEach((x) => SOURCES[x.source] || err(`recitation ${id}: unknown source ${x.source}`)));
+Object.entries(RECITATIONS).forEach(([id, r]) => {
+  if (r.refs) err(`recitation ${id}: uses "refs"; use quranRef / checkAgainst / verifiedSources`);
+  (r.checkAgainst || []).forEach((x) => SOURCES[x.source] || err(`recitation ${id}: unknown source ${x.source}`));
+});
 COMPARISON_TOPICS.forEach((t) => {
-  t.sources.forEach((x) => SOURCES[x] || err(`topic ${t.id}: unknown source ${x}`));
+  if (t.sources) err(`topic ${t.id}: uses "sources"; unchecked manuals belong in checkAgainst`);
+  t.checkAgainst.forEach((x) => SOURCES[x] || err(`topic ${t.id}: unknown manual ${x}`));
   MADHHABS.forEach((m) => (m.id in t.practices) || err(`topic ${t.id}: missing ${m.id}`));
 });
+
+// Imam profiles: every item is a quote or our summary, with a full reference to the checked book.
+const { IMAMS, BOOK_CONTEXT } = await import('../src/data/imams.js');
+const imamItems = [...BOOK_CONTEXT];
+for (const m of MADHHABS) {
+  const im = IMAMS[m.id];
+  if (!im) { err(`imam profile missing for ${m.id}`); continue; }
+  im.life.forEach((sec) => imamItems.push(...sec.items));
+  imamItems.push(im.method.intro, ...im.method.items, { kind: 'summary', text: 'dates', ref: im.datesRef });
+}
+imamItems.forEach((it) => {
+  if (!['quote', 'summary'].includes(it.kind)) err(`imam item has kind ${it.kind}: ${it.text?.slice(0, 40)}`);
+  const r = it.ref || {};
+  if (!r.part || !r.section || r.from == null) err(`imam item missing part/section/page: ${it.text?.slice(0, 40)}`);
+});
+if (SOURCES['abu-zahra']?.use !== 'checked') err('abu-zahra must be marked as checked');
+console.log(`  imam profiles: ${imamItems.length} referenced items`);
 
 // Practice questions: generated only from existing data, valid for every school.
 const Q = await import('../src/practice/questions.js');

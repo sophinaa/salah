@@ -14,7 +14,8 @@ import { REVIEW } from '../review.js';
  *   rulings: [{ part, term, category }] — provisional classification in this school
  *   notes: string[]
  *   differently: string                 — "Why might I see someone doing this differently?"
- *   sources: string[]                   — ids from data/sources.js
+ *   checkAgainst: string[]              — manuals (ids in data/sources.js) this ruling still has to be checked against. NOT shown as sources.
+ *   verifiedSources?: [{source, locator, checkedOn}] — added only once the ruling has actually been checked
  *   notPractised: boolean               — stage is shown only as an explanatory note
  *   variants: { laterRakah | twoRakah | quiet : partial overrides }
  *   reviewStatus
@@ -23,7 +24,7 @@ export default {
   madhhab: 'hanafi',
   standingPose: 'folded-low',
   sittingNote:
-    'Hanafi manuals describe some differences in posture for women, for example in sitting and prostration. These are awaiting scholarly review and are not yet shown.',
+    'The Hanafi school describes some differences in posture for women, for example in sitting and prostration. These are awaiting scholarly review and are not yet shown.',
   stages: {
     intention: {
       title: 'Intention',
@@ -38,7 +39,7 @@ export default {
       notes: ['The intention is made in the heart. It does not need to be spoken aloud.'],
       differently:
         'All four schools agree the intention is in the heart. Some people quietly say their intention with the tongue as well; scholars discuss whether this is recommended, but it is never required to say it aloud.',
-      sources: ['hanafi-nur'],
+      checkAgainst: ['hanafi-nur'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -52,7 +53,7 @@ export default {
       notes: [],
       differently:
         'Facing the qiblah is agreed upon by all four schools. Small differences you may notice are about where to look and how far apart to place the feet.',
-      sources: ['hanafi-nur'],
+      checkAgainst: ['hanafi-nur'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -69,10 +70,10 @@ export default {
         { part: 'Opening takbir', term: 'Fard', category: 'obligatory' },
         { part: 'Raising the hands', term: 'Sunnah', category: 'sunnah' },
       ],
-      notes: ['Hanafi manuals classify the opening takbir among the conditions of the prayer.'],
+      notes: ['In the Hanafi school, the opening takbir is commonly classified among the conditions of the prayer.'],
       differently:
         'All schools begin with “Allahu akbar”. Descriptions of how high the hands are raised differ slightly — from shoulder level to the earlobes — because different narrations describe the Prophet’s ﷺ practice.',
-      sources: ['hanafi-nur', 'hanafi-hidayah'],
+      checkAgainst: ['hanafi-nur', 'hanafi-hidayah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -92,8 +93,8 @@ export default {
       ],
       notes: [],
       differently:
-        'Hand position is one of the most visible differences. Maliki practice is commonly to let the hands rest by the sides; Shafi‘is fold them above the navel and below the chest; Hanbali manuals record reports about the exact placement. Each is a recognised interpretation.',
-      sources: ['hanafi-nur', 'hanafi-hidayah'],
+        'Hand position is one of the most visible differences. Maliki practice is commonly to let the hands rest by the sides; Shafi‘is fold them above the navel and below the chest; the Hanbali school records reports about the exact placement. Each is a recognised interpretation.',
+      checkAgainst: ['hanafi-nur', 'hanafi-hidayah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -106,8 +107,8 @@ export default {
       rulings: [{ part: 'Opening supplication', term: 'Sunnah', category: 'sunnah' }],
       notes: [],
       differently:
-        'Shafi‘is commonly recite a different authentic supplication (“Wajjahtu…”). In the Maliki school an opening supplication is not recited in obligatory prayers.',
-      sources: ['hanafi-nur'],
+        'Shafi‘is commonly recite a different supplication (“Wajjahtu…”). In the Maliki school an opening supplication is not recited in obligatory prayers.',
+      checkAgainst: ['hanafi-nur'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -124,7 +125,7 @@ export default {
       notes: [],
       differently:
         'Shafi‘is treat the basmalah as a verse of al-Fatihah and say it aloud in audible prayers. Maliki practice commonly does not recite it in obligatory prayers.',
-      sources: ['hanafi-nur'],
+      checkAgainst: ['hanafi-nur'],
       variants: {
         laterRakah: {
           title: 'Saying the basmalah',
@@ -149,7 +150,7 @@ export default {
       ],
       differently:
         'Shafi‘is hold that everyone — including the follower behind an imam — must recite al-Fatihah. You may therefore see people near you reciting while the imam recites.',
-      sources: ['hanafi-nur', 'hanafi-hidayah'],
+      checkAgainst: ['hanafi-nur', 'hanafi-hidayah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -163,7 +164,7 @@ export default {
       notes: [],
       differently:
         'In the Shafi‘i and Hanbali schools, Ameen is said aloud in prayers where the imam recites aloud, based on narrations they consider stronger on this point.',
-      sources: ['hanafi-nur', 'hanafi-hidayah'],
+      checkAgainst: ['hanafi-nur', 'hanafi-hidayah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -178,7 +179,7 @@ export default {
       notes: [],
       differently:
         'All four schools add a surah in the first two rak‘ahs. Its classification differs — in the other schools it is generally sunnah rather than wajib.',
-      sources: ['hanafi-nur'],
+      checkAgainst: ['hanafi-nur'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -199,7 +200,7 @@ export default {
       notes: ['The hands are not raised before ruku‘ in the Hanafi school.'],
       differently:
         'Shafi‘is and Hanbalis raise their hands before going into ruku‘ and when rising from it, based on narrations describing this practice. Hanafis rely on other narrations in which the hands are raised only at the start.',
-      sources: ['hanafi-nur', 'hanafi-hidayah'],
+      checkAgainst: ['hanafi-nur', 'hanafi-hidayah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -216,7 +217,7 @@ export default {
       notes: [],
       differently:
         'The wording is shared by all schools. In the Hanbali school saying it once is wajib, and other schools classify it as sunnah or recommended.',
-      sources: ['hanafi-nur'],
+      checkAgainst: ['hanafi-nur'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -239,7 +240,7 @@ export default {
       ],
       differently:
         'Shafi‘is and Hanbalis raise their hands as they rise. In the Shafi‘i school everyone — imam and follower — says both phrases.',
-      sources: ['hanafi-nur', 'hanafi-hidayah'],
+      checkAgainst: ['hanafi-nur', 'hanafi-hidayah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -261,7 +262,7 @@ export default {
       notes: [],
       differently:
         'In the Maliki school the hands are commonly placed on the ground before the knees, based on a different narration.',
-      sources: ['hanafi-nur'],
+      checkAgainst: ['hanafi-nur'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -279,7 +280,7 @@ export default {
       notes: ['No specific supplication is required here in obligatory prayers in the Hanafi school.'],
       differently:
         'Shafi‘is recommend a supplication asking for forgiveness here, and in the Hanbali school saying “Rabbighfir li” once is wajib.',
-      sources: ['hanafi-nur'],
+      checkAgainst: ['hanafi-nur'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -295,7 +296,7 @@ export default {
       ],
       notes: [],
       differently: 'The two prostrations are agreed upon by all schools.',
-      sources: ['hanafi-nur'],
+      checkAgainst: ['hanafi-nur'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -312,7 +313,7 @@ export default {
       notes: [],
       differently:
         'Shafi‘is sit briefly (the “sitting of rest”) before standing up, and push up from the ground with their hands.',
-      sources: ['hanafi-nur'],
+      checkAgainst: ['hanafi-nur'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -332,8 +333,8 @@ export default {
       ],
       notes: ['How the index finger is used during the tashahhud is awaiting review by a qualified Hanafi teacher.'],
       differently:
-        'Each school adopts a different authentic narration of the tashahhud wording. Shafi‘is use the narration of Ibn ‘Abbas and Malikis that of ‘Umar.',
-      sources: ['hanafi-nur', 'hadith-bukhari'],
+        'Each school adopts a different narration of the tashahhud wording. Shafi‘is use the narration of Ibn ‘Abbas and Malikis that of ‘Umar.',
+      checkAgainst: ['hanafi-nur', 'hadith-bukhari'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -350,7 +351,7 @@ export default {
       rulings: [{ part: 'Takbir when moving', term: 'Sunnah', category: 'sunnah' }],
       notes: ['The hands are not raised here in the Hanafi school.'],
       differently: 'Shafi‘is and Hanbalis raise their hands when standing up after the first tashahhud.',
-      sources: ['hanafi-nur'],
+      checkAgainst: ['hanafi-nur'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -370,7 +371,7 @@ export default {
       notes: ['How the index finger is used during the tashahhud is awaiting review by a qualified Hanafi teacher.'],
       differently:
         'Malikis sit in tawarruk (on the left hip) in every sitting, and Shafi‘is do so in the final sitting. Hanafis sit in iftirash in both.',
-      sources: ['hanafi-nur', 'hanafi-hidayah'],
+      checkAgainst: ['hanafi-nur', 'hanafi-hidayah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -383,7 +384,7 @@ export default {
       rulings: [{ part: 'Salawat in the final sitting', term: 'Sunnah', category: 'sunnah' }],
       notes: [],
       differently: 'In the Shafi‘i and Hanbali schools, sending prayers upon the Prophet ﷺ in the final sitting is an essential part (rukn) of the prayer.',
-      sources: ['hanafi-nur'],
+      checkAgainst: ['hanafi-nur'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -396,7 +397,7 @@ export default {
       rulings: [{ part: 'Supplication before the salam', term: 'Sunnah', category: 'sunnah' }],
       notes: [],
       differently: 'All schools encourage a supplication here. Which supplications are preferred varies.',
-      sources: ['hanafi-nur'],
+      checkAgainst: ['hanafi-nur'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -413,7 +414,7 @@ export default {
       notes: [],
       differently:
         'In the Maliki school a single salam, “As-salamu ‘alaykum”, is commonly said, turning slightly to the right. Shafi‘is regard the first salam as essential and the second as sunnah.',
-      sources: ['hanafi-nur'],
+      checkAgainst: ['hanafi-nur'],
       reviewStatus: REVIEW.AWAITING,
     },
   },

@@ -43,7 +43,7 @@ export const FAQ = [
     q: 'Can I pray behind an imam from another madhhab?',
     a: [
       'Muslims following different schools have prayed together in congregation throughout history, and scholars across the schools have generally permitted this.',
-      'The manuals discuss some technical details. In practice, follow the imam’s movements, and ask a teacher if you have a particular question.',
+      'The schools discuss some technical details. In practice, follow the imam’s movements, and ask a teacher if you have a particular question.',
     ],
     reviewStatus: REVIEW.AWAITING,
   },

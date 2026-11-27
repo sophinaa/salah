@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { MADHHABS } from '../data/madhhabs.js';
+import { IMAMS } from '../data/imams.js';
 import { COMPARISON_TOPICS } from '../data/comparison.js';
 import { FAQ } from '../data/faq.js';
 import { RECITATIONS } from '../data/recitations.js';
@@ -15,7 +16,7 @@ const norm = (s) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ‘’']/g,
 function buildIndex(selected) {
   const items = [];
   MADHHABS.forEach((m) =>
-    items.push({ type: 'Madhhab', title: `The ${m.name} school`, text: [m.summary, m.imam.name, m.regions, m.approach].join(' '), to: `/madhhabs/${m.id}` })
+    items.push({ type: 'Madhhab', title: `The ${m.name} school`, text: [m.summary, IMAMS[m.id]?.name, IMAMS[m.id]?.place, ...(IMAMS[m.id]?.life ?? []).flatMap((x) => [x.heading, ...x.items.map((i) => i.text)]), ...(IMAMS[m.id]?.method.items ?? []).map((i) => i.text), m.regions].join(' '), to: `/madhhabs/${m.id}` })
   );
   COMPARISON_TOPICS.forEach((t) =>
     items.push({ type: 'Comparison', title: t.title, text: [t.intro, ...Object.values(t.practices)].filter(Boolean).join(' '), to: `/compare?topic=${t.id}` })

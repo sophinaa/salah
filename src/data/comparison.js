@@ -23,7 +23,7 @@ export const COMPARISON_TOPICS = [
       hanbali: 'Folded, with recognised reports concerning their exact placement.',
     },
     poses: { hanafi: 'folded-low', maliki: 'sides', shafii: 'folded-mid', hanbali: 'folded-low' },
-    sources: ['hanafi-nur', 'maliki-risalah', 'maliki-khalil', 'shafii-minhaj', 'hanbali-zad'],
+    checkAgainst: ['hanafi-nur', 'maliki-risalah', 'maliki-khalil', 'shafii-minhaj', 'hanbali-zad'],
     reviewStatus: REVIEW.AWAITING,
   },
   {
@@ -36,7 +36,7 @@ export const COMPARISON_TOPICS = [
       shafii: 'At the opening takbir, before ruku‘, after rising from ruku‘ and when standing after the first tashahhud.',
       hanbali: 'Similar to the Shafi‘i practice.',
     },
-    sources: ['hanafi-hidayah', 'maliki-khalil', 'shafii-minhaj', 'hanbali-zad'],
+    checkAgainst: ['hanafi-hidayah', 'maliki-khalil', 'shafii-minhaj', 'hanbali-zad'],
     reviewStatus: REVIEW.AWAITING,
   },
   {
@@ -49,7 +49,7 @@ export const COMPARISON_TOPICS = [
       shafii: 'Aloud in prayers where the imam recites aloud.',
       hanbali: 'Aloud in prayers where the imam recites aloud.',
     },
-    sources: ['hanafi-hidayah', 'maliki-risalah', 'shafii-minhaj', 'hanbali-zad'],
+    checkAgainst: ['hanafi-hidayah', 'maliki-risalah', 'shafii-minhaj', 'hanbali-zad'],
     reviewStatus: REVIEW.AWAITING,
   },
   {
@@ -62,7 +62,7 @@ export const COMPARISON_TOPICS = [
       shafii: 'Recited and said aloud in audible prayers.',
       hanbali: 'Recited quietly.',
     },
-    sources: ['hanafi-nur', 'maliki-risalah', 'shafii-majmu', 'hanbali-zad'],
+    checkAgainst: ['hanafi-nur', 'maliki-risalah', 'shafii-majmu', 'hanbali-zad'],
     reviewStatus: REVIEW.AWAITING,
   },
   {
@@ -75,7 +75,7 @@ export const COMPARISON_TOPICS = [
       shafii: 'Recommended after rising from ruku‘ in the second rak‘ah.',
       hanbali: 'Not regularly performed in Fajr, except in particular circumstances such as a communal calamity.',
     },
-    sources: ['hanafi-hidayah', 'maliki-risalah', 'shafii-minhaj', 'hanbali-zad'],
+    checkAgainst: ['hanafi-hidayah', 'maliki-risalah', 'shafii-minhaj', 'hanbali-zad'],
     reviewStatus: REVIEW.AWAITING,
   },
   {
@@ -88,7 +88,7 @@ export const COMPARISON_TOPICS = [
       shafii: 'An odd number of rak‘ahs, with several valid formats.',
       hanbali: 'An odd number of rak‘ahs, with several valid formats.',
     },
-    sources: ['hanafi-hidayah', 'maliki-risalah', 'shafii-minhaj', 'hanbali-zad'],
+    checkAgainst: ['hanafi-hidayah', 'maliki-risalah', 'shafii-minhaj', 'hanbali-zad'],
     reviewStatus: REVIEW.AWAITING,
   },
   {
@@ -100,7 +100,7 @@ export const COMPARISON_TOPICS = [
     practices: { hanafi: null, maliki: null, shafii: null, hanbali: null },
     withheldMessage:
       'The specific practice of each school will be shown here once it has been checked by a qualified teacher from that madhhab.',
-    sources: ['hanafi-radd', 'maliki-khalil', 'shafii-minhaj', 'hanbali-rawd'],
+    checkAgainst: ['hanafi-radd', 'maliki-khalil', 'shafii-minhaj', 'hanbali-rawd'],
     reviewStatus: REVIEW.AWAITING,
   },
   {
@@ -123,7 +123,7 @@ export const COMPARISON_TOPICS = [
     },
     footnote:
       'These describe the general practice. Some schools describe differences for women; these are awaiting scholarly review.',
-    sources: ['hanafi-nur', 'maliki-risalah', 'shafii-minhaj', 'hanbali-zad'],
+    checkAgainst: ['hanafi-nur', 'maliki-risalah', 'shafii-minhaj', 'hanbali-zad'],
     reviewStatus: REVIEW.AWAITING,
   },
 ];

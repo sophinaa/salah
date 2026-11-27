@@ -9,7 +9,7 @@ export default {
   madhhab: 'maliki',
   standingPose: 'sides',
   sittingNote:
-    'Maliki manuals describe some differences in posture for women. These are awaiting scholarly review and are not yet shown.',
+    'The Maliki school describes some differences in posture for women. These are awaiting scholarly review and are not yet shown.',
   stages: {
     intention: {
       title: 'Intention',
@@ -24,7 +24,7 @@ export default {
       notes: ['The intention is made in the heart. It does not need to be spoken aloud.'],
       differently:
         'All four schools agree the intention is in the heart. Malikis count it among the obligatory acts (fara’id) of the prayer, while some other schools classify it as a condition — the practical result is the same.',
-      sources: ['maliki-risalah', 'maliki-khalil'],
+      checkAgainst: ['maliki-risalah', 'maliki-khalil'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -37,7 +37,7 @@ export default {
       rulings: [{ part: 'Facing the qiblah', term: 'Shart', category: 'condition' }],
       notes: [],
       differently: 'Facing the qiblah is agreed upon by all four schools.',
-      sources: ['maliki-risalah'],
+      checkAgainst: ['maliki-risalah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -54,7 +54,7 @@ export default {
       notes: ['Only the exact words “Allahu akbar” open the prayer.'],
       differently:
         'All schools begin with “Allahu akbar”. Descriptions of how high the hands are raised differ slightly between schools, based on different narrations.',
-      sources: ['maliki-risalah', 'maliki-khalil'],
+      checkAgainst: ['maliki-risalah', 'maliki-khalil'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -73,7 +73,7 @@ export default {
       ],
       differently:
         'Hanafis, Shafi‘is and Hanbalis fold the right hand over the left. The Maliki practice of sadl is connected with the school’s reliance on the established practice of Madinah.',
-      sources: ['maliki-risalah', 'maliki-khalil'],
+      checkAgainst: ['maliki-risalah', 'maliki-khalil'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -87,8 +87,8 @@ export default {
       rulings: [{ part: 'Opening supplication in obligatory prayer', term: 'Not recited (well-known position)', category: 'not-practised' }],
       notes: [],
       differently:
-        'Hanafis and Hanbalis recite “Subhanaka Allahumma…” here, and Shafi‘is commonly recite “Wajjahtu…”. Each relies on authentic narrations.',
-      sources: ['maliki-risalah', 'maliki-khalil'],
+        'Hanafis and Hanbalis recite “Subhanaka Allahumma…” here, and Shafi‘is commonly recite “Wajjahtu…”. Each relies on narrations of the Prophet’s ﷺ practice.',
+      checkAgainst: ['maliki-risalah', 'maliki-khalil'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -105,7 +105,7 @@ export default {
       notes: ['They may be recited in voluntary prayers.'],
       differently:
         'Hanafis and Hanbalis say the basmalah quietly. Shafi‘is treat it as a verse of al-Fatihah and say it aloud in audible prayers.',
-      sources: ['maliki-risalah', 'maliki-khalil'],
+      checkAgainst: ['maliki-risalah', 'maliki-khalil'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -122,7 +122,7 @@ export default {
       ],
       differently:
         'Shafi‘is require every person, including the follower, to recite al-Fatihah. Hanafis teach the follower to stay silent.',
-      sources: ['maliki-risalah', 'maliki-khalil'],
+      checkAgainst: ['maliki-risalah', 'maliki-khalil'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -135,7 +135,7 @@ export default {
       rulings: [{ part: 'Saying Ameen', term: 'Mandub (recommended)', category: 'recommended' }],
       notes: ['The school has further detail about whether the imam says Ameen in audible prayers. Awaiting scholarly review.'],
       differently: 'In the Shafi‘i and Hanbali schools, Ameen is said aloud in prayers where the imam recites aloud.',
-      sources: ['maliki-risalah', 'maliki-khalil'],
+      checkAgainst: ['maliki-risalah', 'maliki-khalil'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -149,7 +149,7 @@ export default {
       rulings: [{ part: 'Adding a surah in the first two rak‘ahs', term: 'Sunnah', category: 'sunnah' }],
       notes: [],
       differently: 'All four schools add a surah in the first two rak‘ahs; in the Hanafi school it is classified as wajib.',
-      sources: ['maliki-risalah'],
+      checkAgainst: ['maliki-risalah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -167,7 +167,7 @@ export default {
       notes: ['Whether the hands are raised, and other details of qunut, are awaiting scholarly review.'],
       differently:
         'Shafi‘is recite qunut after rising from ruku‘. Hanafis and Hanbalis do not recite qunut regularly in Fajr, except — in the Hanbali school — at times of communal calamity.',
-      sources: ['maliki-risalah', 'maliki-khalil'],
+      checkAgainst: ['maliki-risalah', 'maliki-khalil'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -187,7 +187,7 @@ export default {
       ],
       notes: ['Raising the hands at other points in the prayer has further detail within the school. Awaiting scholarly review.'],
       differently: 'Shafi‘is and Hanbalis raise their hands before going into ruku‘ and when rising from it.',
-      sources: ['maliki-risalah', 'maliki-khalil'],
+      checkAgainst: ['maliki-risalah', 'maliki-khalil'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -200,7 +200,7 @@ export default {
       rulings: [{ part: 'Glorification in ruku‘', term: 'Mandub (recommended)', category: 'recommended' }],
       notes: ['The Maliki school does not fix a specific number of repetitions.'],
       differently: 'Many teachers in other schools teach saying it three times; in the Hanbali school saying it once is wajib.',
-      sources: ['maliki-risalah'],
+      checkAgainst: ['maliki-risalah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -221,7 +221,7 @@ export default {
       ],
       notes: [],
       differently: 'Shafi‘is and Hanbalis raise their hands as they rise.',
-      sources: ['maliki-risalah', 'maliki-khalil'],
+      checkAgainst: ['maliki-risalah', 'maliki-khalil'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -241,7 +241,7 @@ export default {
       ],
       notes: [],
       differently: 'Hanafis, Shafi‘is and Hanbalis commonly place the knees on the ground before the hands, based on a different narration.',
-      sources: ['maliki-risalah'],
+      checkAgainst: ['maliki-risalah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -259,7 +259,7 @@ export default {
       notes: ['No specific supplication is fixed here; supplication is permitted.'],
       differently:
         'In the Maliki school every sitting of the prayer is in tawarruk. The other schools sit on the left foot (iftirash) between the prostrations.',
-      sources: ['maliki-risalah'],
+      checkAgainst: ['maliki-risalah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -272,7 +272,7 @@ export default {
       rulings: [{ part: 'Prostration with stillness', term: 'Fard', category: 'obligatory' }],
       notes: [],
       differently: 'The two prostrations are agreed upon by all schools.',
-      sources: ['maliki-risalah'],
+      checkAgainst: ['maliki-risalah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -285,7 +285,7 @@ export default {
       rulings: [{ part: 'Takbir when moving', term: 'Sunnah', category: 'sunnah' }],
       notes: [],
       differently: 'Shafi‘is sit briefly before standing up.',
-      sources: ['maliki-risalah'],
+      checkAgainst: ['maliki-risalah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -302,7 +302,7 @@ export default {
       notes: ['How the index finger is used during the tashahhud is awaiting review by a qualified Maliki teacher.'],
       differently:
         'Malikis use the tashahhud that ‘Umar taught from the pulpit, recorded in al-Muwatta’. Hanafis and Hanbalis use the narration of Ibn Mas‘ud, and Shafi‘is that of Ibn ‘Abbas.',
-      sources: ['maliki-risalah', 'maliki-muwatta'],
+      checkAgainst: ['maliki-risalah', 'maliki-muwatta'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -316,9 +316,9 @@ export default {
       ],
       recitations: ['takbir'],
       rulings: [{ part: 'Takbir', term: 'Sunnah', category: 'sunnah' }],
-      notes: ['Delaying the takbir until fully upright here is a feature of Maliki manuals. Awaiting scholarly review.'],
+      notes: ['Delaying the takbir until fully upright here is commonly taught in the Maliki school. Awaiting scholarly review.'],
       differently: 'Shafi‘is and Hanbalis raise their hands when standing up after the first tashahhud.',
-      sources: ['maliki-risalah', 'maliki-khalil'],
+      checkAgainst: ['maliki-risalah', 'maliki-khalil'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -334,7 +334,7 @@ export default {
       ],
       notes: ['How the index finger is used during the tashahhud is awaiting review by a qualified Maliki teacher.'],
       differently: 'Hanafis sit on the left foot (iftirash) in both sittings. Shafi‘is sit in tawarruk only in the final sitting.',
-      sources: ['maliki-risalah', 'maliki-khalil'],
+      checkAgainst: ['maliki-risalah', 'maliki-khalil'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -347,7 +347,7 @@ export default {
       rulings: [{ part: 'Salawat in the final sitting', term: 'Sunnah or fadilah (classified differently within the school)', category: 'mixed' }],
       notes: [],
       differently: 'In the Shafi‘i and Hanbali schools this is an essential part (rukn) of the prayer.',
-      sources: ['maliki-risalah', 'maliki-khalil'],
+      checkAgainst: ['maliki-risalah', 'maliki-khalil'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -360,7 +360,7 @@ export default {
       rulings: [{ part: 'Supplication before the salam', term: 'Mandub (recommended)', category: 'recommended' }],
       notes: [],
       differently: 'All schools encourage a supplication here.',
-      sources: ['maliki-risalah'],
+      checkAgainst: ['maliki-risalah'],
       reviewStatus: REVIEW.AWAITING,
     },
 
@@ -373,7 +373,7 @@ export default {
       rulings: [{ part: 'The closing salam', term: 'Fard', category: 'obligatory' }],
       notes: ['A follower in congregation has additional salams (in reply to the imam and to the left). Awaiting scholarly review.'],
       differently: 'Hanafis, Shafi‘is and Hanbalis say two salams, to the right and to the left.',
-      sources: ['maliki-risalah', 'maliki-khalil'],
+      checkAgainst: ['maliki-risalah', 'maliki-khalil'],
       reviewStatus: REVIEW.AWAITING,
     },
   },

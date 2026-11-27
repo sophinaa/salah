@@ -3,8 +3,8 @@ import { Link } from 'react-router';
 import { Icon } from './Icon.jsx';
 import { usePrefs } from '../state/prefs.jsx';
 import { useUI } from '../state/ui.jsx';
-import { REVIEW_LABELS, RULING_CATEGORIES } from '../data/review.js';
-import { SOURCES, LOCATOR_PENDING } from '../data/sources.js';
+import { REVIEW_LABELS, RULING_CATEGORIES, SOURCE_LABELS, sourceStatusOf } from '../data/review.js';
+import { SOURCES } from '../data/sources.js';
 import { RECITATIONS } from '../data/recitations.js';
 import { MADHHABS, MADHHAB_BY_ID } from '../data/madhhabs.js';
 
@@ -57,30 +57,85 @@ export function RulingList({ rulings = [], madhhab, status }) {
   );
 }
 
-export function SourceList({ ids = [], heading = 'Sources' }) {
-  if (!ids.length) return null;
+export function SourceBadge({ status = 'awaiting-source' }) {
+  const checked = status === 'source-checked';
+  return (
+    <span className={`badge ${checked ? 'badge-checked' : 'badge-awaiting'}`}>
+      <Icon name={checked ? 'check' : 'info'} />
+      {SOURCE_LABELS[status] || SOURCE_LABELS['awaiting-source']}
+    </span>
+  );
+}
+
+/** Both checks, side by side. Source verification and scholarly review are different things. */
+export function StatusBadges({ sourceStatus, reviewStatus }) {
+  return (
+    <span className="status-badges">
+      <SourceBadge status={sourceStatus} />
+      <ReviewBadge status={reviewStatus} />
+    </span>
+  );
+}
+
+/**
+ * Source panel for a ruling. A book is listed only if the ruling was actually
+ * checked against it (`verifiedSources`). Manuals it is still waiting to be checked
+ * against (`checkAgainst`) are never shown as sources.
+ */
+export function SourceStatus({ item, heading = 'Source' }) {
+  const status = sourceStatusOf(item);
+  const verified = item?.verifiedSources || [];
   return (
     <details className="disclosure disclosure-quiet">
       <summary>
-        {heading} <span className="count">{ids.length}</span>
+        {heading} <SourceBadge status={status} />
         <Icon name="chevron" />
       </summary>
-      <ul className="source-list">
-        {ids.map((id) => {
-          const s = SOURCES[id];
-          if (!s) return null;
-          return (
-            <li key={id}>
-              <span className="source-title">{s.title}</span>
-              {s.author && ` — ${s.author}`}
-              <span className="source-meta">
-                {s.kind} · {LOCATOR_PENDING}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
+      {verified.length ? (
+        <ul className="source-list">
+          {verified.map((v) => {
+            const s = SOURCES[v.source];
+            if (!s) return null;
+            return (
+              <li key={v.source + (v.locator || '')}>
+                <span className="source-title">{s.title}</span>
+                {s.author && ` — ${s.author}`}
+                <span className="source-meta">
+                  {v.locator || 'Section not recorded'}
+                  {v.checkedOn && ` · checked ${v.checkedOn}`}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p className="fine source-pending">
+          This has not yet been checked against the school’s own manuals, so no book is listed as its source. It will be checked once those manuals are provided. Separately, it is also awaiting scholarly review.
+        </p>
+      )}
     </details>
+  );
+}
+
+/** "The Four Imams, Malik ibn Anas, ‘Malik’s youth and studies’, section from p. 3" */
+export function bookRefText(ref) {
+  const page = typeof ref.from === 'number' ? `section begins p. ${ref.from}` : `p. ${ref.from}`;
+  return `${ref.part} · “${ref.section}” · ${page}`;
+}
+
+/** One item from the book: either its exact words or our summary, clearly marked. */
+export function BookItem({ item }) {
+  const quote = item.kind === 'quote';
+  return (
+    <li className={`book-item ${quote ? 'is-quote' : 'is-summary'}`}>
+      <span className="book-kind">{quote ? 'From the book' : 'Our summary'}</span>
+      {quote ? <blockquote className="book-quote">“{item.text}”</blockquote> : <p className="book-summary">{item.text}</p>}
+      {item.note && <p className="fine book-note">{item.note}</p>}
+      <p className="fine book-ref">
+        <span className="sr-only">Reference: </span>
+        <cite>The Four Imams</cite> · {bookRefText(item.ref)}
+      </p>
+    </li>
   );
 }
 
@@ -125,11 +180,28 @@ export function AudioButton({ id, src }) {
   );
 }
 
-const refText = (refs = []) =>
-  refs
-    .map((r) => SOURCES[r.source] && `${SOURCES[r.source].title}${r.locator ? `, ${r.locator}` : ''}`)
-    .filter(Boolean)
-    .join('; ');
+/** A Qur’an passage is identified by surah. Any other wording is shown as awaiting source verification until checked. */
+function RecSource({ rec }) {
+  const verified = rec.verifiedSources || [];
+  return (
+    <p className="fine rec-ref">
+      {rec.quranRef && (
+        <>
+          <span className="label">Qur’an:</span> {rec.quranRef}
+        </>
+      )}
+      {verified.length > 0 &&
+        verified.map((v) => (
+          <span key={v.source}>
+            {' '}
+            <span className="label">Source:</span> {SOURCES[v.source]?.title}
+            {v.locator ? `, ${v.locator}` : ''}
+          </span>
+        ))}
+      {!rec.quranRef && !verified.length && <SourceBadge />}
+    </p>
+  );
+}
 
 function Line({ l, prefs }) {
   return (
@@ -264,25 +336,20 @@ export function RecitationCard({ id, headingLevel = 3, memorise = true, compact 
 
       <footer className="rec-foot">
         {rec.lines && <AudioButton id={id} src={rec.audio} />}
-        {(rec.note || rec.refs?.length > 0) &&
-          (compact ? (
-            <details className="rec-more">
-              <summary>
-                Source{rec.note ? ' and notes' : ''} <Icon name="chevron" />
-              </summary>
-              {rec.note && <p className="fine">{rec.note}</p>}
-              {rec.refs?.length > 0 && <p className="fine rec-ref">{refText(rec.refs)}</p>}
-            </details>
-          ) : (
-            <>
-              {rec.note && <p className="fine">{rec.note}</p>}
-              {rec.refs?.length > 0 && (
-                <p className="fine rec-ref">
-                  <span className="label">Source:</span> {refText(rec.refs)}
-                </p>
-              )}
-            </>
-          ))}
+        {compact ? (
+          <details className="rec-more">
+            <summary>
+              Source{rec.note ? ' and notes' : ''} <Icon name="chevron" />
+            </summary>
+            {rec.note && <p className="fine">{rec.note}</p>}
+            <RecSource rec={rec} />
+          </details>
+        ) : (
+          <>
+            {rec.note && <p className="fine">{rec.note}</p>}
+            <RecSource rec={rec} />
+          </>
+        )}
       </footer>
     </article>
   );
@@ -352,8 +419,7 @@ export function Disclaimer({ compact = false }) {
     <aside className={`disclaimer${compact ? ' disclaimer-compact' : ''}`} aria-label="About this content">
       <Icon name="info" />
       <p>
-        <strong>An educational guide, not a replacement for a teacher.</strong> All religious content on this site is <em>awaiting scholarly review</em> and should not be taken as a definite ruling. Please learn with a qualified teacher where you can.
-      </p>
+        <strong>An educational guide, not a replacement for a teacher.</strong> The Imams’ lives and legal methods are based on Muhammad Abu Zahra’s <cite>The Four Imams</cite> (trans. Aisha Bewley, Dar Al-Taqwa, 1999). The prayer rulings are <em>awaiting source verification</em> against each school’s manuals and <em>awaiting scholarly review</em>, so they should not be taken as definite rulings. Please learn with a qualified teacher where you can. <Link to="/sources">See sources</Link></p>
     </aside>
   );
 }
@@ -375,14 +441,21 @@ export function NextStep({ to, title, text, eyebrow = 'Next step', onClick }) {
 }
 
 /**
- * One quiet line per page saying its content awaits scholarly review — instead of a
- * badge on every item. Renders nothing once every item on the page is reviewed.
+ * One quiet line per page saying what its content is still waiting for, instead of a
+ * badge on every item. Source verification and scholarly review are listed separately.
+ * Renders nothing once every item on the page has passed both.
  */
-export function ReviewNote({ statuses = ['awaiting-review'] }) {
-  if (statuses.every((st) => st === 'reviewed')) return null;
+export function ReviewNote({ statuses = ['awaiting-review'], sourceStatuses = ['awaiting-source'] }) {
+  const needsReview = !statuses.every((st) => st === 'reviewed');
+  const needsSource = !sourceStatuses.every((st) => st === 'source-checked');
+  if (!needsReview && !needsSource) return null;
   return (
     <p className="review-note">
-      <Icon name="info" /> Awaiting scholarly review — please check with a qualified teacher.
+      <Icon name="info" />
+      <span>
+        {[needsSource && 'Awaiting source verification', needsReview && 'Awaiting scholarly review'].filter(Boolean).join(' · ')}
+        {' — please check with a qualified teacher.'}
+      </span>
     </p>
   );
 }

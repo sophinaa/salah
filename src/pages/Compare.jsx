@@ -4,7 +4,7 @@ import { MADHHABS } from '../data/madhhabs.js';
 import { COMPARISON_TOPICS, COMPARISON_CATEGORIES, COMPARISON_NOTE } from '../data/comparison.js';
 import { Icon } from '../components/Icon.jsx';
 import { Figure, SittingDiagram } from '../components/Figure.jsx';
-import { PageHead, ReviewNote, SourceList, MadhhabChooser } from '../components/common.jsx';
+import { PageHead, ReviewNote, SourceStatus, MadhhabChooser } from '../components/common.jsx';
 import { usePrefs } from '../state/prefs.jsx';
 import { useMarkSeen, useTitle } from '../hooks.js';
 
@@ -160,7 +160,7 @@ export default function Compare() {
         <p className="cmp-note">
           <Icon name="info" /> {COMPARISON_NOTE}
         </p>
-        <SourceList ids={topic.sources} />
+        <SourceStatus item={topic} />
 
         <nav className="topic-nav" aria-label="Topics">
           {prevT ? (
