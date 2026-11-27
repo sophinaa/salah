@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link, NavLink } from 'react-router';
 import { Icon, StarMark } from './Icon.jsx';
 import { Dialog } from './Dialog.jsx';
@@ -20,8 +21,19 @@ export const NAV = [
 export function Header() {
   const { prefs } = usePrefs();
   const { dialog, openDialog } = useUI();
+  const ref = useRef(null);
+
+  // Publish the header's real height so sticky elements sit just beneath it.
+  useEffect(() => {
+    const set = () => ref.current && document.documentElement.style.setProperty('--header-h', `${ref.current.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(ref.current);
+    return () => ro.disconnect();
+  }, []);
+
   return (
-    <header className="site-header">
+    <header className="site-header" ref={ref}>
       <div className="header-inner">
         <Link className="brand" to="/" aria-label="Pray With Understanding — home">
           <StarMark className="brand-mark" />
