@@ -10,13 +10,6 @@ import { PRAYER_BY_ID } from '../data/prayers.js';
 
 export const GUIDES = { hanafi, maliki, shafii, hanbali };
 
-/** The 22 named stages, in the order given in the specification. */
-export const STAGE_ORDER = [
-  'intention', 'qiblah', 'takbir', 'standing', 'opening', 'taawwudh', 'fatihah', 'ameen', 'surah',
-  'ruku', 'rukuDhikr', 'rising', 'sujud1', 'jalsa', 'sujud2', 'nextRakah', 'firstTashahhud',
-  'standThird', 'finalTashahhud', 'salawat', 'finalDua', 'taslim',
-];
-
 function resolve(guide, key, ctx) {
   const base = guide.stages[key];
   if (!base) return null;

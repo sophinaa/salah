@@ -53,4 +53,4 @@ src/
   - the **Witr** guide (`prayers.js`, `available: false`)
   - posture differences described for **women** in some schools
 - **Audio**: put the file in `public/audio/` and set `audio: '/audio/<file>.mp3'` on a recitation once a qualified reciter has recorded it and the recording has been checked. It plays at 0.75× speed and never autoplays. Synthesised speech is intentionally not used.
-- Reviewers are listed in `data/reviewers.js` and shown on the About page.
+- Reviewers are listed in `src/data/reviewers.js` and shown on the About page.

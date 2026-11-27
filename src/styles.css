@@ -303,13 +303,7 @@ dialog::backdrop { background: rgba(18, 22, 18, 0.5); }
 .hero-eyebrow { display: flex; align-items: center; gap: 0.5rem; }
 .inline-star { width: 20px; height: 20px; color: var(--gold); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
-.hero-figures {
-  max-width: 1140px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem;
-}
-.hero-figures .figure {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.75rem; box-shadow: var(--shadow);
-}
-@media (max-width: 560px) { .hero-figures { grid-template-columns: repeat(2, 1fr); } .hero-actions .btn { width: 100%; } }
+@media (max-width: 560px) { .hero-actions .btn { width: 100%; } }
 
 .shared-note {
   max-width: 1140px; margin: 0 auto; padding: clamp(1.4rem, 4vw, 2.2rem) clamp(1.25rem, 4vw, 2.5rem);
