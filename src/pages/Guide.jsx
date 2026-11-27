@@ -8,7 +8,7 @@ import { Figure, poseLabel } from '../components/Figure.jsx';
 import { PageHead, ReviewNote, RulingList, SourceStatus, RecitationCard, MadhhabChooser, madhhabName, NextStep } from '../components/common.jsx';
 import { usePrefs } from '../state/prefs.jsx';
 import { useUI } from '../state/ui.jsx';
-import { useMarkSeen, useStepKeys, useSwipe, useTitle } from '../hooks.js';
+import { useMarkSeen, useReducedMotion, useStepKeys, useSwipe, useTitle } from '../hooks.js';
 
 /** One dot per obligatory rak‘ah: filled where the recitation is generally aloud. */
 function RakahDots({ prayer }) {
@@ -22,6 +22,40 @@ function RakahDots({ prayer }) {
 }
 
 export const stepHref = (mode, prayer, n) => `/${mode}/${prayer}/${n}`;
+
+/**
+ * The whole prayer as a row of small figures: done steps quieter, the current one
+ * highlighted, upcoming ones visible. The row scrolls itself so the current step and
+ * the next few stay in view; it never scrolls the page.
+ */
+function StepStrip({ steps, n, prayerId }) {
+  const ref = useRef(null);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    const strip = ref.current;
+    const el = strip?.children[n - 1];
+    if (!strip || !el) return;
+    strip.scrollTo({ left: el.offsetLeft - strip.clientWidth * 0.3, behavior: reduce ? 'auto' : 'smooth' });
+  }, [n, reduce]);
+  return (
+    <nav className="step-strip-wrap" aria-label="All steps">
+      <ol className="step-strip" ref={ref}>
+        {steps.map((s, k) => {
+          const state = k + 1 === n ? 'is-current' : k + 1 < n ? 'is-done' : 'is-next';
+          return (
+            <li key={s.uid + k}>
+              <Link className={`strip-step ${state}`} to={stepHref('guide', prayerId, k + 1)} aria-current={k + 1 === n ? 'step' : undefined}>
+                <Figure pose={s.pose} size="xs" animate={false} decorative />
+                <span className="strip-n">{k + 1}</span>
+                <span className="strip-title">{s.title}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
 
 /** Resolve the current madhhab + prayer + steps from the URL, or null. */
 export function useGuideRoute() {
@@ -348,6 +382,7 @@ export function GuideStep() {
       </nav>
 
       <SectionProgress sections={sections} n={n} total={total} />
+      <StepStrip steps={steps} n={n} prayerId={prayer.id} />
 
       <article className="step" aria-labelledby="page-title" ref={swipeRef}>
         <div className="step-fig">
