@@ -50,6 +50,14 @@ export default function More() {
             </Link>
           </li>
         ))}
+        <li>
+          {/* A standalone page (also used as the stores' privacy policy URL) */}
+          <a href="/privacy.html">
+            <span>Privacy</span>
+            <span className="list-value">No account, no tracking</span>
+            <Icon name="next" />
+          </a>
+        </li>
       </ul>
       <Disclaimer compact />
     </div>

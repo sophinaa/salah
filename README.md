@@ -9,8 +9,17 @@ npm install
 npm run dev        # development server
 npm run build      # production build into dist/
 npm run preview    # serve the production build locally
-npm run check      # validates every content reference and builds every school's guide
+npm run check      # validates every content reference, every school's guide and the sprites
+npm test           # prayer-times tests (Dundee and Glasgow, summer and winter)
+npm run contrast   # WCAG AA contrast check for every theme
+npm run sprites    # regenerate src/sprites/sprites.js after editing a pose skeleton
+npm run icons      # regenerate the pixel-art app icons (assets/, public/icons/)
 ```
+
+**Native apps:** Android and iOS apps are built with Capacitor from the same code
+(`android/`, `ios/`, `capacitor.config.json`). See **docs/RELEASE.md** for building and
+publishing, **docs/STORE.md** for store listing and privacy answers, and
+`public/privacy.html` for the privacy policy.
 
 The app uses clean URLs (`/guide/fajr/3`), so when deploying, configure the host to serve `index.html` for unknown paths (the standard single-page-app fallback on Netlify, Vercel, Cloudflare Pages and similar).
 
@@ -41,6 +50,21 @@ public/
   icons/                 ← app icons (icon.svg is the source for the PNGs)
 src/styles.css           ← all styles; colours and fonts are tokens at the top
 ```
+
+## Design
+
+Pixel-art identity: four themes (Mint, Midnight, Sand, Dusk) plus Auto, all colours as
+tokens at the top of `src/styles.css`; Pixelify Sans for headings, labels and numbers only,
+Inter for text, Amiri for Arabic (all bundled, so they work offline); 16×16 pixel icons
+(`components/Icon.jsx`); 32×32 faceless prayer sprites (`src/sprites/`), chosen from each
+step's `pose` in the school data. A development-only page at `/sprites` shows every sprite
+in every theme.
+
+## Prayer times and qibla
+
+Calculated on the device with `adhan` (`src/times/`). Location is asked for only on a tap
+and stays on the device; a bundled city list is the alternative. Reminders are local
+notifications in the native app only.
 
 ## App behaviour
 
