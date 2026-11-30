@@ -40,7 +40,7 @@ export default function PrayerMode({ shared = false }) {
         <p className="pm-note">
           <Icon name="info" /> {PRAYER_MODE_NOTE}
         </p>
-        <Link className="btn btn-ghost btn-small" to={exit}>
+        <Link className="btn btn-ghost btn-small pm-exit" to={exit}>
           <Icon name="close" /> Exit
         </Link>
       </header>
@@ -60,7 +60,7 @@ export default function PrayerMode({ shared = false }) {
             rec.lines.map((l) => (
               <div key={l.ar}>
                 <p className="arabic pm-ar" lang="ar" dir="rtl">
-                  {l.ar}
+                  {l.ar}{rec.repeatCount && <> <bdi className="rec-repeat pm-repeat" dir="ltr" lang="en" aria-label={rec.repeat} title={rec.repeat}>×{rec.repeatCount}</bdi></>}
                 </p>
                 {prefs.showTransliteration && <p className="translit">{l.tr}</p>}
               </div>

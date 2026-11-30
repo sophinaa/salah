@@ -198,7 +198,7 @@ export function RecitationCard({ id, headingLevel = 3, memorise = true }) {
           )}
           {status === 'learning' && <span className="learning-tag">Still learning</span>}
         </H>
-        {rec.repeat && <span className="rec-repeat">{rec.repeat}</span>}
+        {rec.repeat && <span className="rec-repeat" title={rec.repeat} aria-label={rec.repeat}>{rec.repeatCount ? `×${rec.repeatCount}` : rec.repeat}</span>}
       </header>
 
       {canMemorise && (
