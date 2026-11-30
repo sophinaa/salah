@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { usePrefs } from './state/prefs.jsx';
 import { useNavigate } from 'react-router';
 
@@ -87,3 +87,18 @@ export const haptic = (pattern = 10) => {
     /* not supported */
   }
 };
+
+/** The current time, refreshed every `ms` (default 30 s) and when the app comes back into view. */
+export function useNow(ms = 30000) {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const tick = () => setNow(new Date());
+    const t = setInterval(tick, ms);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, [ms]);
+  return now;
+}

@@ -30,7 +30,7 @@ export default function More() {
             <Icon name="next" />
           </button>
         </li>
-        {MORE_LINKS.slice(0, 2).map((l) => (
+        {MORE_LINKS.slice(0, 4).map((l) => (
           <li key={l.to}>
             <Link to={l.to}>
               <span>{l.label}</span>
@@ -42,7 +42,7 @@ export default function More() {
       </ul>
       <h2 className="list-h">Information</h2>
       <ul className="grouped-list">
-        {MORE_LINKS.slice(2).map((l) => (
+        {MORE_LINKS.slice(4).map((l) => (
           <li key={l.to}>
             <Link to={l.to}>
               <span>{l.label}</span>

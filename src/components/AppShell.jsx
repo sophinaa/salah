@@ -21,7 +21,15 @@ const TABS = [
   { id: 'practise', to: '/practise', label: 'Practise', icon: 'practise' },
 ];
 
+/** Tools shown in the sidebar under the main sections (on phones, reached from Home and More). */
+const TOOLS = [
+  { to: '/times', label: 'Prayer times', icon: 'times' },
+  { to: '/qibla', label: 'Qibla', icon: 'qibla' },
+];
+
 export const MORE_LINKS = [
+  { to: '/times', label: 'Prayer times' },
+  { to: '/qibla', label: 'Qibla' },
   { to: '/bookmarks', label: 'Bookmarked steps' },
   { to: '/search', label: 'Search' },
   { to: '/faq', label: 'Frequently asked questions' },
@@ -61,6 +69,10 @@ function routeMeta(pathname, search) {
       return q.get('game')
         ? { tab: 'practise', title: 'Practise', parent: '/practise', depth: 1 }
         : { tab: 'practise', title: 'Practise', parent: null, depth: 0 };
+    case 'times':
+      return { tab: null, title: 'Prayer times', parent: '/', depth: 1 };
+    case 'qibla':
+      return { tab: null, title: 'Qibla', parent: '/', depth: 1 };
     case 'more':
       return { tab: null, title: 'More', parent: null, depth: 0 };
     case 'bookmarks':
@@ -109,12 +121,24 @@ export function Sidebar({ meta }) {
           ))}
         </ul>
       </nav>
+      <nav aria-label="Tools">
+        <ul className="side-tabs side-tools">
+          {TOOLS.map((t) => (
+            <li key={t.to}>
+              <NavLink to={t.to} className={({ isActive }) => (isActive ? 'is-active' : undefined)}>
+                <Icon name={t.icon} />
+                {t.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <div className="side-guide">
         <MadhhabButton />
       </div>
       <nav aria-label="More" className="side-more">
         <ul>
-          {MORE_LINKS.map((l) => (
+          {MORE_LINKS.filter((l) => !TOOLS.some((t) => t.to === l.to)).map((l) => (
             <li key={l.to}>
               <NavLink to={l.to}>{l.label}</NavLink>
             </li>

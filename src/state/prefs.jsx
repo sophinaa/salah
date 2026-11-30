@@ -1,6 +1,7 @@
 /**
  * User preferences, persisted in localStorage. No account, no server.
  */
+import { DEFAULT_TIMES } from '../times/compute.js';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 
 const KEY = 'pwu:prefs:v1';
@@ -20,6 +21,8 @@ const DEFAULTS = {
   recitationStatus: {}, // { [recitationId]: 'learned' | 'learning' }
   quizBest: {}, // { [gameId]: { score, total } }
   seen: {}, // pages visited on the learning path, e.g. { madhhabs: true, compare: true }
+  place: null, // { name, country, lat, lng, tz, source: 'device' | 'city' }: stored only on this device
+  times: DEFAULT_TIMES, // calculation settings: see src/times/compute.js
 };
 
 const AR_SCALE = [0.85, 1, 1.2, 1.45, 1.75];
@@ -45,6 +48,7 @@ function load() {
     const raw = localStorage.getItem(KEY);
     const p = raw ? { ...DEFAULTS, ...JSON.parse(raw) } : { ...DEFAULTS };
     if (LEGACY_THEME[p.theme]) p.theme = LEGACY_THEME[p.theme]; // one-time move from the old light/dark setting
+    p.times = { ...DEFAULT_TIMES, ...p.times, adjust: { ...DEFAULT_TIMES.adjust, ...p.times?.adjust } };
     return p;
   } catch {
     return { ...DEFAULTS };
@@ -111,6 +115,7 @@ export function PrefsProvider({ children }) {
           const best = s.quizBest[game];
           return !best || score / total > best.score / best.total ? { quizBest: { ...s.quizBest, [game]: { score, total } } } : {};
         }),
+      setTimes: (patch) => update((s) => ({ times: { ...s.times, ...patch } })),
       markSeen: (page) => update((s) => (s.seen[page] ? {} : { seen: { ...s.seen, [page]: true } })),
       saveProgress: (m, p, n) =>
         update((s) => (s.progress[`${m}:${p}`] === n ? {} : { progress: { ...s.progress, [`${m}:${p}`]: n } })),

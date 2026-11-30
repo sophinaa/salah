@@ -1323,3 +1323,73 @@ h1 { line-height: 1.1; }
 .sprite-cell.scene { background: var(--stage-panel); }
 .sprite-frames { display: flex; gap: 0.5rem; overflow-x: auto; }
 .sprite-ascii { font: 7px/7px monospace; margin: 0; padding: 0.4rem; background: var(--surface); border: var(--px) solid var(--border); }
+
+/* ═══ Prayer times, qibla ════════════════════════════════════ */
+.times-card { border: var(--px) solid var(--border); box-shadow: var(--shadow); background: var(--surface); padding: 1rem; margin: 0 0 1.75rem; }
+.times-card.is-setup { display: grid; gap: 0.6rem; justify-items: start; }
+.times-card.is-setup p { margin: 0; }
+.times-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; margin-bottom: 0.75rem; }
+.times-next { margin: 0; font: 700 clamp(1.5rem, 5vw, 2.1rem)/1.15 var(--font-pixel); display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.5rem; }
+.times-in { color: var(--accent-text); }
+.times-meta { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.times-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: var(--px) solid var(--border); }
+.times-list li { display: grid; gap: 0.1rem; justify-items: center; padding: 0.55rem 0.2rem; text-align: center; }
+.times-list li + li { border-left: var(--px) solid var(--border); }
+.times-name { font: 700 0.8rem var(--font-pixel); color: var(--muted); }
+.times-time { font: 700 1.1rem var(--font-pixel); color: var(--text); font-variant-numeric: tabular-nums; }
+.times-list li.is-sunrise .times-time { color: var(--muted); }
+.times-list li.is-current { background: var(--accent); }
+.times-list li.is-current .times-name, .times-list li.is-current .times-time { color: var(--accent-ink); }
+@media (max-width: 520px) {
+  .times-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .times-list li:nth-child(4) { border-left: 0; }
+  .times-list li:nth-child(n + 4) { border-top: var(--px) solid var(--border); }
+}
+.times-list-page { margin-bottom: 0.5rem; }
+.times-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.h-sub { font: 400 1rem var(--font-sans); }
+
+.loc-picker { display: grid; gap: 0.75rem; }
+.loc-picker .btn { justify-self: start; }
+.loc-current { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.loc-current p { margin: 0; }
+.field { display: grid; gap: 0.35rem; margin: 0.5rem 0 1rem; }
+.field > span { font-weight: 700; }
+.field input, .field select { width: 100%; max-width: 100%; min-width: 0; min-height: 48px; padding: 0.5rem 0.75rem; font: inherit; color: var(--text); background: var(--surface); border: var(--px) solid var(--border); }
+.form-error { color: var(--wrong); font-weight: 700; margin: 0; }
+.city-list { list-style: none; margin: 0; padding: 0; border: var(--px) solid var(--border); background: var(--surface); }
+.city-list li + li { border-top: var(--px) solid var(--line); }
+.city-list button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; min-height: 48px; padding: 0.5rem 0.75rem; font: inherit; color: var(--text); background: transparent; border: 0; cursor: pointer; text-align: left; }
+.city-list button:hover { background: var(--surface-2); }
+.city-none { padding: 0.75rem; }
+.settings-form fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+.settings-form legend { font-weight: 700; margin-bottom: 0.4rem; }
+.adjust-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.25rem; }
+.adjust-list li { display: grid; grid-template-columns: 1fr 48px 5.5rem 48px; align-items: center; gap: 0.4rem; }
+.adjust-name { font-weight: 700; }
+.adjust-value { text-align: center; font: 700 1rem var(--font-pixel); font-variant-numeric: tabular-nums; }
+.adjust-list .icon-btn { border: var(--px) solid var(--border); font: 700 1.3rem var(--font-pixel); background: var(--surface); }
+
+.qibla-page { text-align: center; }
+.qibla-page .page-head, .qibla-page .callout { text-align: left; }
+.qibla-bearing { margin: 0 0 1rem; font-size: 1.1rem; }
+.qibla-deg { display: block; font: 700 3rem/1 var(--font-pixel); color: var(--text); }
+.compass { width: min(320px, 80vw); height: auto; margin: 0 auto 1rem; display: block; }
+.compass-ring { fill: var(--border); }
+.compass-face { fill: var(--surface); }
+.compass-tick { fill: var(--muted); }
+.compass-n { font: 700 5px var(--font-pixel); fill: var(--text); }
+.compass-arrow { fill: var(--accent); }
+.compass-kaaba { fill: var(--text); }
+.compass-hub { fill: var(--border); }
+.compass-mark { fill: var(--accent-text); }
+.compass g { transition: transform 0.2s steps(3, end); }
+@media (prefers-reduced-motion: reduce) { .compass g { transition: none; } }
+[data-motion='reduce'] .compass g { transition: none; }
+.qibla-status { display: grid; gap: 0.5rem; justify-items: center; margin-bottom: 1rem; }
+.qibla-turn { font: 700 1.25rem var(--font-pixel); margin: 0; }
+.qibla-hint { max-width: 32rem; margin: 0 auto; }
+.side-tools { margin-top: 0.25rem; }
+.adjust-list li { grid-template-columns: minmax(0, 1fr) 48px minmax(3.5rem, auto) 48px; }
+.step-strip-wrap, .step-strip { min-width: 0; max-width: 100%; }
+.guide { min-width: 0; overflow-x: clip; }

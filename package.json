@@ -10,12 +10,14 @@
     "preview": "vite preview",
     "check": "node scripts/check-content.mjs",
     "contrast": "node scripts/contrast.mjs",
-    "sprites": "node scripts/make-sprites.mjs"
+    "sprites": "node scripts/make-sprites.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@fontsource/amiri": "^5.3.0",
     "@fontsource/inter": "^5.3.0",
     "@fontsource/pixelify-sans": "^5.3.0",
+    "adhan": "^4.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^7.18.7"

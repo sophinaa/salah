@@ -7,6 +7,8 @@ import { useUI } from './state/ui.jsx';
 import { useTitle } from './hooks.js';
 import { lazy, Suspense } from 'react';
 import Home from './pages/Home.jsx';
+import Times from './pages/Times.jsx';
+import Qibla from './pages/Qibla.jsx';
 // Development-only sprite review page; removed from production builds.
 const Sprites = import.meta.env.DEV ? lazy(() => import('./pages/Sprites.jsx')) : null;
 import Madhhabs from './pages/Madhhabs.jsx';
@@ -114,6 +116,8 @@ export default function App() {
           <Route path="recitations" element={<Recitations />} />
           <Route path="practise" element={<Practise />} />
           <Route path="faq" element={<Faq />} />
+          <Route path="times" element={<Times />} />
+          <Route path="qibla" element={<Qibla />} />
           <Route path="learn" element={<Learn />} />
           <Route path="more" element={<More />} />
           <Route path="sources" element={<Sources />} />
