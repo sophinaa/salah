@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { PRAYER_BY_ID } from '../data/prayers.js';
-import { buildSharedSteps } from '../guide/shared.js';
+import { buildSharedSteps, schoolStepNumber } from '../guide/shared.js';
 import { Icon } from '../components/Icon.jsx';
 import { Figure, poseLabel } from '../components/Figure.jsx';
 import { RecitationCard, ReviewNote } from '../components/common.jsx';
@@ -28,6 +28,9 @@ export default function SharedStep() {
   const sections = useMemo(() => (steps.length ? prayerSections(steps, prayer) : []), [steps, prayer]);
 
   if (!s) return <Navigate replace to="/guide" />;
+  if (prefs.madhhab) {
+    return <Navigate replace to={stepHref('guide', prayerId, schoolStepNumber(prefs.madhhab, prayerId, s.uid))} />;
+  }
   const recs = s.recitations ? stepRecitations(s, prefs.surahChoice) : [];
 
   return (

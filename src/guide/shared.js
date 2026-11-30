@@ -48,3 +48,9 @@ export function buildSharedSteps(prayerId) {
       };
     });
 }
+
+/** Match the current shared step by identity, since school step counts can differ. */
+export function schoolStepNumber(madhhab, prayerId, uid) {
+  const index = buildSteps(madhhab, prayerId).findIndex((step) => step.uid === uid);
+  return index < 0 ? 1 : index + 1;
+}

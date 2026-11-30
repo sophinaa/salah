@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildSteps } from '../src/guide/builder.js';
-import { buildSharedSteps } from '../src/guide/shared.js';
+import { buildSharedSteps, schoolStepNumber } from '../src/guide/shared.js';
 import { SPRITES } from '../src/sprites/sprites.js';
 
 for (const prayer of ['practice', 'fajr', 'dhuhr', 'asr', 'maghrib', 'isha']) {
@@ -17,3 +17,17 @@ for (const prayer of ['practice', 'fajr', 'dhuhr', 'asr', 'maghrib', 'isha']) {
     }
   });
 }
+
+test('choosing any school preserves the shared step identity for every prayer', () => {
+  for (const prayer of ['practice', 'fajr', 'dhuhr', 'asr', 'maghrib', 'isha']) {
+    for (const school of ['hanafi', 'maliki', 'shafii', 'hanbali']) {
+      const tailored = buildSteps(school, prayer);
+      for (const shared of buildSharedSteps(prayer)) {
+        const n = schoolStepNumber(school, prayer, shared.uid);
+        assert.equal(tailored[n - 1].uid, shared.uid);
+        assert.ok(tailored[n - 1].movement.length);
+        assert.ok(SPRITES[tailored[n - 1].pose]);
+      }
+    }
+  }
+});

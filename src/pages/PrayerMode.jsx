@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, Navigate } from 'react-router';
+import { schoolStepNumber } from '../guide/shared.js';
 import { RECITATIONS } from '../data/recitations.js';
 import { Icon } from '../components/Icon.jsx';
 import { Figure, poseLabel } from '../components/Figure.jsx';
@@ -30,6 +31,9 @@ export default function PrayerMode({ shared = false }) {
 
   if (!route) return <Navigate replace to="/guide" />;
   const { prayer, steps, n, step } = route;
+  if (shared && prefs.madhhab) {
+    return <Navigate replace to={stepHref('pray', prayer.id, schoolStepNumber(prefs.madhhab, prayer.id, step.uid))} />;
+  }
   const recs = stepRecitations(step, prefs.surahChoice)
     .map((id) => RECITATIONS[id])
     .filter((r) => r?.lines);
