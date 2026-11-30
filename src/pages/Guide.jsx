@@ -121,7 +121,7 @@ export function BookmarkList({ marks }) {
 const ENDING = new Set(['finalTashahhud', 'salawat', 'finalDua', 'taslim']);
 
 /** Split a prayer's steps into Getting ready / Rak‘ah 1…n / Ending the prayer. */
-export function prayerSections(steps, prayer) {
+function prayerSections(steps, prayer) {
   const sections = [];
   steps.forEach((st, i) => {
     const id = st.rakah === 0 ? 'ready' : ENDING.has(st.key) ? 'ending' : `r${st.rakah}`;

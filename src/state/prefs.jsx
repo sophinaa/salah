@@ -5,7 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, u
 
 const KEY = 'pwu:prefs:v1';
 
-export const DEFAULTS = {
+const DEFAULTS = {
   madhhab: null, // 'hanafi' | 'maliki' | 'shafii' | 'hanbali' | null
   notSure: false, // user chose "I’m not sure yet"
   theme: 'system', // 'system' | 'light' | 'dark'

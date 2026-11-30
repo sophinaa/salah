@@ -13,7 +13,7 @@ import { useUI } from '../state/ui.jsx';
 import { PRAYER_BY_ID } from '../data/prayers.js';
 import { MADHHAB_BY_ID } from '../data/madhhabs.js';
 
-export const TABS = [
+const TABS = [
   { id: 'home', to: '/', label: 'Home', icon: 'home' },
   { id: 'learn', to: '/learn', label: 'Learn', icon: 'learn' },
   { id: 'pray', to: '/guide', label: 'Pray', icon: 'pray' },
@@ -30,7 +30,7 @@ export const MORE_LINKS = [
 ];
 
 /** Which tab a screen belongs to, its title, its "up" screen, and whether it is a focused flow. */
-export function routeMeta(pathname, search) {
+function routeMeta(pathname, search) {
   const [a, b, c] = pathname.split('/').filter(Boolean);
   const q = new URLSearchParams(search);
   const prayer = PRAYER_BY_ID[b];
@@ -193,7 +193,7 @@ export function TabBar({ meta }) {
  * Steps within one prayer share a key, so the figure can animate between poses
  * instead of the whole screen sliding.
  */
-export function screenKey(pathname, search) {
+function screenKey(pathname, search) {
   const parts = pathname.split('/').filter(Boolean);
   if (parts[0] === 'guide' && parts[2] && parts[2] !== 'done') return `/guide/${parts[1]}/step`;
   if (parts[0] === 'compare') return '/compare';

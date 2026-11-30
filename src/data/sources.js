@@ -172,6 +172,3 @@ export const SOURCES = {
     note: '',
   },
 };
-
-export const CHECKED_SOURCES = Object.keys(SOURCES).filter((id) => SOURCES[id].use === 'checked');
-

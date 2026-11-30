@@ -34,7 +34,7 @@ export function orderItems(madhhab, count = 6) {
 }
 
 // ── 2. Name the position ────────────────────────────────
-export const POSE_NAMES = {
+const POSE_NAMES = {
   standing: 'Standing, hands by the sides',
   'folded-low': 'Standing, hands folded below the navel',
   'folded-mid': 'Standing, hands folded above the navel',

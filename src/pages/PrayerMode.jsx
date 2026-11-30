@@ -7,7 +7,7 @@ import { usePrefs } from '../state/prefs.jsx';
 import { useStepKeys, useSwipe, useTitle } from '../hooks.js';
 import { stepHref, stepRecitations, useGuideRoute } from './Guide.jsx';
 
-export const PRAYER_MODE_NOTE = 'This learning mode is intended for practice. Once you know the prayer, avoid relying on a screen during salah.';
+const PRAYER_MODE_NOTE = 'This learning mode is intended for practice. Once you know the prayer, avoid relying on a screen during salah.';
 
 /** Distraction-free view: only the current position and its recitation. */
 export default function PrayerMode() {

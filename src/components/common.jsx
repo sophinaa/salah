@@ -150,7 +150,7 @@ const notify = () => audioListeners.forEach((fn) => fn());
 player?.addEventListener('pause', notify);
 player?.addEventListener('play', notify);
 
-export function AudioButton({ id, src }) {
+function AudioButton({ id, src }) {
   const { announce } = useUI();
   const [, force] = useState(0);
   useEffect(() => {
@@ -358,7 +358,7 @@ export function RecitationCard({ id, headingLevel = 3, memorise = true, compact 
   );
 }
 
-export const NOT_SURE_TEXT =
+const NOT_SURE_TEXT =
   'You do not need to choose based on which practice appears easiest. Consider asking your local imam or following the school taught by a trusted teacher or local community.';
 
 /** Four large selection cards plus "I’m not sure yet". */

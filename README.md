@@ -18,16 +18,17 @@ The app uses clean URLs (`/guide/fajr/3`), so when deploying, configure the host
 
 ```
 src/data/                ← all religious content (edit here; plain JS, no React)
-  guides/hanafi.js       ← one self-contained file per school: stages, rulings, sources
+  guides/hanafi.js       ← one self-contained file per school: stages, rulings, manuals still to check against
   guides/maliki.js
   guides/shafii.js
   guides/hanbali.js
   recitations.js         ← Arabic, transliteration, meaning, audio path, references
   comparison.js          ← comparison topics
+  imams.js               ← the four Imams' lives and methods, checked against Abu Zahra's The Four Imams
   madhhabs.js  faq.js  prayers.js  sources.js  reviewers.js  review.js
 src/
   guide/builder.js       ← builds a prayer's step list from ONE school's file
-  components/            ← Header, RecitationCard, RulingList, Figure (illustrations), dialogs…
+  components/            ← AppShell, PrayerScene, Figure (illustrations), RecitationCard, RulingList, dialogs…
   pages/                 ← one component per route
   practice/questions.js  ← Practise-page questions, generated only from the data files above
   state/prefs.jsx        ← preferences context (persisted to localStorage)
@@ -38,7 +39,7 @@ public/
   manifest.webmanifest   ← installable app ("Add to Home Screen")
   sw.js                  ← offline support
   icons/                 ← app icons (icon.svg is the source for the PNGs)
-  styles.css
+src/styles.css           ← all styles; colours and fonts are tokens at the top
 ```
 
 ## App behaviour
@@ -49,7 +50,9 @@ public/
 
 ## Interactive features
 
-- **Moving figures** — each pose is a skeleton of joints (`components/Figure.jsx`), so the figure moves between positions in the guide, with a “Replay movement” button. The home page figure steps through one rak‘ah with pause/play and jump-to controls.
+- **Moving figures** — each pose is a skeleton of joints (`components/Figure.jsx`), drawn as a modest, faceless man in a thobe using flat (matte) shapes, so he moves smoothly between positions in the guide, with a “Replay movement” button.
+- **Home prayer scene** (`components/PrayerScene.jsx`) — a large figure and eight position thumbnails. It plays by itself; tapping a thumbnail, the arrows, swiping or the arrow keys shows a position, and autoplay resumes after 5 seconds. With a school chosen it shows that school's pose and instruction and links to that step of the guide.
+- **Step strip** — each prayer step shows the whole prayer as a row of small figures, so upcoming steps are always visible.
 - **Memorise mode** — every recitation can hide its Arabic so learners recall it line by line, then mark it “I knew it” or “Still learning”.
 - **Practise** (`/practise`) — four games: put the positions in order, name the position, where is this recited, and know the differences. They introduce no new religious content: questions are built from the selected school's guide data and the comparison data, and `npm run check` validates them for every school.
 - All animation respects the reduced-motion setting (the site's toggle and the device setting). Progress and best scores are stored only in the browser.
@@ -57,7 +60,8 @@ public/
 ## Content review workflow
 
 - Every record has `reviewStatus: 'awaiting-review'`. The UI shows an **“Awaiting scholarly review”** badge, and rulings are labelled **“Provisional classification”**, until a record's status is changed to `'reviewed'`.
-- Source locators (chapter/page) are deliberately empty. Reviewers should add them from a specific edition, not guess them.
+- **Sources are a separate check from review.** A ruling names a book only once it has actually been checked against it: add `verifiedSources: [{ source, locator, checkedOn }]`. Until then, `checkAgainst` lists the school manuals it is waiting for, and these are never shown as its sources. `npm run check` enforces this.
+- The Imam profiles (`imams.js`) were checked against Abu Zahra's *The Four Imams* (Dar Al-Taqwa, 1999). Each item is marked as the book's exact words or as our summary, with the part, section and the page that section begins on.
 - Withheld content is not displayed until it has been verified:
   - the **index-finger** practice for each school (`comparison.js`, `practices: null`)
   - the **Maliki qunut** wording (`recitations.js`, `lines: null`)
