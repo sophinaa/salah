@@ -5,7 +5,10 @@ import { PickerDialog, SettingsDialog } from './components/Dialogs.jsx';
 import { PageHead } from './components/common.jsx';
 import { useUI } from './state/ui.jsx';
 import { useTitle } from './hooks.js';
+import { lazy, Suspense } from 'react';
 import Home from './pages/Home.jsx';
+// Development-only sprite review page; removed from production builds.
+const Sprites = import.meta.env.DEV ? lazy(() => import('./pages/Sprites.jsx')) : null;
 import Madhhabs from './pages/Madhhabs.jsx';
 import Compare from './pages/Compare.jsx';
 import { Choose, GuideIndex, GuidePrayer, GuideStep, GuideDone } from './pages/Guide.jsx';
@@ -117,6 +120,16 @@ export default function App() {
           <Route path="about" element={<About />} />
           <Route path="bookmarks" element={<Bookmarks />} />
           <Route path="search" element={<Search />} />
+          {Sprites && (
+            <Route
+              path="sprites"
+              element={
+                <Suspense fallback={null}>
+                  <Sprites />
+                </Suspense>
+              }
+            />
+          )}
           <Route path="*" element={<NotFound />} />
         </Route>
         {/* Prayer Mode is distraction-free: no header, footer or navigation. */}

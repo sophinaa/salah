@@ -243,7 +243,7 @@ function Game({ id, madhhab }) {
           <>
             <p className="quiz-q">Which position does this figure show?</p>
             <div className="quiz-figure">
-              <Figure pose={q.pose} size="lg" decorative />
+              <Figure pose={q.pose} size="lg" label="A prayer position to name. This exercise is visual: the answer is not read out." />
             </div>
           </>
         )}

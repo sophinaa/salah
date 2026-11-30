@@ -119,7 +119,7 @@ export function PrayerScene() {
       </h2>
       <div className="scene-stage">
         <div className="scene-fig" ref={figRef}>
-          <Figure pose={cur.pose} size="lg" decorative />
+          <Figure pose={cur.pose} size="lg" label={`${cur.label}: ${poseLabel(cur.pose)}`} />
         </div>
         <div className="scene-info">
           <p className="scene-count">

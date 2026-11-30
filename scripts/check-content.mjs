@@ -10,7 +10,9 @@ import { GUIDES, buildSteps } from '../src/guide/builder.js';
 
 const errors = [];
 const err = (m) => errors.push(m);
-const POSES = ['standing','sides','folded-low','folded-mid','takbir','qunut','qiblah','ruku','sujud','iftirash','tawarruk','taslim'];
+import { SPRITES } from '../src/sprites/sprites.js';
+import { buildSprites, spritesFile } from './make-sprites.mjs';
+const POSES = Object.keys(SPRITES); // every pose the data may use must have a sprite
 
 for (const [mid, g] of Object.entries(GUIDES)) {
   if (g.madhhab !== mid) err(`${mid}: madhhab field mismatch`);
@@ -82,6 +84,17 @@ const dq = Q.differenceQuestions(99);
 dq.forEach((q) => Object.values(q.topic.practices).filter((t) => t === q.text).length !== 1 && err(`difference ${q.id}: ambiguous`));
 Q.poseQuestions(99).forEach((q) => new Set(q.options.map((o) => o.id)).size !== 4 && err(`pose ${q.id}: duplicate options`));
 console.log(`  practice differences ${dq.length} · poses ${Q.poseQuestions(99).length}`);
+
+// Sprites: stored sprites must match the pose skeletons (run npm run sprites after editing a pose).
+{
+  const { readFileSync } = await import('node:fs');
+  const stored = readFileSync(new URL('../src/sprites/sprites.js', import.meta.url), 'utf8');
+  if (stored !== spritesFile(buildSprites())) err('src/sprites/sprites.js is out of date: run npm run sprites');
+  for (const [id, rows] of Object.entries(SPRITES)) {
+    if (rows.length !== 32 || rows.some((r) => r.length !== 32)) err(`sprite ${id}: not 32×32`);
+  }
+  console.log(`  sprites: ${Object.keys(SPRITES).length} poses, all 32×32 and up to date`);
+}
 
 if (errors.length) { console.error(`\n${errors.length} problem(s):\n- ` + [...new Set(errors)].join('\n- ')); process.exit(1); }
 console.log('All content checks passed.');

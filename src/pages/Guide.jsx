@@ -387,7 +387,7 @@ export function GuideStep() {
       <article className="step" aria-labelledby="page-title" ref={swipeRef}>
         <div className="step-fig">
           <figure>
-            <Figure pose={step.pose} size="lg" from={prevPose} replay={replay} />
+            <Figure pose={step.pose} size="lg" from={prevPose} replay={replay} label={`${step.title}: ${poseLabel(step.pose)}`} />
             <figcaption>{poseLabel(step.pose)}</figcaption>
           </figure>
           {moves && (

@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "node scripts/check-content.mjs",
-    "contrast": "node scripts/contrast.mjs"
+    "contrast": "node scripts/contrast.mjs",
+    "sprites": "node scripts/make-sprites.mjs"
   },
   "dependencies": {
     "@fontsource/amiri": "^5.3.0",

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, Navigate } from 'react-router';
 import { RECITATIONS } from '../data/recitations.js';
 import { Icon } from '../components/Icon.jsx';
-import { Figure } from '../components/Figure.jsx';
+import { Figure, poseLabel } from '../components/Figure.jsx';
 import { usePrefs } from '../state/prefs.jsx';
 import { useStepKeys, useSwipe, useTitle } from '../hooks.js';
 import { stepHref, stepRecitations, useGuideRoute } from './Guide.jsx';
@@ -44,7 +44,7 @@ export default function PrayerMode() {
       </header>
       <main className="pm-main">
         <div className="pm-fig">
-          <Figure pose={step.pose} size="lg" />
+          <Figure pose={step.pose} size="lg" label={`${step.title}: ${poseLabel(step.pose)}`} />
         </div>
         <p className="pm-count">
           {n} / {steps.length}

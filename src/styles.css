@@ -452,14 +452,7 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); bord
 .figure-sm { max-width: 220px; }
 .figure-lg { max-width: 340px; margin: 0 auto; }
 
-.fig-cloth { fill: var(--fig); }
-.fig-sleeve { fill: var(--fig-sleeve, var(--fig)); }
-.fig-skin { fill: var(--fig-2); }
-.fig-hair { fill: var(--fig-hair); }
-.fig-ear { fill: var(--sp-skin-shade); }
-.fig-accent-foot { fill: none; stroke: var(--fig-2); stroke-linecap: round; }
 
-.fig-mat { fill: var(--mat); }
 .fig-accent { fill: none; stroke: var(--gold); stroke-linecap: round; stroke-linejoin: round; }
 .fig-text { font: 600 11px var(--font-sans); fill: var(--muted); }
 .fig-text-sm { font-size: 9px; }
@@ -1284,3 +1277,49 @@ h1 { line-height: 1.1; }
 .scene .btn-ghost:hover { background: var(--stage-panel); }
 .scene .btn-primary { box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 #000; }
 .brand-mark, .topbar-logo { color: var(--accent-text); }
+
+/* ═══ Pixel sprites (src/sprites) ═════════════════════════════
+   Each palette letter maps to a theme token, so sprites recolour with the theme. */
+:root, [data-theme] { --sp-outline: var(--shadow-color); --sp-accent: var(--accent-text); }
+[data-theme='midnight'], [data-theme='dusk'] { --sp-outline: #000000; }
+.scene, .game-grid li:nth-child(1) .game-card { --sp-outline: #000000; --sp-accent: var(--stage-accent); }
+.sprite { display: block; width: 100%; height: auto; overflow: hidden; }
+.sp-o { fill: var(--sp-outline); }
+.sp-c { fill: var(--fig); }
+.sp-s { fill: var(--fig-sleeve); }
+.sp-k { fill: var(--sp-skin); }
+.sp-K { fill: var(--sp-skin-shade); }
+.sp-h { fill: var(--sp-hair); }
+.sp-m { fill: var(--sp-mat); }
+.sp-M { fill: var(--sp-mat-edge); }
+.sp-a { fill: var(--sp-accent); }
+.sp-text { font: 700 3.2px var(--font-pixel); fill: var(--sp-accent); }
+
+/* A movement: five frames side by side, stepped through like a game sprite */
+.sp-strip { animation: sprite-move 520ms steps(5, jump-none) forwards; }
+@keyframes sprite-move { from { transform: translateX(0); } to { transform: translateX(-128px); } }
+@media (prefers-reduced-motion: reduce) { .sp-strip { animation: none; transform: translateX(-128px); } }
+[data-motion='reduce'] .sp-strip { animation: none; transform: translateX(-128px); }
+
+/* Sizes are whole multiples of 32px, so every sprite pixel is the same size */
+.figure-lg { max-width: 288px; }
+.figure-sm { max-width: 128px; }
+.figure-xs { max-width: 64px; }
+.scene-fig .figure-lg { max-width: 288px; }
+.step-fig .figure-lg { max-width: 256px; }
+.pm-fig .figure-lg { max-width: 224px; }
+.scene-thumb .figure-xs { width: 64px; }
+.strip-step .figure-xs { width: 32px; }
+.tile-fig { width: 64px; padding: 0; }
+.tile-fig .figure-xs { width: 64px; max-width: 64px; }
+.game-art .figure-sm { max-width: 96px; }
+.feature-fig { width: 96px; padding: 0; }
+.cell-fig .figure { max-width: 128px; }
+@media (max-width: 759px) { .scene-fig .figure-lg { max-width: 192px; } .step-fig .figure-lg { max-width: 224px; } }
+/* Development sprite page */
+.sprite-table { border-collapse: collapse; width: 100%; }
+.sprite-table th, .sprite-table td { border: var(--px) solid var(--border); padding: 0.4rem; vertical-align: middle; text-align: left; }
+.sprite-cell { background: var(--surface-2); width: 140px; }
+.sprite-cell.scene { background: var(--stage-panel); }
+.sprite-frames { display: flex; gap: 0.5rem; overflow-x: auto; }
+.sprite-ascii { font: 7px/7px monospace; margin: 0; padding: 0.4rem; background: var(--surface); border: var(--px) solid var(--border); }
