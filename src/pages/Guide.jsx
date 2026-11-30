@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { PRAYERS, PRAYER_BY_ID } from '../data/prayers.js';
 import { RECITATIONS, SHORT_SURAH_CHOICES } from '../data/recitations.js';
+import { buildSharedSteps } from '../guide/shared.js';
 import { buildSteps, GUIDES } from '../guide/builder.js';
 import { Icon } from '../components/Icon.jsx';
 import { Figure, poseLabel } from '../components/Figure.jsx';
@@ -58,12 +59,12 @@ export function StepStrip({ steps, n, prayerId, mode = 'guide' }) {
 }
 
 /** Resolve the current madhhab + prayer + steps from the URL, or null. */
-export function useGuideRoute() {
+export function useGuideRoute(shared = false) {
   const { prayerId, step } = useParams();
   const { prefs } = usePrefs();
   const madhhab = prefs.madhhab;
   const prayer = PRAYER_BY_ID[prayerId];
-  const steps = useMemo(() => (madhhab && prayer?.available ? buildSteps(madhhab, prayer.id) : []), [madhhab, prayer]);
+  const steps = useMemo(() => (prayer?.available ? shared ? buildSharedSteps(prayer.id) : madhhab ? buildSteps(madhhab, prayer.id) : [] : []), [madhhab, prayer, shared]);
   if (!steps.length) return null;
   const n = Math.min(Math.max(parseInt(step, 10) || 1, 1), steps.length);
   return { madhhab, prayer, steps, n, step: steps[n - 1] };
@@ -223,7 +224,7 @@ export function GuidePrayer() {
   const { prefs } = usePrefs();
   const madhhab = prefs.madhhab;
   const prayer = PRAYER_BY_ID[prayerId];
-  const steps = useMemo(() => (madhhab && prayer?.available ? buildSteps(madhhab, prayer.id) : []), [madhhab, prayer]);
+  const steps = useMemo(() => (prayer?.available ? shared ? buildSharedSteps(prayer.id) : madhhab ? buildSteps(madhhab, prayer.id) : [] : []), [madhhab, prayer, shared]);
   useTitle(prayer ? `${prayer.name} · ${madhhabName(madhhab)}` : 'Prayer Guide');
   if (!steps.length) return <Navigate replace to="/guide" />;
 
@@ -469,8 +470,8 @@ export function GuideStep() {
         ) : (
           <span />
         )}
-        <Link className="btn btn-ghost prayer-mode-btn" to={stepHref('pray', prayer.id, n)} aria-label="Prayer Mode" title="Prayer Mode">
-          <Icon name="expand" /> <span className="pm-label">Prayer Mode</span>
+        <Link className="btn btn-ghost prayer-mode-btn" to={stepHref('pray', prayer.id, n)} aria-label="Full screen" title="Full screen">
+          <Icon name="expand" /> <span className="pm-label">Full screen</span>
         </Link>
         {next ? (
           <Link className="btn btn-primary btn-large" to={next} rel="next">

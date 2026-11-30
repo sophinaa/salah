@@ -140,6 +140,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
         {/* Prayer Mode is distraction-free: no header, footer or navigation. */}
+        <Route path="pray/shared/:prayerId/:step" element={<PrayerMode shared />} />
         <Route path="pray/:prayerId/:step" element={<PrayerMode />} />
       </Routes>
       <SettingsDialog />

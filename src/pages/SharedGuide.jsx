@@ -6,7 +6,6 @@ import { Icon } from '../components/Icon.jsx';
 import { Figure, poseLabel } from '../components/Figure.jsx';
 import { RecitationCard, ReviewNote } from '../components/common.jsx';
 import { usePrefs } from '../state/prefs.jsx';
-import { useUI } from '../state/ui.jsx';
 import { useStepKeys, useSwipe, useTapOnChange, useTitle } from '../hooks.js';
 import { SectionProgress, StepStrip, SurahPicker, prayerSections, stepHref, stepRecitations } from './Guide.jsx';
 
@@ -14,7 +13,6 @@ import { SectionProgress, StepStrip, SurahPicker, prayerSections, stepHref, step
 export default function SharedStep() {
   const { prayerId, step } = useParams();
   const { prefs } = usePrefs();
-  const { openDialog } = useUI();
   const prayer = PRAYER_BY_ID[prayerId];
   const steps = useMemo(() => (prayer?.available ? buildSharedSteps(prayer.id) : []), [prayer]);
   const total = steps.length;
@@ -37,17 +35,6 @@ export default function SharedStep() {
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link to="/guide">Prayer guide</Link> <span aria-hidden="true">›</span> <span>{prayer.name} · shared steps</span>
       </nav>
-
-      <div className="callout shared-banner">
-        <Icon name="info" />
-        <p>
-          <strong>Shared steps, no school chosen.</strong> Instructions and rulings differ between the four schools, so they are not shown here.{' '}
-          <button type="button" className="link-btn" onClick={() => openDialog('picker')}>
-            Choose a school
-          </button>{' '}
-          to see them.
-        </p>
-      </div>
 
       <SectionProgress sections={sections} n={n} total={total} />
       <StepStrip steps={steps} n={n} prayerId={prayer.id} mode="steps" />
@@ -102,7 +89,9 @@ export default function SharedStep() {
         ) : (
           <span />
         )}
-        <span />
+        <Link className="btn btn-ghost prayer-mode-btn" to={stepHref('pray/shared', prayer.id, n)} aria-label="Full screen" title="Full screen">
+          <Icon name="expand" /> <span className="pm-label">Full screen</span>
+        </Link>
         {next ? (
           <Link className="btn btn-primary btn-large" to={next} rel="next">
             Next <Icon name="next" />

@@ -10,12 +10,13 @@ import { stepHref, stepRecitations, useGuideRoute } from './Guide.jsx';
 const PRAYER_MODE_NOTE = 'This learning mode is intended for practice. Once you know the prayer, avoid relying on a screen during salah.';
 
 /** Distraction-free view: only the current position and its recitation. */
-export default function PrayerMode() {
-  const route = useGuideRoute();
+export default function PrayerMode({ shared = false }) {
+  const route = useGuideRoute(shared);
+  const mode = shared ? 'pray/shared' : 'pray';
   const { prefs } = usePrefs();
-  const prev = route && route.n > 1 ? stepHref('pray', route.prayer.id, route.n - 1) : null;
-  const next = route && route.n < route.steps.length ? stepHref('pray', route.prayer.id, route.n + 1) : null;
-  const exit = route ? stepHref('guide', route.prayer.id, route.n) : '/guide';
+  const prev = route && route.n > 1 ? stepHref(mode, route.prayer.id, route.n - 1) : null;
+  const next = route && route.n < route.steps.length ? stepHref(mode, route.prayer.id, route.n + 1) : null;
+  const exit = route ? stepHref(shared ? 'steps' : 'guide', route.prayer.id, route.n) : '/guide';
   useStepKeys({ prev, next, exit });
   const swipeRef = useRef(null);
   useSwipe(swipeRef, { prev, next });
@@ -45,7 +46,7 @@ export default function PrayerMode() {
       </header>
       <main className="pm-main">
         <div className="pm-fig">
-          <Figure pose={step.pose} size="lg" label={`${step.title}: ${poseLabel(step.pose)}`} />
+          <Figure pose={step.pose || step.illustrationPose} size="lg" label={`${step.title}: ${poseLabel(step.pose || step.illustrationPose)}`} />
         </div>
         <p className="pm-count">
           {n} / {steps.length}
@@ -65,7 +66,7 @@ export default function PrayerMode() {
               </div>
             ))
           )}
-          {recs.length === 0 && <p className="pm-move">{step.movement[0]}</p>}
+          {recs.length === 0 && <p className="pm-move">{shared ? (step.recitations === null ? 'Recitations differ between schools. Choose a school in the guide for its words.' : step.title) : step.movement[0]}</p>}
         </div>
       </main>
       <nav className="pm-nav" aria-label="Step navigation">
@@ -83,7 +84,7 @@ export default function PrayerMode() {
             <Icon name="next" />
           </Link>
         ) : (
-          <Link className="btn btn-primary btn-xl" to={`/guide/${prayer.id}/done`}>
+          <Link className="btn btn-primary btn-xl" to={shared ? '/guide' : `/guide/${prayer.id}/done`}>
             <span>Finish</span>
             <Icon name="check" />
           </Link>
