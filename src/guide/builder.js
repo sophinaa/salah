@@ -25,6 +25,14 @@ function resolve(guide, key, ctx) {
 
 const READING_STAGES = new Set(['fatihah', 'surah']);
 
+/**
+ * Stages kept in the school files but not shown in the prayer guide.
+ * The guide is for absolute beginners, so the opening supplication (and each school's
+ * note about it) is left out of the step-by-step prayer. Its recitations are still on the
+ * Recite page. Remove a key from this set to show that stage again.
+ */
+export const HIDDEN_STAGES = new Set(['opening']);
+
 export function buildSteps(madhhabId, prayerId) {
   const guide = GUIDES[madhhabId];
   const prayer = PRAYER_BY_ID[prayerId];
@@ -34,6 +42,7 @@ export function buildSteps(madhhabId, prayerId) {
   const steps = [];
   const add = (key, rakah = 0) => {
     const ctx = { rakah, total: n, audible: prayer.audible.includes(rakah), prayer: prayer.id };
+    if (HIDDEN_STAGES.has(key)) return;
     const s = resolve(guide, key, ctx);
     if (!s) return;
     const contextNotes = [];
