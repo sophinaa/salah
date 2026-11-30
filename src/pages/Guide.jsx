@@ -260,7 +260,7 @@ export function GuidePrayer() {
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link to="/guide">Prayer guide</Link>
       </nav>
-      <PageHead eyebrow={`${madhhabName(madhhab)} guide`} title={prayer.name} lede={`${steps.length} short steps, one position at a time. There is no rush — move on when you feel ready.`} />
+      <PageHead eyebrow={`${madhhabName(madhhab)} guide`} title={prayer.name} lede={`${steps.length} short steps, one position at a time. There is no rush. Move on when you feel ready.`} />
 
       <ol className="section-map" aria-label="How this prayer is arranged">
         {sections.map((sec) => (
@@ -424,7 +424,7 @@ export function GuideStep() {
           {step.notPractised && (
             <div className="callout">
               <Icon name="info" />
-              <p>Not part of obligatory prayers in the {madhhabName(madhhab)} school — shown so you understand what others may be doing.</p>
+              <p>Not part of obligatory prayers in the {madhhabName(madhhab)} school. It is shown so you understand what others may be doing.</p>
             </div>
           )}
 
@@ -522,7 +522,7 @@ export function GuideDone() {
   return (
     <div className="container narrow done">
       <PageHead title="You have reached the end" lede={`You have walked through ${prayer.name} according to the ${madhhabName(prefs.madhhab)} school.`} />
-      <p>Take your time. Repeating the practice a few times — and praying alongside others at your local mosque — is the best way to learn. When something is unclear, ask a qualified teacher.</p>
+      <p>Take your time. Repeating the practice a few times, and praying alongside others at your local mosque, is the best way to learn. When something is unclear, ask a qualified teacher.</p>
       <div className="hero-actions">
         <Link className="btn btn-secondary" to={stepHref('guide', prayer.id, 1)}>
           Practise again

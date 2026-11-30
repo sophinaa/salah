@@ -1,22 +1,22 @@
 import { REVIEW } from '../review.js';
 
 /**
- * HANAFI prayer guide — stage-by-stage data.
+ * HANAFI prayer guide: stage-by-stage data.
  *
  * Self-contained on purpose: do not import stage content from another school.
  *
  * Stage schema:
- *   title, arabicName, pose            — pose ids are drawn by js/components/illustrations.js;
+ *   title, arabicName, pose           : pose ids are drawn by js/components/illustrations.js;
  *                                         '@standing' resolves to `standingPose` below.
- *   movement: string[]                  — what to do, in order
- *   recitations: string[]               — ids from data/recitations.js
- *   surahChoice: boolean                — offer the short-surah picker
- *   rulings: [{ part, term, category }] — provisional classification in this school
+ *   movement: string[]                 : what to do, in order
+ *   recitations: string[]              : ids from data/recitations.js
+ *   surahChoice: boolean               : offer the short-surah picker
+ *   rulings: [{ part, term, category }]: provisional classification in this school
  *   notes: string[]
- *   differently: string                 — "Why might I see someone doing this differently?"
- *   checkAgainst: string[]              — manuals (ids in data/sources.js) this ruling still has to be checked against. NOT shown as sources.
- *   verifiedSources?: [{source, locator, checkedOn}] — added only once the ruling has actually been checked
- *   notPractised: boolean               — stage is shown only as an explanatory note
+ *   differently: string                : "Why might I see someone doing this differently?"
+ *   checkAgainst: string[]             : manuals (ids in data/sources.js) this ruling still has to be checked against. NOT shown as sources.
+ *   verifiedSources?: [{source, locator, checkedOn}]: added only once the ruling has actually been checked
+ *   notPractised: boolean              : stage is shown only as an explanatory note
  *   variants: { laterRakah | twoRakah | quiet : partial overrides }
  *   reviewStatus
  */
@@ -32,7 +32,7 @@ export default {
       pose: 'standing',
       movement: [
         'Stand calmly in a clean place.',
-        'In your heart, intend the specific prayer you are about to pray — for example, “the two obligatory rak‘ahs of Fajr”.',
+        'In your heart, intend the specific prayer you are about to pray: for example, “the two obligatory rak‘ahs of Fajr”.',
       ],
       recitations: [],
       rulings: [{ part: 'Intention', term: 'Shart', category: 'condition' }],
@@ -72,7 +72,7 @@ export default {
       ],
       notes: ['In the Hanafi school, the opening takbir is commonly classified among the conditions of the prayer.'],
       differently:
-        'All schools begin with “Allahu akbar”. Descriptions of how high the hands are raised differ slightly — from shoulder level to the earlobes — because different narrations describe the Prophet’s ﷺ practice.',
+        'All schools begin with “Allahu akbar”. Descriptions of how high the hands are raised differ slightly (from shoulder level to the earlobes) because different narrations describe the Prophet’s ﷺ practice.',
       checkAgainst: ['hanafi-nur', 'hanafi-hidayah'],
       reviewStatus: REVIEW.AWAITING,
     },
@@ -149,7 +149,7 @@ export default {
         'When praying behind an imam, the Hanafi school teaches that the follower listens and does not recite.',
       ],
       differently:
-        'Shafi‘is hold that everyone — including the follower behind an imam — must recite al-Fatihah. You may therefore see people near you reciting while the imam recites.',
+        'Shafi‘is hold that everyone, including the follower behind an imam, must recite al-Fatihah. You may therefore see people near you reciting while the imam recites.',
       checkAgainst: ['hanafi-nur', 'hanafi-hidayah'],
       reviewStatus: REVIEW.AWAITING,
     },
@@ -178,7 +178,7 @@ export default {
       rulings: [{ part: 'Adding a surah in the first two rak‘ahs', term: 'Wajib', category: 'necessary' }],
       notes: [],
       differently:
-        'All four schools add a surah in the first two rak‘ahs. Its classification differs — in the other schools it is generally sunnah rather than wajib.',
+        'All four schools add a surah in the first two rak‘ahs. Its classification differs: in the other schools it is generally sunnah rather than wajib.',
       checkAgainst: ['hanafi-nur'],
       reviewStatus: REVIEW.AWAITING,
     },
@@ -239,7 +239,7 @@ export default {
         'In congregation, the imam says “Sami‘allahu liman hamidah” and the follower says “Rabbana lakal-hamd”. Someone praying alone says both.',
       ],
       differently:
-        'Shafi‘is and Hanbalis raise their hands as they rise. In the Shafi‘i school everyone — imam and follower — says both phrases.',
+        'Shafi‘is and Hanbalis raise their hands as they rise. In the Shafi‘i school everyone, imam and follower, says both phrases.',
       checkAgainst: ['hanafi-nur', 'hanafi-hidayah'],
       reviewStatus: REVIEW.AWAITING,
     },

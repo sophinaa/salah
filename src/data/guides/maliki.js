@@ -1,7 +1,7 @@
 import { REVIEW } from '../review.js';
 
 /**
- * MALIKI prayer guide — stage-by-stage data.
+ * MALIKI prayer guide: stage-by-stage data.
  * Self-contained on purpose: do not import stage content from another school.
  * Schema documented in data/guides/hanafi.js.
  */
@@ -23,7 +23,7 @@ export default {
       rulings: [{ part: 'Intention', term: 'Fard', category: 'obligatory' }],
       notes: ['The intention is made in the heart. It does not need to be spoken aloud.'],
       differently:
-        'All four schools agree the intention is in the heart. Malikis count it among the obligatory acts (fara’id) of the prayer, while some other schools classify it as a condition — the practical result is the same.',
+        'All four schools agree the intention is in the heart. Malikis count it among the obligatory acts (fara’id) of the prayer, while some other schools classify it as a condition. The practical result is the same.',
       checkAgainst: ['maliki-risalah', 'maliki-khalil'],
       reviewStatus: REVIEW.AWAITING,
     },
@@ -166,7 +166,7 @@ export default {
       rulings: [{ part: 'Qunut in Fajr', term: 'Mustahabb (recommended)', category: 'recommended' }],
       notes: ['Whether the hands are raised, and other details of qunut, are awaiting scholarly review.'],
       differently:
-        'Shafi‘is recite qunut after rising from ruku‘. Hanafis and Hanbalis do not recite qunut regularly in Fajr, except — in the Hanbali school — at times of communal calamity.',
+        'Shafi‘is recite qunut after rising from ruku‘. Hanafis and Hanbalis do not recite qunut regularly in Fajr, except (in the Hanbali school) at times of communal calamity.',
       checkAgainst: ['maliki-risalah', 'maliki-khalil'],
       reviewStatus: REVIEW.AWAITING,
     },

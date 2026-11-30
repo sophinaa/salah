@@ -81,7 +81,7 @@ export default function Compare() {
 
   return (
     <div className="container narrow-wide">
-      <PageHead title="Compare prayer differences" lede="One topic at a time. The schools agree on the essentials — these are the details where their practice differs." />
+      <PageHead title="Compare prayer differences" lede="One topic at a time. The schools agree on the essentials. These are the details where their practice differs." />
 
       <ReviewNote statuses={COMPARISON_TOPICS.map((t) => t.reviewStatus)} />
       <div className="topic-bar">
@@ -139,7 +139,7 @@ export default function Compare() {
               <figure key={k}>
                 <SittingDiagram kind={k} />
                 <figcaption>
-                  <strong>{k[0].toUpperCase() + k.slice(1)}</strong> — seen from above
+                  <strong>{k[0].toUpperCase() + k.slice(1)}</strong>, seen from above
                 </figcaption>
               </figure>
             ))}

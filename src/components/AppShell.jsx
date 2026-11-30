@@ -102,7 +102,7 @@ export function Sidebar({ meta }) {
   const { openDialog } = useUI();
   return (
     <aside className="sidebar" aria-label="App navigation">
-      <Link className="side-brand" to="/" aria-label="Pray With Understanding — home">
+      <Link className="side-brand" to="/" aria-label="Pray With Understanding: home">
         <StarMark className="brand-mark" />
         <span>
           Pray With <em>Understanding</em>
@@ -177,7 +177,7 @@ export function TopBar({ meta }) {
           <Icon name="back" />
         </Link>
       ) : (
-        <Link className="topbar-logo" to="/" aria-label="Pray With Understanding — home">
+        <Link className="topbar-logo" to="/" aria-label="Pray With Understanding: home">
           <StarMark className="brand-mark" />
         </Link>
       )}

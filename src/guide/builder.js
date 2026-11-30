@@ -41,7 +41,7 @@ export function buildSteps(madhhabId, prayerId) {
     if (READING_STAGES.has(key) && prayer.id !== 'practice') {
       contextNotes.push(
         ctx.audible
-          ? 'This is an audible rak‘ah: in congregation the imam recites aloud. The rulings for someone praying alone differ between and within the schools — awaiting scholarly review.'
+          ? 'This is an audible rak‘ah: in congregation the imam recites aloud. The rulings for someone praying alone differ between and within the schools. Awaiting scholarly review.'
           : 'This is a quiet rak‘ah: the recitation is said quietly.'
       );
     }

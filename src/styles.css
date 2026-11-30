@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pray With Understanding — pixel design system
+   Pray With Understanding: pixel design system
    Four themes (Mint default, Midnight, Sand, Dusk) plus Auto, which follows the
    device (Mint when light, Midnight when dark). Every colour on the site comes
    from these tokens; `npm run contrast` checks WCAG AA for every theme.
@@ -871,7 +871,7 @@ h1, h2, h3, .choice-name, .quiz-q, .pm-title { overflow-wrap: break-word; }
 .group-meta { color: var(--muted); font-size: 0.9rem; }
 .rec-stack { display: grid; gap: 0.25rem; }
 
-/* Phones: compact step layout — figure beside its caption, one row of step controls */
+/* Phones: compact step layout: figure beside its caption, one row of step controls */
 @media (max-width: 899px) {
   .step-fig figure { display: flex; align-items: center; gap: 1rem; padding: 0.6rem 1rem; }
   .step-fig .figure-lg { max-width: 110px; width: 110px; flex: none; }
@@ -919,7 +919,7 @@ h1, h2, h3, .choice-name, .quiz-q, .pm-title { overflow-wrap: break-word; }
 
 /* Home */
 
-/* Small phones: the figure is decoration — keep the start button above the fold */
+/* Small phones: the figure is decoration: keep the start button above the fold */
 .journey { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
 .journey-step {
   position: relative; display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start;

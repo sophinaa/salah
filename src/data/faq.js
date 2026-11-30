@@ -7,7 +7,7 @@ export const FAQ = [
     q: 'Is one madhhab more correct than the others?',
     a: [
       'This guide does not rank the schools. All four are long-established, recognised schools of Sunni Islam, and their scholars studied, cited and respected one another for centuries.',
-      'Their differences come from legitimate scholarly interpretation — for example, different narrations reaching scholars in different cities, different methods of weighing evidence, and different readings of the Arabic.',
+      'Their differences come from legitimate scholarly interpretation: for example, different narrations reaching scholars in different cities, different methods of weighing evidence, and different readings of the Arabic.',
     ],
     reviewStatus: REVIEW.AWAITING,
   },
@@ -69,7 +69,7 @@ export const FAQ = [
     id: 'qunut-fajr',
     q: 'Why is qunut recited in some Fajr prayers?',
     a: [
-      'The Maliki and Shafi‘i schools regard qunut in Fajr as recommended — Malikis commonly before ruku‘ and Shafi‘is after rising from ruku‘ in the second rak‘ah. The Hanafi and Hanbali schools do not perform it regularly in Fajr; Hanbalis recite it at times of communal calamity.',
+      'The Maliki and Shafi‘i schools regard qunut in Fajr as recommended: Malikis commonly before ruku‘ and Shafi‘is after rising from ruku‘ in the second rak‘ah. The Hanafi and Hanbali schools do not perform it regularly in Fajr; Hanbalis recite it at times of communal calamity.',
     ],
     links: [{ label: 'Compare qunut in Fajr', href: '#/compare?topic=qunut' }],
     reviewStatus: REVIEW.AWAITING,

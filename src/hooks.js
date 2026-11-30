@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router';
 
 export function useTitle(title) {
   useEffect(() => {
-    document.title = title ? `${title} · Pray With Understanding` : 'Pray With Understanding — Learn to pray with understanding';
+    document.title = title ? `${title} · Pray With Understanding` : 'Pray With Understanding: learn to pray with understanding';
   }, [title]);
 }
 

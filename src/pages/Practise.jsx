@@ -63,7 +63,7 @@ function QuizRound({ game, questions, renderPrompt, renderExplain, onRestart }) 
       </div>
       {picked && (
         <div className={`quiz-feedback ${picked === q.correct ? 'ok' : 'retry'}`}>
-          <p className="quiz-verdict">{picked === q.correct ? 'Correct — well done.' : 'Not quite. The answer is highlighted above.'}</p>
+          <p className="quiz-verdict">{picked === q.correct ? 'Correct, well done.' : 'Not quite. The answer is highlighted above.'}</p>
           {renderExplain?.(q)}
           <button
             ref={nextRef}
@@ -107,7 +107,7 @@ function Result({ score, total, onRestart }) {
       <p className="result-score" ref={ref} tabIndex={-1}>
         {score} <span>of {total}</span>
       </p>
-      <p>{all ? 'Excellent — every answer correct.' : score >= total / 2 ? 'Good progress. Another round will help it settle.' : 'Every attempt helps. Take another look at the guide and try again.'}</p>
+      <p>{all ? 'Excellent, every answer correct.' : score >= total / 2 ? 'Good progress. Another round will help it settle.' : 'Every attempt helps. Take another look at the guide and try again.'}</p>
       <div className="hero-actions">
         <button type="button" className="btn btn-primary" onClick={onRestart}>
           Play again
@@ -205,7 +205,7 @@ function OrderGame({ madhhab, onRestart }) {
         {checked && (
           <>
             <p className="quiz-verdict">
-              {correctCount === truth.length ? 'Every position in the right place — well done.' : `${correctCount} of ${truth.length} in the right place.`}
+              {correctCount === truth.length ? 'Every position in the right place. Well done.' : `${correctCount} of ${truth.length} in the right place.`}
             </p>
             <button type="button" className="btn btn-primary" onClick={onRestart}>
               Play again
@@ -270,7 +270,7 @@ function Game({ id, madhhab }) {
         )}
         renderExplain={(q) => (
           <p>
-            <strong>{q.recitation.title}</strong> — “{q.recitation.lines[0].en}”
+            <strong>{q.recitation.title}</strong>: “{q.recitation.lines[0].en}”
           </p>
         )}
       />

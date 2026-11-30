@@ -103,7 +103,7 @@ export const RECITATIONS = {
       { ar: 'الرَّحْمَٰنِ الرَّحِيمِ', tr: 'Ar-Rahmanir-Rahim', en: 'the Entirely Merciful, the Especially Merciful,' },
       { ar: 'مَالِكِ يَوْمِ الدِّينِ', tr: 'Maliki yawmid-din', en: 'Master of the Day of Judgement.' },
       { ar: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ', tr: 'Iyyaka na‘budu wa iyyaka nasta‘in', en: 'You alone we worship, and You alone we ask for help.' },
-      { ar: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ', tr: 'Ihdinas-siratal-mustaqim', en: 'Guide us to the straight path —' },
+      { ar: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ', tr: 'Ihdinas-siratal-mustaqim', en: 'Guide us to the straight path,' },
       {
         ar: 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ',
         tr: 'Siratal-ladhina an‘amta ‘alayhim, ghayril-maghdubi ‘alayhim wa lad-dallin',
