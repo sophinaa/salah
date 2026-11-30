@@ -1,7 +1,7 @@
 import { Link, useSearchParams } from 'react-router';
 import { RECITATIONS, RECITATION_GROUPS } from '../data/recitations.js';
 import { Icon } from '../components/Icon.jsx';
-import { PageHead, RecitationCard, ReviewNote, NextStep } from '../components/common.jsx';
+import { PageHead, RecitationCard, NextStep } from '../components/common.jsx';
 import { Toggle } from '../components/Dialogs.jsx';
 import { usePrefs } from '../state/prefs.jsx';
 import { useTitle } from '../hooks.js';
@@ -67,9 +67,6 @@ function Overview() {
           );
         })}
       </ul>
-      <p className="fine">
-        Slow audio will be added once recordings by a qualified reciter have been checked. All text is awaiting scholarly review.
-      </p>
     </div>
   );
 }
@@ -89,12 +86,11 @@ export default function Recitations() {
         <Link to="/recitations">All recitations</Link>
       </nav>
       <PageHead eyebrow={`Group ${gi + 1} of ${RECITATION_GROUPS.length}`} title={group} />
-      <ReviewNote statuses={idsIn(group).map((id) => RECITATIONS[id].reviewStatus)} />
       <ReadingBar />
       <div className="rec-stack">
         {idsIn(group).map((id) => (
           <div key={id} id={`r-${id}`}>
-            <RecitationCard id={id} headingLevel={2} compact />
+            <RecitationCard id={id} headingLevel={2} />
           </div>
         ))}
       </div>

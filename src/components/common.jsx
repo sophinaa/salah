@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { Icon } from './Icon.jsx';
 import { usePrefs } from '../state/prefs.jsx';
@@ -142,70 +142,6 @@ export function BookItem({ item }) {
   );
 }
 
-// ── Audio: one shared player; plays only on request, at a slow rate ──
-const player = typeof Audio !== 'undefined' ? new Audio() : null;
-let currentId = null;
-const audioListeners = new Set();
-const notify = () => audioListeners.forEach((fn) => fn());
-player?.addEventListener('pause', notify);
-player?.addEventListener('play', notify);
-
-function AudioButton({ id, src }) {
-  const { announce } = useUI();
-  const [, force] = useState(0);
-  useEffect(() => {
-    const fn = () => force((n) => n + 1);
-    audioListeners.add(fn);
-    return () => audioListeners.delete(fn);
-  }, []);
-
-  if (!src) {
-    return (
-      <button type="button" className="btn btn-small btn-ghost audio-btn" disabled title="A verified slow recording has not been added yet">
-        <Icon name="audioOff" />
-        <span>Audio coming after review</span>
-      </button>
-    );
-  }
-  const playing = currentId === id && !player.paused;
-  const toggle = () => {
-    if (playing) return player.pause();
-    currentId = id;
-    player.src = src;
-    player.playbackRate = 0.75;
-    player.play().catch(() => announce('Audio could not be played'));
-  };
-  return (
-    <button type="button" className="btn btn-small btn-ghost audio-btn" aria-pressed={playing} onClick={toggle}>
-      <Icon name={playing ? 'pause' : 'play'} />
-      <span>{playing ? 'Pause' : 'Play slowly'}</span>
-    </button>
-  );
-}
-
-/** A Qur’an passage is identified by surah. Other wording names a source only once it has been checked. */
-function RecSource({ rec }) {
-  const verified = rec.verifiedSources || [];
-  if (!rec.quranRef && !verified.length) return null;
-  return (
-    <p className="fine rec-ref">
-      {rec.quranRef && (
-        <>
-          <span className="label">Qur’an:</span> {rec.quranRef}
-        </>
-      )}
-      {verified.length > 0 &&
-        verified.map((v) => (
-          <span key={v.source}>
-            {' '}
-            <span className="label">Source:</span> {SOURCES[v.source]?.title}
-            {v.locator ? `, ${v.locator}` : ''}
-          </span>
-        ))}
-    </p>
-  );
-}
-
 function Line({ l, prefs }) {
   return (
     <>
@@ -223,10 +159,10 @@ function Line({ l, prefs }) {
 }
 
 /**
- * A recitation: Arabic, optional transliteration and meaning, audio and source.
+ * A recitation: Arabic, with optional transliteration and meaning, and any short note.
  * "Memorise" mode hides the Arabic so the learner can test their recall line by line.
  */
-export function RecitationCard({ id, headingLevel = 3, memorise = true, compact = false }) {
+export function RecitationCard({ id, headingLevel = 3, memorise = true }) {
   const { prefs, setRecitationStatus } = usePrefs();
   const { announce } = useUI();
   const [mode, setMode] = useState('read');
@@ -277,7 +213,6 @@ export function RecitationCard({ id, headingLevel = 3, memorise = true, compact 
 
       {!rec.lines ? (
         <div className="withheld">
-          <ReviewBadge />
           <p>{rec.placeholder}</p>
         </div>
       ) : mode === 'read' ? (
@@ -337,23 +272,11 @@ export function RecitationCard({ id, headingLevel = 3, memorise = true, compact 
         </>
       )}
 
-      <footer className="rec-foot">
-        {rec.lines && <AudioButton id={id} src={rec.audio} />}
-        {compact ? (
-          <details className="rec-more">
-            <summary>
-              Source{rec.note ? ' and notes' : ''} <Icon name="chevron" />
-            </summary>
-            {rec.note && <p className="fine">{rec.note}</p>}
-            <RecSource rec={rec} />
-          </details>
-        ) : (
-          <>
-            {rec.note && <p className="fine">{rec.note}</p>}
-            <RecSource rec={rec} />
-          </>
-        )}
-      </footer>
+      {rec.note && (
+        <footer className="rec-foot">
+          <p className="fine">{rec.note}</p>
+        </footer>
+      )}
     </article>
   );
 }

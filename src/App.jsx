@@ -9,6 +9,7 @@ import { useTitle } from './hooks.js';
 import { lazy, Suspense } from 'react';
 import Home from './pages/Home.jsx';
 import Times from './pages/Times.jsx';
+import SharedStep from './pages/SharedGuide.jsx';
 import Qibla from './pages/Qibla.jsx';
 // Development-only sprite review page; removed from production builds.
 const Sprites = import.meta.env.DEV ? lazy(() => import('./pages/Sprites.jsx')) : null;
@@ -117,6 +118,7 @@ export default function App() {
           <Route path="recitations" element={<Recitations />} />
           <Route path="practise" element={<Practise />} />
           <Route path="faq" element={<Faq />} />
+          <Route path="steps/:prayerId/:step" element={<SharedStep />} />
           <Route path="times" element={<Times />} />
           <Route path="qibla" element={<Qibla />} />
           <Route path="learn" element={<Learn />} />

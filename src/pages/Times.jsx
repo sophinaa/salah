@@ -6,7 +6,7 @@ import { usePrefs } from '../state/prefs.jsx';
 import { useUI } from '../state/ui.jsx';
 import { useNow, useTitle } from '../hooks.js';
 import CITIES from '../times/cities.json';
-import { locateDevice, locationError } from '../times/location.js';
+import { LocationButton } from '../components/LocationButton.jsx';
 import { DEFAULT_TIMES, HIGH_LAT_RULES, METHODS, PRAYER_NAMES, asrFor, formatTime, hijriDate, methodFor, prayerNow } from '../times/compute.js';
 import { NotificationSettings } from '../components/NotificationSettings.jsx';
 
@@ -15,8 +15,6 @@ function LocationPicker({ onDone }) {
   const { update } = usePrefs();
   const { announce } = useUI();
   const [q, setQ] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
   const matches = useMemo(() => {
     const n = q.trim().toLowerCase();
     if (n.length < 2) return [];
@@ -28,17 +26,7 @@ function LocationPicker({ onDone }) {
     announce(`Location set to ${place.name}`);
     onDone?.();
   };
-  const useDevice = async () => {
-    setBusy(true);
-    setError('');
-    try {
-      choose(await locateDevice());
-    } catch (e) {
-      setError(locationError(e));
-    } finally {
-      setBusy(false);
-    }
-  };
+
 
   return (
     <div className="loc-picker">
@@ -48,14 +36,7 @@ function LocationPicker({ onDone }) {
           <strong>Why location?</strong> Prayer times and the qibla depend on where you are. Your location is used only on this device to work them out. It is never sent anywhere, and it is rounded to about 100 metres.
         </p>
       </div>
-      <button type="button" className="btn btn-primary" onClick={useDevice} disabled={busy}>
-        <Icon name="qibla" /> {busy ? 'Finding your location…' : 'Use my location'}
-      </button>
-      {error && (
-        <p className="form-error" role="alert">
-          {error}
-        </p>
-      )}
+      <LocationButton onDone={onDone} />
       <label className="field">
         <span>Or search for your town or city</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. Glasgow" autoComplete="off" />

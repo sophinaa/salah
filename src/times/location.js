@@ -8,11 +8,17 @@ import { native } from '../native.js';
 const round = (n) => Math.round(n * 1000) / 1000;
 
 export async function locateDevice() {
+  if (native.isNative) {
+    const permission = await native.geolocation.requestPermissions();
+    if (permission.location !== 'granted' && permission.coarseLocation !== 'granted') {
+      throw new Error('Location permission denied');
+    }
+  }
   const pos = native.isNative
     ? await native.geolocation.getCurrentPosition({ enableHighAccuracy: false, timeout: 15000 })
     : await new Promise((resolve, reject) => {
         if (!('geolocation' in navigator)) return reject(new Error('unavailable'));
-        navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
+        navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: false, timeout: 15000, maximumAge: 0 });
       });
   return {
     name: 'Your location',

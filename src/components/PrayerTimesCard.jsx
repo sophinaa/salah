@@ -1,3 +1,4 @@
+import { LocationButton } from './LocationButton.jsx';
 import { Link } from 'react-router';
 import { Icon } from './Icon.jsx';
 import { usePrefs } from '../state/prefs.jsx';
@@ -22,8 +23,9 @@ export function PrayerTimesCard() {
           <Icon name="times" /> Prayer times
         </h2>
         <p>Add your town or city to see today’s prayer times, a countdown to the next prayer, and the qibla direction. Everything is worked out on this device.</p>
-        <Link className="btn btn-primary" to="/times">
-          Set your location <Icon name="next" />
+        <LocationButton />
+        <Link className="btn btn-secondary" to="/times">
+          Choose a city <Icon name="next" />
         </Link>
       </section>
     );

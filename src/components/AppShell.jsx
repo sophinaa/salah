@@ -69,6 +69,8 @@ function routeMeta(pathname, search) {
       return q.get('game')
         ? { tab: 'practise', title: 'Practise', parent: '/practise', depth: 1 }
         : { tab: 'practise', title: 'Practise', parent: null, depth: 0 };
+    case 'steps':
+      return { tab: 'pray', title: prayer ? `${prayer.name} · shared steps` : 'Shared steps', parent: '/guide', depth: 2, focus: true };
     case 'times':
       return { tab: null, title: 'Prayer times', parent: '/', depth: 1 };
     case 'qibla':
@@ -220,6 +222,7 @@ export function TabBar({ meta }) {
 function screenKey(pathname, search) {
   const parts = pathname.split('/').filter(Boolean);
   if (parts[0] === 'guide' && parts[2] && parts[2] !== 'done') return `/guide/${parts[1]}/step`;
+  if (parts[0] === 'steps' && parts[2]) return `/steps/${parts[1]}/step`;
   if (parts[0] === 'compare') return '/compare';
   return pathname + (parts[0] === 'recitations' || parts[0] === 'practise' ? search : '');
 }

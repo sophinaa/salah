@@ -85,6 +85,17 @@ dq.forEach((q) => Object.values(q.topic.practices).filter((t) => t === q.text).l
 Q.poseQuestions(99).forEach((q) => new Set(q.options.map((o) => o.id)).size !== 4 && err(`pose ${q.id}: duplicate options`));
 console.log(`  practice differences ${dq.length} · poses ${Q.poseQuestions(99).length}`);
 
+// Shared steps (no school chosen): built only from what all four schools have in common.
+{
+  const { buildSharedSteps } = await import('../src/guide/shared.js');
+  for (const p of PRAYERS.filter((x) => x.available)) {
+    const steps = buildSharedSteps(p.id);
+    if (!steps.length) err(`shared steps ${p.id}: none`);
+    steps.forEach((s) => (!s.title || s.title === 'This step') && err(`shared steps ${p.id}/${s.uid}: no shared title`));
+    console.log(`  shared   ${p.id.padEnd(9)} ${String(steps.length).padStart(3)} steps`);
+  }
+}
+
 // Sprites: stored sprites must match the pose skeletons (run npm run sprites after editing a pose).
 {
   const { readFileSync } = await import('node:fs');

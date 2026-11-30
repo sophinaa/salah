@@ -91,5 +91,5 @@ notifications in the native app only.
   - the **Maliki qunut** wording (`recitations.js`, `lines: null`)
   - the **Witr** guide (`prayers.js`, `available: false`)
   - posture differences described for **women** in some schools
-- **Audio**: put the file in `public/audio/` and set `audio: '/audio/<file>.mp3'` on a recitation once a qualified reciter has recorded it and the recording has been checked. It plays at 0.75× speed and never autoplays. Synthesised speech is intentionally not used.
+- **Audio**: not shown at the moment. Recitations keep an `audio` field (currently `null`) so reviewed recordings can be added later; the player was removed until then.
 - Reviewers are listed in `src/data/reviewers.js` and shown on the About page.

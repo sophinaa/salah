@@ -28,7 +28,7 @@ export const stepHref = (mode, prayer, n) => `/${mode}/${prayer}/${n}`;
  * highlighted, upcoming ones visible. The row scrolls itself so the current step and
  * the next few stay in view; it never scrolls the page.
  */
-function StepStrip({ steps, n, prayerId }) {
+export function StepStrip({ steps, n, prayerId, mode = 'guide' }) {
   const ref = useRef(null);
   const reduce = useReducedMotion();
   useEffect(() => {
@@ -44,8 +44,8 @@ function StepStrip({ steps, n, prayerId }) {
           const state = k + 1 === n ? 'is-current' : k + 1 < n ? 'is-done' : 'is-next';
           return (
             <li key={s.uid + k}>
-              <Link className={`strip-step ${state}`} to={stepHref('guide', prayerId, k + 1)} aria-current={k + 1 === n ? 'step' : undefined}>
-                <Figure pose={s.pose} size="xs" animate={false} decorative />
+              <Link className={`strip-step ${state}`} to={stepHref(mode, prayerId, k + 1)} aria-current={k + 1 === n ? 'step' : undefined}>
+                {s.pose ? <Figure pose={s.pose} size="xs" animate={false} decorative /> : <span className="strip-nofig" aria-hidden="true" />}
                 <span className="strip-n">{k + 1}</span>
                 <span className="strip-title">{s.title}</span>
               </Link>
@@ -121,7 +121,7 @@ export function BookmarkList({ marks }) {
 const ENDING = new Set(['finalTashahhud', 'salawat', 'finalDua', 'taslim']);
 
 /** Split a prayer's steps into Getting ready / Rak‘ah 1…n / Ending the prayer. */
-function prayerSections(steps, prayer) {
+export function prayerSections(steps, prayer) {
   const sections = [];
   steps.forEach((st, i) => {
     const id = st.rakah === 0 ? 'ready' : ENDING.has(st.key) ? 'ending' : `r${st.rakah}`;
@@ -139,39 +139,22 @@ function prayerSections(steps, prayer) {
 // ── Prayer picker ────────────────────────────────────────
 export function GuideIndex() {
   const { prefs } = usePrefs();
-  const { openDialog } = useUI();
   const { madhhab, bookmarks, progress } = prefs;
-  useTitle('Prayer Guide');
+  useTitle('Pray');
 
-  if (!madhhab) {
-    return (
-      <div className="container narrow-wide">
-        <PageHead title="Which prayer guide would you like to follow?" lede="The guide follows one school from start to finish, so its steps stay consistent. Choose the school your teacher or community follows." />
-        <MadhhabChooser labelledBy="page-title" showFeedback={false} />
-        <p className="hint">
-          <Icon name="info" /> Not sure what the differences are? <Link to="/compare">Compare the four schools</Link> first.
-        </p>
-      </div>
-    );
-  }
-
+  // With a school chosen, each prayer opens that school's guide; without one, the shared steps.
+  const hrefFor = (id) => (madhhab ? `/guide/${id}` : stepHref('steps', id, 1));
+  const savedFor = (id) => (madhhab ? progress[`${madhhab}:${id}`] : null);
   const practice = PRAYER_BY_ID.practice;
-  const savedPractice = progress[`${madhhab}:practice`];
+  const savedPractice = savedFor('practice');
   const daily = PRAYERS.filter((p) => p.id !== 'practice' && p.available);
-  const unavailable = PRAYERS.filter((p) => !p.available);
-  const marks = bookmarks.filter((b) => b.madhhab === madhhab);
+  const marks = madhhab ? bookmarks.filter((b) => b.madhhab === madhhab) : [];
 
   return (
     <div className="container narrow-wide">
-      <PageHead title={`Your ${madhhabName(madhhab)} prayer guide`} lede="Start with the practice prayer. When it feels familiar, move on to the daily prayers." />
-      <p className="current-school">
-        Following the <strong>{madhhabName(madhhab)}</strong> school ·{' '}
-        <button type="button" className="link-btn" onClick={() => openDialog('picker')}>
-          change
-        </button>
-      </p>
+      <PageHead title="Pray" lede="Start with the practice prayer. When it feels familiar, move on to the daily prayers." />
 
-      <Link to={`/guide/${practice.id}`} className="feature-card">
+      <Link to={hrefFor(practice.id)} className="feature-card">
         <span className="feature-fig" aria-hidden="true">
           <Figure pose="takbir" size="sm" animate={false} decorative />
         </span>
@@ -191,10 +174,10 @@ export function GuideIndex() {
         </h2>
         <ul className="prayer-rows">
           {daily.map((p) => {
-            const saved = progress[`${madhhab}:${p.id}`];
+            const saved = savedFor(p.id);
             return (
               <li key={p.id}>
-                <Link to={`/guide/${p.id}`}>
+                <Link to={hrefFor(p.id)}>
                   <span className="row-name">{p.name}</span>
                   <span className="row-ar" lang="ar" dir="rtl" aria-hidden="true">
                     {p.arabic}
@@ -208,14 +191,6 @@ export function GuideIndex() {
               </li>
             );
           })}
-          {unavailable.map((p) => (
-            <li key={p.id} className="is-unavailable">
-              <span>
-                <span className="row-name">{p.name}</span>
-                <span className="row-meta">Coming after scholarly review</span>
-              </span>
-            </li>
-          ))}
         </ul>
         <p className="dots-key" aria-hidden="true">
           <span>
@@ -303,7 +278,7 @@ export function GuidePrayer() {
 }
 
 // ── A single step ────────────────────────────────────────
-function SurahPicker() {
+export function SurahPicker() {
   const { prefs, update } = usePrefs();
   const cur = prefs.surahChoice || 'ikhlas';
   return (
@@ -321,7 +296,7 @@ function SurahPicker() {
 }
 
 /** Progress bar split into the prayer's sections, so it is clear where you are. */
-function SectionProgress({ sections, n, total }) {
+export function SectionProgress({ sections, n, total }) {
   const cur = sections.find((s) => n >= s.start && n < s.start + s.count);
   return (
     <div className="progress-wrap">
@@ -451,7 +426,7 @@ export function GuideStep() {
               </h2>
               {step.surahChoice && <SurahPicker />}
               {recs.map((id) => (
-                <RecitationCard key={id} id={id} headingLevel={3} memorise={false} compact />
+                <RecitationCard key={id} id={id} headingLevel={3} memorise={false} />
               ))}
             </section>
           )}
