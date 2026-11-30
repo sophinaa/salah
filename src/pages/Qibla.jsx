@@ -68,14 +68,14 @@ function useHeading() {
   return { heading, status, start };
 }
 
-/** A pixel compass: the ring turns with the device; the arrow shows the qibla. */
+/** A circular compass: the dial turns with the device; the arrow shows the qibla. */
 function Compass({ bearing, heading }) {
   const ring = heading == null ? 0 : -heading;
   return (
-    <svg className="compass" viewBox="0 0 64 64" shapeRendering="crispEdges" role="img" aria-label={`Qibla is ${Math.round(bearing)} degrees from north${heading != null ? `; turn until the arrow points straight up` : ''}`}>
+    <svg className="compass" viewBox="0 0 64 64" shapeRendering="geometricPrecision" role="img" aria-label={`Qibla is ${Math.round(bearing)} degrees from north${heading != null ? `; turn until the arrow points straight up` : ''}`}>
       <g transform={`rotate(${ring} 32 32)`}>
-        <rect className="compass-ring" x="6" y="6" width="52" height="52" />
-        <rect className="compass-face" x="8" y="8" width="48" height="48" />
+        <circle className="compass-ring" cx="32" cy="32" r="26" />
+        <circle className="compass-face" cx="32" cy="32" r="24" />
         {[0, 90, 180, 270].map((d) => (
           <rect key={d} className="compass-tick" x="31" y="9" width="2" height="5" transform={`rotate(${d} 32 32)`} />
         ))}
@@ -86,7 +86,7 @@ function Compass({ bearing, heading }) {
           <rect className="compass-arrow" x="30" y="14" width="4" height="2" />
           <rect className="compass-kaaba" x="28" y="8" width="8" height="6" />
         </g>
-        <rect className="compass-hub" x="30" y="30" width="4" height="4" />
+        <circle className="compass-hub" cx="32" cy="32" r="2" />
       </g>
       <rect className="compass-mark" x="31" y="1" width="2" height="5" />
     </svg>
