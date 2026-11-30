@@ -4,7 +4,7 @@ import { PRAYER_BY_ID } from '../data/prayers.js';
 import { buildSharedSteps } from '../guide/shared.js';
 import { Icon } from '../components/Icon.jsx';
 import { Figure, poseLabel } from '../components/Figure.jsx';
-import { RecitationCard, ReviewNote, madhhabName } from '../components/common.jsx';
+import { RecitationCard, ReviewNote } from '../components/common.jsx';
 import { usePrefs } from '../state/prefs.jsx';
 import { useUI } from '../state/ui.jsx';
 import { useStepKeys, useSwipe, useTapOnChange, useTitle } from '../hooks.js';
@@ -54,25 +54,11 @@ export default function SharedStep() {
 
       <article className="step" aria-labelledby="page-title" ref={swipeRef}>
         <div className="step-fig">
-          {s.pose ? (
-            <figure>
-              <Figure pose={s.pose} size="lg" label={`${s.title}: ${poseLabel(s.pose)}`} />
-              <figcaption>{poseLabel(s.pose)}</figcaption>
-            </figure>
-          ) : (
-            <div className="shared-pose-variants">
-              {s.poseVariants.map((variant) => (
-                <figure key={variant.pose}>
-                  <Figure pose={variant.pose} size="sm" animate={false} label={`${poseLabel(variant.pose)}: ${variant.schools.map(madhhabName).join(', ')}`} />
-                  <figcaption>
-                    <strong>{variant.schools.map(madhhabName).join(' · ')}</strong><br />
-                    {poseLabel(variant.pose)}
-                  </figcaption>
-                </figure>
-              ))}
-              <p className="fine">{s.poseDiffers === 'hands' ? 'Hand placement' : 'The sitting position'} differs between schools. Choose a school for its instructions.</p>
-            </div>
-          )}
+          <figure>
+            <Figure pose={s.illustrationPose} size="lg" label={`${s.title}: ${poseLabel(s.illustrationPose)}`} />
+            <figcaption>{poseLabel(s.illustrationPose)}</figcaption>
+          </figure>
+          {s.poseDiffers && <p className="fine">Illustrative posture. {s.poseDiffers === 'hands' ? 'Hand placement' : 'Sitting details'} differs between schools.</p>}
         </div>
 
         <div className="step-body">

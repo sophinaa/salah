@@ -3,7 +3,7 @@
  * madhhab. Built only from the four schools' own data, with nothing new written:
  *  - a step is included only if all four schools have it;
  *  - its title, Arabic name, figure and recitations are shown only where all four
- *    schools have exactly the same; differing figures are grouped by school. The page offers to
+ *    schools have exactly the same; a representative illustration shows differing postures. The page offers to
  *    choose a school.
  * No instructions or rulings are shown, because those exist only per school.
  */
@@ -37,10 +37,9 @@ export function buildSharedSteps(prayerId) {
         title: sameIn(versions, (v) => v.title) ?? PLACE_IN_PRAYER[s.key] ?? 'This step',
         arabicName: sameIn(versions, (v) => v.arabicName) ?? null,
         pose: pose ?? null,
-        poseVariants: [...new Set(versions.map((v) => v.pose))].map((variant) => ({
-          pose: variant,
-          schools: SCHOOLS.filter((_, i) => versions[i].pose === variant),
-        })),
+        // Use the existing character for a representative posture, without changing
+        // whether the schools agree on the detailed pose.
+        illustrationPose: pose ?? s.pose,
         // what kind of difference there is, when the position differs between schools
         poseDiffers: pose ? null : versions.every((v) => STANDING.has(v.pose)) ? 'hands' : 'sitting',
         recitations: recitations ?? null, // null = the words differ between schools

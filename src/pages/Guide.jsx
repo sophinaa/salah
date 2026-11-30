@@ -45,7 +45,7 @@ export function StepStrip({ steps, n, prayerId, mode = 'guide' }) {
           return (
             <li key={s.uid + k}>
               <Link className={`strip-step ${state}`} to={stepHref(mode, prayerId, k + 1)} aria-current={k + 1 === n ? 'step' : undefined}>
-                {s.pose ? <Figure pose={s.pose} size="xs" animate={false} decorative /> : <span className="shared-pose-thumbs" aria-hidden="true">{s.poseVariants?.map((v) => <Figure key={v.pose} pose={v.pose} size="xs" animate={false} decorative />)}</span>}
+                <Figure pose={s.pose || s.illustrationPose} size="xs" animate={false} decorative />
                 <span className="strip-n">{k + 1}</span>
                 <span className="strip-title">{s.title}</span>
               </Link>
