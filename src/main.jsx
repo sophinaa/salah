@@ -4,6 +4,14 @@ import { BrowserRouter } from 'react-router';
 import { PrefsProvider } from './state/prefs.jsx';
 import { UIProvider } from './state/ui.jsx';
 import App from './App.jsx';
+// Fonts are bundled with the app so they work offline (no font CDN).
+import '@fontsource/pixelify-sans/500.css';
+import '@fontsource/pixelify-sans/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/amiri/400.css';
+import '@fontsource/amiri/700.css';
 import './styles.css';
 
 createRoot(document.getElementById('root')).render(

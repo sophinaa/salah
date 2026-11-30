@@ -8,7 +8,7 @@ const KEY = 'pwu:prefs:v1';
 const DEFAULTS = {
   madhhab: null, // 'hanafi' | 'maliki' | 'shafii' | 'hanbali' | null
   notSure: false, // user chose "I’m not sure yet"
-  theme: 'system', // 'system' | 'light' | 'dark'
+  theme: 'auto', // 'auto' | 'mint' | 'midnight' | 'sand' | 'dusk'
   textSize: 'normal', // 'normal' | 'large' | 'larger'
   arabicSize: 2, // 0–4
   showTransliteration: true,
@@ -24,10 +24,28 @@ const DEFAULTS = {
 
 const AR_SCALE = [0.85, 1, 1.2, 1.45, 1.75];
 
+export const THEMES = [
+  { id: 'auto', label: 'Auto', hint: 'Mint or Midnight, following your device' },
+  { id: 'mint', label: 'Mint', dark: false, color: '#E6F4EC' },
+  { id: 'midnight', label: 'Midnight', dark: true, color: '#0F1626' },
+  { id: 'sand', label: 'Sand', dark: false, color: '#F5EBD8' },
+  { id: 'dusk', label: 'Dusk', dark: true, color: '#1E1520' },
+];
+const LEGACY_THEME = { system: 'auto', light: 'mint', dark: 'midnight' };
+
+/** The theme actually shown: Auto follows the device (Mint when light, Midnight when dark). */
+export const resolveTheme = (pref, systemDark) => {
+  const t = LEGACY_THEME[pref] || pref;
+  if (THEMES.some((x) => x.id === t && t !== 'auto')) return t;
+  return systemDark ? 'midnight' : 'mint';
+};
+
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? { ...DEFAULTS, ...JSON.parse(raw) } : { ...DEFAULTS };
+    const p = raw ? { ...DEFAULTS, ...JSON.parse(raw) } : { ...DEFAULTS };
+    if (LEGACY_THEME[p.theme]) p.theme = LEGACY_THEME[p.theme]; // one-time move from the old light/dark setting
+    return p;
   } catch {
     return { ...DEFAULTS };
   }
@@ -56,12 +74,12 @@ export function PrefsProvider({ children }) {
   // Reflect preferences onto <html> so CSS can respond.
   useEffect(() => {
     const root = document.documentElement;
-    const theme = prefs.theme === 'system' ? (systemDark ? 'dark' : 'light') : prefs.theme;
+    const theme = resolveTheme(prefs.theme, systemDark);
     root.dataset.theme = theme;
     root.dataset.text = prefs.textSize;
     root.dataset.motion = prefs.reduceMotion ? 'reduce' : 'auto';
     root.style.setProperty('--ar-scale', AR_SCALE[prefs.arabicSize] ?? 1.2);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0e1729' : '#F5F6F3');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEMES.find((t) => t.id === theme)?.color);
   }, [prefs.theme, prefs.textSize, prefs.reduceMotion, prefs.arabicSize, systemDark]);
 
   const update = useCallback(

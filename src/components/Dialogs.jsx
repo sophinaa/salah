@@ -1,7 +1,7 @@
 import { Dialog } from './Dialog.jsx';
 import { Icon } from './Icon.jsx';
 import { MadhhabChooser, madhhabName } from './common.jsx';
-import { usePrefs } from '../state/prefs.jsx';
+import { THEMES, usePrefs } from '../state/prefs.jsx';
 import { useUI } from '../state/ui.jsx';
 
 function DialogHead({ id, title, onClose }) {
@@ -66,6 +66,26 @@ export function Toggle({ name, label, hint }) {
   );
 }
 
+/** Theme choices shown as small swatches, so each theme can be seen before choosing. */
+function ThemePicker() {
+  const { prefs, update } = usePrefs();
+  return (
+    <fieldset>
+      <legend>Theme</legend>
+      <div className="theme-row">
+        {THEMES.map((t) => (
+          <label className="theme-opt" key={t.id} data-swatch={t.id}>
+            <input type="radio" name="theme" value={t.id} checked={prefs.theme === t.id} onChange={() => update({ theme: t.id })} />
+            <span className="theme-swatch" aria-hidden="true" />
+            <span className="theme-name">{t.label}</span>
+          </label>
+        ))}
+      </div>
+      <p className="fine">{THEMES[0].hint}.</p>
+    </fieldset>
+  );
+}
+
 export function SettingsDialog() {
   const { prefs, update, reset } = usePrefs();
   const { dialog, closeDialog } = useUI();
@@ -73,7 +93,7 @@ export function SettingsDialog() {
     <Dialog open={dialog === 'settings'} onClose={closeDialog} labelledBy="settings-title">
       <div className="dialog-inner">
         <DialogHead id="settings-title" title="Reading and display" onClose={closeDialog} />
-        <RadioGroup legend="Colour theme" name="theme" options={[['system', 'Match device'], ['light', 'Light'], ['dark', 'Dark']]} />
+        <ThemePicker />
         <RadioGroup legend="Text size" name="textSize" options={[['normal', 'Standard'], ['large', 'Large'], ['larger', 'Larger']]} />
         <fieldset>
           <legend>Arabic text size</legend>

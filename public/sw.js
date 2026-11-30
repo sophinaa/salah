@@ -4,7 +4,7 @@
  * have hashed names, so they are safe to serve from the cache first.
  * Bump VERSION to clear old caches.
  */
-const VERSION = 'pwu-v5';
+const VERSION = 'pwu-v6';
 const SHELL = ['/', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -39,8 +39,8 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Our own files and the web fonts: cache first, refreshed in the background.
-  const cacheable = url.origin === location.origin || url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
+  // Our own files (fonts are bundled): cache first, refreshed in the background.
+  const cacheable = url.origin === location.origin;
   if (!cacheable) return;
   e.respondWith(
     caches.match(req).then((hit) => {
