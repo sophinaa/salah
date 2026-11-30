@@ -224,7 +224,7 @@ export function GuidePrayer() {
   const { prefs } = usePrefs();
   const madhhab = prefs.madhhab;
   const prayer = PRAYER_BY_ID[prayerId];
-  const steps = useMemo(() => (prayer?.available ? shared ? buildSharedSteps(prayer.id) : madhhab ? buildSteps(madhhab, prayer.id) : [] : []), [madhhab, prayer, shared]);
+  const steps = useMemo(() => (madhhab && prayer?.available ? buildSteps(madhhab, prayer.id) : []), [madhhab, prayer]);
   useTitle(prayer ? `${prayer.name} · ${madhhabName(madhhab)}` : 'Prayer Guide');
   if (!steps.length) return <Navigate replace to="/guide" />;
 
