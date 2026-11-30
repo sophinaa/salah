@@ -9,7 +9,7 @@ export default {
   madhhab: 'maliki',
   standingPose: 'sides',
   sittingNote:
-    'The Maliki school describes some differences in posture for women. These are awaiting scholarly review and are not yet shown.',
+    'The Maliki school describes some differences in posture for women. These are not yet shown.',
   stages: {
     intention: {
       title: 'Intention',
@@ -117,7 +117,7 @@ export default {
       recitations: ['fatihah'],
       rulings: [{ part: 'Reciting al-Fatihah (imam or praying alone)', term: 'Fard', category: 'obligatory' }],
       notes: [
-        'Behind an imam, the follower listens in audible prayers and is encouraged to recite in quiet ones. Further detail awaiting scholarly review.',
+        'Behind an imam, the follower listens in audible prayers and is encouraged to recite in quiet ones.',
         'Many Maliki communities recite in the Warsh or Qalun readings.',
       ],
       differently:
@@ -164,7 +164,7 @@ export default {
       ],
       recitations: ['qunut-maliki'],
       rulings: [{ part: 'Qunut in Fajr', term: 'Mustahabb (recommended)', category: 'recommended' }],
-      notes: ['Whether the hands are raised, and other details of qunut, are awaiting scholarly review.'],
+      notes: ['Ask a qualified teacher about hand placement and other details of qunut.'],
       differently:
         'Shafi‘is recite qunut after rising from ruku‘. Hanafis and Hanbalis do not recite qunut regularly in Fajr, except (in the Hanbali school) at times of communal calamity.',
       checkAgainst: ['maliki-risalah', 'maliki-khalil'],
@@ -299,7 +299,7 @@ export default {
         { part: 'The first sitting', term: 'Sunnah', category: 'sunnah' },
         { part: 'Reciting the tashahhud', term: 'Sunnah', category: 'sunnah' },
       ],
-      notes: ['How the index finger is used during the tashahhud is awaiting review by a qualified Maliki teacher.'],
+      notes: ['Ask a qualified Maliki teacher about using the index finger during the tashahhud.'],
       differently:
         'Malikis use the tashahhud that ‘Umar taught from the pulpit, recorded in al-Muwatta’. Hanafis and Hanbalis use the narration of Ibn Mas‘ud, and Shafi‘is that of Ibn ‘Abbas.',
       checkAgainst: ['maliki-risalah', 'maliki-muwatta'],
@@ -332,7 +332,7 @@ export default {
         { part: 'Reciting the tashahhud', term: 'Sunnah', category: 'sunnah' },
         { part: 'Sitting for the salam', term: 'Fard', category: 'obligatory' },
       ],
-      notes: ['How the index finger is used during the tashahhud is awaiting review by a qualified Maliki teacher.'],
+      notes: ['Ask a qualified Maliki teacher about using the index finger during the tashahhud.'],
       differently: 'Hanafis sit on the left foot (iftirash) in both sittings. Shafi‘is sit in tawarruk only in the final sitting.',
       checkAgainst: ['maliki-risalah', 'maliki-khalil'],
       reviewStatus: REVIEW.AWAITING,

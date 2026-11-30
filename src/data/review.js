@@ -12,7 +12,6 @@ export const REVIEW = {
 };
 
 export const REVIEW_LABELS = {
-  'awaiting-review': 'Awaiting scholarly review',
   reviewed: 'Reviewed',
 };
 

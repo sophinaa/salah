@@ -9,7 +9,7 @@ export default {
   madhhab: 'shafii',
   standingPose: 'folded-mid',
   sittingNote:
-    'The Shafi‘i school describes some differences in posture for women. These are awaiting scholarly review and are not yet shown.',
+    'The Shafi‘i school describes some differences in posture for women. These are not yet shown.',
   stages: {
     intention: {
       title: 'Intention',
@@ -303,7 +303,7 @@ export default {
       rulings: [{ part: 'First sitting and tashahhud', term: 'Sunnah (ab‘ad)', category: 'sunnah' }],
       notes: [
         'The Shafi‘i school also recommends a short salawat after the first tashahhud.',
-        'How the index finger is used during the tashahhud is awaiting review by a qualified Shafi‘i teacher.',
+        'Ask a qualified Shafi‘i teacher about using the index finger during the tashahhud.',
       ],
       differently: 'In the Hanbali school the first tashahhud is wajib, and in the Hanafi school wajib (in its own sense).',
       checkAgainst: ['shafii-minhaj', 'hadith-muslim'],
@@ -342,7 +342,7 @@ export default {
       ],
       notes: [
         'Shafi‘is sit in tawarruk in the final sitting of every prayer, including two-rak‘ah prayers.',
-        'How the index finger is used during the tashahhud is awaiting review by a qualified Shafi‘i teacher.',
+        'Ask a qualified Shafi‘i teacher about using the index finger during the tashahhud.',
       ],
       differently: 'Hanafis sit in iftirash here. Hanbalis sit in tawarruk only in prayers that have two tashahhuds.',
       checkAgainst: ['shafii-minhaj', 'shafii-umdah'],

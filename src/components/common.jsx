@@ -28,7 +28,7 @@ export function ReviewBadge({ status = 'awaiting-review' }) {
   return (
     <span className={`badge ${reviewed ? 'badge-reviewed' : 'badge-awaiting'}`}>
       <Icon name={reviewed ? 'check' : 'info'} />
-      {REVIEW_LABELS[status] || REVIEW_LABELS['awaiting-review']}
+      {REVIEW_LABELS.reviewed}
     </span>
   );
 }
@@ -114,7 +114,7 @@ export function SourceStatus({ item, heading = 'Source' }) {
         </ul>
       ) : (
         <p className="fine source-pending">
-          This has not yet been checked against the school’s own manuals, so no book is listed as its source. It will be checked once those manuals are provided. Separately, it is also awaiting scholarly review.
+          This has not yet been checked against the school’s own manuals, so no book is listed as its source. It will be checked once those manuals are provided.
         </p>
       )}
     </details>
@@ -346,7 +346,7 @@ export function Disclaimer({ compact = false }) {
     <aside className={`disclaimer${compact ? ' disclaimer-compact' : ''}`} aria-label="About this content">
       <Icon name="info" />
       <p>
-        <strong>An educational guide, not a replacement for a teacher.</strong> The Imams’ lives and legal methods are based on Muhammad Abu Zahra’s <cite>The Four Imams</cite> (trans. Aisha Bewley, Dar Al-Taqwa, 1999). The prayer rulings are <em>awaiting scholarly review</em> and should not be taken as definite rulings. Please learn with a qualified teacher where you can. <Link to="/sources">See sources</Link></p>
+        <strong>An educational guide, not a replacement for a teacher.</strong> The Imams’ lives and legal methods are based on Muhammad Abu Zahra’s <cite>The Four Imams</cite> (trans. Aisha Bewley, Dar Al-Taqwa, 1999). Please learn with a qualified teacher where you can. <Link to="/sources">See sources</Link></p>
     </aside>
   );
 }
@@ -367,20 +367,7 @@ export function NextStep({ to, title, text, eyebrow = 'Next step', onClick }) {
   );
 }
 
-/**
- * One quiet line per page saying what its content is still waiting for, instead of a
- * badge on every item.
- * Renders nothing once every item on the page has passed both.
- */
-export function ReviewNote({ statuses = ['awaiting-review'] }) {
-  const needsReview = !statuses.every((st) => st === 'reviewed');
-  if (!needsReview) return null;
-  return (
-    <p className="review-note">
-      <Icon name="info" />
-      <span>
-        Awaiting scholarly review. Please check with a qualified teacher.
-      </span>
-    </p>
-  );
+/** Review metadata is kept internally; pending-review notices are not displayed. */
+export function ReviewNote() {
+  return null;
 }

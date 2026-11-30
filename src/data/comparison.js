@@ -122,7 +122,7 @@ export const COMPARISON_TOPICS = [
       hanbali: { first: 'iftirash', final: 'tawarruk' },
     },
     footnote:
-      'These describe the general practice. Some schools describe differences for women; these are awaiting scholarly review.',
+      'These describe the general practice. Some schools describe differences for women.',
     checkAgainst: ['hanafi-nur', 'maliki-risalah', 'shafii-minhaj', 'hanbali-zad'],
     reviewStatus: REVIEW.AWAITING,
   },

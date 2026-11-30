@@ -9,7 +9,7 @@ export default {
   madhhab: 'hanbali',
   standingPose: 'folded-low',
   sittingNote:
-    'The Hanbali school describes some differences in posture for women. These are awaiting scholarly review and are not yet shown.',
+    'The Hanbali school describes some differences in posture for women. These are not yet shown.',
   stages: {
     intention: {
       title: 'Intention',
@@ -64,7 +64,7 @@ export default {
         { part: 'Folding the hands', term: 'Sunnah', category: 'sunnah' },
       ],
       notes: [
-        'Several reports are recognised within the school concerning the exact placement of the hands. The placement shown is the one commonly taught and is awaiting scholarly review.',
+        'Several reports are recognised within the school concerning the exact placement of the hands. The placement shown is the one commonly taught.',
       ],
       differently:
         'Shafi‘is fold the hands above the navel and below the chest; the well-known Maliki practice is to rest them by the sides.',
@@ -280,7 +280,7 @@ export default {
       movement: ['Sit on your left foot with your right foot upright.', 'Recite the tashahhud, then stand.'],
       recitations: ['tashahhud-ibn-masud'],
       rulings: [{ part: 'First tashahhud and its sitting', term: 'Wajib', category: 'necessary' }],
-      notes: ['How the index finger is used during the tashahhud is awaiting review by a qualified Hanbali teacher.'],
+      notes: ['Ask a qualified Hanbali teacher about using the index finger during the tashahhud.'],
       differently: 'In the Shafi‘i and Maliki schools the first tashahhud is sunnah.',
       checkAgainst: ['hanbali-zad', 'hadith-bukhari'],
       reviewStatus: REVIEW.AWAITING,
@@ -318,7 +318,7 @@ export default {
         { part: 'Final tashahhud', term: 'Rukn', category: 'obligatory' },
         { part: 'Sitting for it', term: 'Rukn', category: 'obligatory' },
       ],
-      notes: ['How the index finger is used during the tashahhud is awaiting review by a qualified Hanbali teacher.'],
+      notes: ['Ask a qualified Hanbali teacher about using the index finger during the tashahhud.'],
       differently: 'Shafi‘is sit in tawarruk in the final sitting of every prayer; Hanafis sit in iftirash.',
       checkAgainst: ['hanbali-zad', 'hanbali-rawd'],
       variants: {

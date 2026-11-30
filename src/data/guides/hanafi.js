@@ -24,7 +24,7 @@ export default {
   madhhab: 'hanafi',
   standingPose: 'folded-low',
   sittingNote:
-    'The Hanafi school describes some differences in posture for women, for example in sitting and prostration. These are awaiting scholarly review and are not yet shown.',
+    'The Hanafi school describes some differences in posture for women, for example in sitting and prostration. These are not yet shown.',
   stages: {
     intention: {
       title: 'Intention',
@@ -331,7 +331,7 @@ export default {
         { part: 'The first sitting', term: 'Wajib', category: 'necessary' },
         { part: 'Reciting the tashahhud', term: 'Wajib', category: 'necessary' },
       ],
-      notes: ['How the index finger is used during the tashahhud is awaiting review by a qualified Hanafi teacher.'],
+      notes: ['Ask a qualified Hanafi teacher about using the index finger during the tashahhud.'],
       differently:
         'Each school adopts a different narration of the tashahhud wording. Shafi‘is use the narration of Ibn ‘Abbas and Malikis that of ‘Umar.',
       checkAgainst: ['hanafi-nur', 'hadith-bukhari'],
@@ -368,7 +368,7 @@ export default {
         { part: 'Final sitting (for the length of the tashahhud)', term: 'Fard', category: 'obligatory' },
         { part: 'Reciting the tashahhud', term: 'Wajib', category: 'necessary' },
       ],
-      notes: ['How the index finger is used during the tashahhud is awaiting review by a qualified Hanafi teacher.'],
+      notes: ['Ask a qualified Hanafi teacher about using the index finger during the tashahhud.'],
       differently:
         'Malikis sit in tawarruk (on the left hip) in every sitting, and Shafi‘is do so in the final sitting. Hanafis sit in iftirash in both.',
       checkAgainst: ['hanafi-nur', 'hanafi-hidayah'],
