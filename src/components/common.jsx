@@ -47,7 +47,7 @@ export function RulingList({ rulings = [], madhhab, status }) {
             <span className="ruling-tag">
               <span className="ruling-dot" aria-hidden="true" />
               {r.term}
-              <span className="sr-only"> — {RULING_CATEGORIES[r.category]?.label}</span>
+              <span className="sr-only">, {RULING_CATEGORIES[r.category]?.label}</span>
             </span>
           </li>
         ))}
@@ -102,7 +102,7 @@ export function SourceStatus({ item, heading = 'Source' }) {
             return (
               <li key={v.source + (v.locator || '')}>
                 <span className="source-title">{s.title}</span>
-                {s.author && ` — ${s.author}`}
+                {s.author && `, ${s.author}`}
                 <span className="source-meta">
                   {v.locator || 'Section not recorded'}
                   {v.checkedOn && ` · checked ${v.checkedOn}`}
@@ -455,7 +455,7 @@ export function ReviewNote({ statuses = ['awaiting-review'] }) {
     <p className="review-note">
       <Icon name="info" />
       <span>
-        Awaiting scholarly review — please check with a qualified teacher.
+        Awaiting scholarly review. Please check with a qualified teacher.
       </span>
     </p>
   );

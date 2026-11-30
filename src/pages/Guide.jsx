@@ -8,7 +8,7 @@ import { Figure, poseLabel } from '../components/Figure.jsx';
 import { PageHead, ReviewNote, RulingList, SourceStatus, RecitationCard, MadhhabChooser, madhhabName, NextStep } from '../components/common.jsx';
 import { usePrefs } from '../state/prefs.jsx';
 import { useUI } from '../state/ui.jsx';
-import { useMarkSeen, useReducedMotion, useStepKeys, useSwipe, useTitle } from '../hooks.js';
+import { useMarkSeen, useReducedMotion, useStepKeys, useSwipe, useTapOnChange, useTitle } from '../hooks.js';
 
 /** One dot per obligatory rak‘ah: filled where the recitation is generally aloud. */
 function RakahDots({ prayer }) {
@@ -260,7 +260,7 @@ export function GuidePrayer() {
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link to="/guide">Prayer guide</Link>
       </nav>
-      <PageHead eyebrow={`${madhhabName(madhhab)} guide`} title={prayer.name} lede={`${steps.length} short steps, one position at a time. There is no rush — move on when you feel ready.`} />
+      <PageHead eyebrow={`${madhhabName(madhhab)} guide`} title={prayer.name} lede={`${steps.length} short steps, one position at a time. There is no rush. Move on when you feel ready.`} />
 
       <ol className="section-map" aria-label="How this prayer is arranged">
         {sections.map((sec) => (
@@ -362,6 +362,7 @@ export function GuideStep() {
   }, [route?.madhhab, route?.prayer.id, route?.n]); // eslint-disable-line react-hooks/exhaustive-deps
   const sections = useMemo(() => (route ? prayerSections(route.steps, route.prayer) : []), [route?.steps, route?.prayer]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useTapOnChange(route?.n);
   if (!route) return <Navigate replace to="/guide" />;
   const { madhhab, prayer, steps, n, step } = route;
   const total = steps.length;
@@ -387,7 +388,7 @@ export function GuideStep() {
       <article className="step" aria-labelledby="page-title" ref={swipeRef}>
         <div className="step-fig">
           <figure>
-            <Figure pose={step.pose} size="lg" from={prevPose} replay={replay} />
+            <Figure pose={step.pose} size="lg" from={prevPose} replay={replay} label={`${step.title}: ${poseLabel(step.pose)}`} />
             <figcaption>{poseLabel(step.pose)}</figcaption>
           </figure>
           {moves && (
@@ -423,7 +424,7 @@ export function GuideStep() {
           {step.notPractised && (
             <div className="callout">
               <Icon name="info" />
-              <p>Not part of obligatory prayers in the {madhhabName(madhhab)} school — shown so you understand what others may be doing.</p>
+              <p>Not part of obligatory prayers in the {madhhabName(madhhab)} school. It is shown so you understand what others may be doing.</p>
             </div>
           )}
 
@@ -521,7 +522,7 @@ export function GuideDone() {
   return (
     <div className="container narrow done">
       <PageHead title="You have reached the end" lede={`You have walked through ${prayer.name} according to the ${madhhabName(prefs.madhhab)} school.`} />
-      <p>Take your time. Repeating the practice a few times — and praying alongside others at your local mosque — is the best way to learn. When something is unclear, ask a qualified teacher.</p>
+      <p>Take your time. Repeating the practice a few times, and praying alongside others at your local mosque, is the best way to learn. When something is unclear, ask a qualified teacher.</p>
       <div className="hero-actions">
         <Link className="btn btn-secondary" to={stepHref('guide', prayer.id, 1)}>
           Practise again

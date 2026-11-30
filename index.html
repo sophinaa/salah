@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="Explore the four Sunni schools of Islamic law, understand their differences and follow a clear, step-by-step prayer guide." />
-    <meta name="theme-color" content="#F5F6F3" />
+    <meta name="theme-color" content="#E6F4EC" />
     <title>Pray With Understanding</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -13,14 +13,13 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Pray" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" />
     <script>
       // Apply the saved theme before first paint to avoid a flash.
       try {
         const p = JSON.parse(localStorage.getItem('pwu:prefs:v1') || '{}');
-        document.documentElement.dataset.theme = p.theme && p.theme !== 'system' ? p.theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        // Same rules as resolveTheme() in src/state/prefs.jsx (older saved values are mapped).
+        const t = { system: 'auto', light: 'mint', dark: 'midnight' }[p.theme] || p.theme || 'auto';
+        document.documentElement.dataset.theme = t === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'midnight' : 'mint') : t;
         if (p.textSize) document.documentElement.dataset.text = p.textSize;
       } catch (e) {}
     </script>

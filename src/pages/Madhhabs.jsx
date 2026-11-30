@@ -124,7 +124,7 @@ export default function Madhhabs() {
         lede="A madhhab is a school of Islamic law: a body of scholarship that sets out how to understand and practise the Qur’an and Sunnah."
       />
       <p className="shared-line">
-        <Icon name="info" /> All four agree on the essentials of prayer — its times, rak‘ahs, purification, the qiblah, standing, recitation, bowing, prostration and sitting. They differ in particular details. Choose a school to read about it.
+        <Icon name="info" /> All four agree on the essentials of prayer: its times, rak‘ahs, purification, the qiblah, standing, recitation, bowing, prostration and sitting. They differ in particular details. Choose a school to read about it.
       </p>
       <ul className="card-grid four select-cards" role="list">
         {MADHHABS.map((m) => (

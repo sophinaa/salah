@@ -1,5 +1,5 @@
 /**
- * "Content reviewed by" — placeholders until qualified teachers are appointed.
+ * "Content reviewed by": placeholders until qualified teachers are appointed.
  * When a reviewer is confirmed, fill in their details (with their permission)
  * and set `status: 'confirmed'`.
  */

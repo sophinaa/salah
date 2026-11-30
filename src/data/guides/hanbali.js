@@ -1,7 +1,7 @@
 import { REVIEW } from '../review.js';
 
 /**
- * HANBALI prayer guide — stage-by-stage data.
+ * HANBALI prayer guide: stage-by-stage data.
  * Self-contained on purpose: do not import stage content from another school.
  * Schema documented in data/guides/hanafi.js.
  */
@@ -48,7 +48,7 @@ export default {
         { part: 'Raising the hands', term: 'Sunnah', category: 'sunnah' },
       ],
       notes: [],
-      differently: 'Descriptions of how high the hands are raised differ slightly between schools — from shoulder level to the earlobes.',
+      differently: 'Descriptions of how high the hands are raised differ slightly between schools, from shoulder level to the earlobes.',
       checkAgainst: ['hanbali-zad', 'hanbali-rawd'],
       reviewStatus: REVIEW.AWAITING,
     },
@@ -133,7 +133,7 @@ export default {
       differently: 'Hanafis and Malikis generally say Ameen quietly.',
       checkAgainst: ['hanbali-zad'],
       variants: {
-        quiet: { movement: ['After al-Fatihah, say “Amin” quietly — this is a quiet rak‘ah.'] },
+        quiet: { movement: ['After al-Fatihah, say “Amin” quietly: this is a quiet rak‘ah.'] },
       },
       reviewStatus: REVIEW.AWAITING,
     },
@@ -173,7 +173,7 @@ export default {
       title: 'Recitation in ruku‘',
       arabicName: 'تسبيح الركوع',
       pose: 'ruku',
-      movement: ['Stay still in ruku‘ and say the glorification — at least once, and preferably three times.'],
+      movement: ['Stay still in ruku‘ and say the glorification: at least once, and preferably three times.'],
       recitations: ['ruku'],
       rulings: [
         { part: 'Saying it once', term: 'Wajib', category: 'necessary' },
@@ -211,7 +211,7 @@ export default {
       pose: 'sujud',
       movement: [
         'Say “Allahu akbar” as you go down.',
-        'Place your knees, then your hands, then your forehead and nose — prostrating on the seven limbs.',
+        'Place your knees, then your hands, then your forehead and nose, prostrating on the seven limbs.',
         'Say the glorification at least once, preferably three times.',
       ],
       recitations: ['takbir', 'sujud'],

@@ -9,8 +9,17 @@ npm install
 npm run dev        # development server
 npm run build      # production build into dist/
 npm run preview    # serve the production build locally
-npm run check      # validates every content reference and builds every school's guide
+npm run check      # validates every content reference, every school's guide and the sprites
+npm test           # prayer-times tests (Dundee and Glasgow, summer and winter)
+npm run contrast   # WCAG AA contrast check for every theme
+npm run sprites    # regenerate src/sprites/sprites.js after editing a pose skeleton
+npm run icons      # regenerate the pixel-art app icons (assets/, public/icons/)
 ```
+
+**Native apps:** Android and iOS apps are built with Capacitor from the same code
+(`android/`, `ios/`, `capacitor.config.json`). See **docs/RELEASE.md** for building and
+publishing, **docs/STORE.md** for store listing and privacy answers, and
+`public/privacy.html` for the privacy policy.
 
 The app uses clean URLs (`/guide/fajr/3`), so when deploying, configure the host to serve `index.html` for unknown paths (the standard single-page-app fallback on Netlify, Vercel, Cloudflare Pages and similar).
 
@@ -42,19 +51,34 @@ public/
 src/styles.css           ← all styles; colours and fonts are tokens at the top
 ```
 
+## Design
+
+Pixel-art identity: four themes (Mint, Midnight, Sand, Dusk) plus Auto, all colours as
+tokens at the top of `src/styles.css`; Pixelify Sans for headings, labels and numbers only,
+Inter for text, Amiri for Arabic (all bundled, so they work offline); 16×16 pixel icons
+(`components/Icon.jsx`); 32×32 faceless prayer sprites (`src/sprites/`), chosen from each
+step's `pose` in the school data. A development-only page at `/sprites` shows every sprite
+in every theme.
+
+## Prayer times and qibla
+
+Calculated on the device with `adhan` (`src/times/`). Location is asked for only on a tap
+and stays on the device; a bundled city list is the alternative. Reminders are local
+notifications in the native app only.
+
 ## App behaviour
 
-- **Phones:** a top bar (back button + screen title) and a bottom tab bar — Home, Learn, Pray, Recite, Practise. The tab bar hides while a prayer is in progress. Settings and the madhhab picker open as bottom sheets. Swipe left/right to move between prayer steps.
+- **Phones:** a top bar (back button + screen title) and a bottom tab bar: Home, Learn, Pray, Recite, Practise. The tab bar hides while a prayer is in progress. Settings and the madhhab picker open as bottom sheets. Swipe left/right to move between prayer steps.
 - **Larger screens (≥900px):** a left sidebar replaces the tabs.
 - **Installable and offline:** in production the site registers `public/sw.js`, so it can be added to a phone's home screen and keeps working offline once visited. When you deploy changes to the service worker's caching, bump `VERSION` in `sw.js`. Page and asset updates are picked up automatically.
 
 ## Interactive features
 
-- **Moving figures** — each pose is a skeleton of joints (`components/Figure.jsx`), drawn as a modest, faceless man in a thobe using flat (matte) shapes, so he moves smoothly between positions in the guide, with a “Replay movement” button.
-- **Home prayer scene** (`components/PrayerScene.jsx`) — a large figure and eight position thumbnails. It plays by itself; tapping a thumbnail, the arrows, swiping or the arrow keys shows a position, and autoplay resumes after 5 seconds. With a school chosen it shows that school's pose and instruction and links to that step of the guide.
-- **Step strip** — each prayer step shows the whole prayer as a row of small figures, so upcoming steps are always visible.
-- **Memorise mode** — every recitation can hide its Arabic so learners recall it line by line, then mark it “I knew it” or “Still learning”.
-- **Practise** (`/practise`) — four games: put the positions in order, name the position, where is this recited, and know the differences. They introduce no new religious content: questions are built from the selected school's guide data and the comparison data, and `npm run check` validates them for every school.
+- **Moving figures**: each pose is a skeleton of joints (`components/Figure.jsx`), drawn as a modest, faceless man in a thobe using flat (matte) shapes, so he moves smoothly between positions in the guide, with a “Replay movement” button.
+- **Home prayer scene** (`components/PrayerScene.jsx`): a large figure and eight position thumbnails. It plays by itself; tapping a thumbnail, the arrows, swiping or the arrow keys shows a position, and autoplay resumes after 5 seconds. With a school chosen it shows that school's pose and instruction and links to that step of the guide.
+- **Step strip**: each prayer step shows the whole prayer as a row of small figures, so upcoming steps are always visible.
+- **Memorise mode**: every recitation can hide its Arabic so learners recall it line by line, then mark it “I knew it” or “Still learning”.
+- **Practise** (`/practise`): four games: put the positions in order, name the position, where is this recited, and know the differences. They introduce no new religious content: questions are built from the selected school's guide data and the comparison data, and `npm run check` validates them for every school.
 - All animation respects the reduced-motion setting (the site's toggle and the device setting). Progress and best scores are stored only in the browser.
 
 ## Content review workflow

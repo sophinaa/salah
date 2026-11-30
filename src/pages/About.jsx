@@ -12,7 +12,7 @@ export default function About() {
         <h2>Our approach</h2>
         <ul>
           <li>We present all four Sunni schools respectfully, and do not suggest that one is more correct than another.</li>
-          <li>We encourage you to learn and practise <strong>one</strong> school consistently — usually the one taught by your family, local mosque or a trusted teacher — rather than combining whichever rulings seem easiest.</li>
+          <li>We encourage you to learn and practise <strong>one</strong> school consistently (usually the one taught by your family, local mosque or a trusted teacher) rather than combining whichever rulings seem easiest.</li>
           <li>Each school’s prayer guide is stored in its own data file, so rulings from different schools are never mixed in one guide.</li>
           <li>Accuracy matters more than features. Anything not yet checked by a qualified scholar is labelled <em>“Awaiting scholarly review”</em> and is not presented as a definite ruling.</li>
         </ul>

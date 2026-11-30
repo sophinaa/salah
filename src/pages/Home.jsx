@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { Icon } from '../components/Icon.jsx';
 import { PrayerScene } from '../components/PrayerScene.jsx';
+import { PrayerTimesCard } from '../components/PrayerTimesCard.jsx';
 import { JourneyList, useJourney } from '../components/Journey.jsx';
 import { useTitle } from '../hooks.js';
 
@@ -16,6 +17,7 @@ export default function Home() {
 
   return (
     <div className="container home">
+      <PrayerTimesCard />
       <header className="home-intro">
         <p className="greeting">As-salamu ‘alaykum</p>
         <h1 id="page-title" tabIndex={-1}>

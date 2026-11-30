@@ -1,7 +1,7 @@
 import { REVIEW } from '../review.js';
 
 /**
- * SHAFI‘I prayer guide — stage-by-stage data.
+ * SHAFI‘I prayer guide: stage-by-stage data.
  * Self-contained on purpose: do not import stage content from another school.
  * Schema documented in data/guides/hanafi.js.
  */
@@ -17,7 +17,7 @@ export default {
       pose: 'standing',
       movement: [
         'Stand calmly in a clean place.',
-        'In your heart, intend the specific prayer — for example, “the obligatory Fajr prayer” — at the same time as the opening takbir.',
+        'In your heart, intend the specific prayer (for example, “the obligatory Fajr prayer”) at the same time as the opening takbir.',
       ],
       recitations: [],
       rulings: [{ part: 'Intention', term: 'Rukn', category: 'obligatory' }],
@@ -52,7 +52,7 @@ export default {
         { part: 'Raising the hands', term: 'Sunnah', category: 'sunnah' },
       ],
       notes: [],
-      differently: 'Descriptions of how high the hands are raised differ slightly between schools — from shoulder level to the earlobes.',
+      differently: 'Descriptions of how high the hands are raised differ slightly between schools, from shoulder level to the earlobes.',
       checkAgainst: ['shafii-minhaj', 'shafii-umdah'],
       reviewStatus: REVIEW.AWAITING,
     },
@@ -96,7 +96,7 @@ export default {
       recitations: ['taawwudh', 'basmalah'],
       rulings: [
         { part: 'Ta‘awwudh (quietly)', term: 'Sunnah', category: 'sunnah' },
-        { part: 'Basmalah — a verse of al-Fatihah', term: 'Rukn (as part of al-Fatihah)', category: 'obligatory' },
+        { part: 'Basmalah: a verse of al-Fatihah', term: 'Rukn (as part of al-Fatihah)', category: 'obligatory' },
       ],
       notes: [],
       differently:
@@ -134,7 +134,7 @@ export default {
       differently: 'Hanafis and Malikis generally say Ameen quietly.',
       checkAgainst: ['shafii-minhaj', 'shafii-umdah'],
       variants: {
-        quiet: { movement: ['After al-Fatihah, say “Amin” quietly — this is a quiet rak‘ah.'] },
+        quiet: { movement: ['After al-Fatihah, say “Amin” quietly: this is a quiet rak‘ah.'] },
       },
       reviewStatus: REVIEW.AWAITING,
     },
@@ -218,7 +218,7 @@ export default {
       rulings: [{ part: 'Qunut in Fajr', term: 'Sunnah (ab‘ad)', category: 'sunnah' }],
       notes: ['In the Shafi‘i school, if it is left out, a prostration of forgetfulness (sujud al-sahw) is recommended. Awaiting scholarly review.'],
       differently:
-        'Malikis recite qunut before ruku‘. Hanafis and Hanbalis do not recite it regularly in Fajr, except — in the Hanbali school — at times of communal calamity.',
+        'Malikis recite qunut before ruku‘. Hanafis and Hanbalis do not recite it regularly in Fajr, except (in the Hanbali school) at times of communal calamity.',
       checkAgainst: ['shafii-minhaj', 'shafii-umdah'],
       reviewStatus: REVIEW.AWAITING,
     },

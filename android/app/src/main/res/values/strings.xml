@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Pray With Understanding</string>
+    <string name="title_activity_main">Pray With Understanding</string>
+    <string name="package_name">uk.praywithunderstanding.app</string>
+    <string name="custom_url_scheme">uk.praywithunderstanding.app</string>
+</resources>

@@ -1,10 +1,11 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { native } from './native.js';
 import { usePrefs } from './state/prefs.jsx';
 import { useNavigate } from 'react-router';
 
 export function useTitle(title) {
   useEffect(() => {
-    document.title = title ? `${title} · Pray With Understanding` : 'Pray With Understanding — Learn to pray with understanding';
+    document.title = title ? `${title} · Pray With Understanding` : 'Pray With Understanding: learn to pray with understanding';
   }, [title]);
 }
 
@@ -87,3 +88,30 @@ export const haptic = (pattern = 10) => {
     /* not supported */
   }
 };
+
+/** The current time, refreshed every `ms` (default 30 s) and when the app comes back into view. */
+export function useNow(ms = 30000) {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const tick = () => setNow(new Date());
+    const t = setInterval(tick, ms);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, [ms]);
+  return now;
+}
+
+/** A light haptic tap when `value` changes (native app only; not on first render). */
+export function useTapOnChange(value) {
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    native.tap();
+  }, [value]);
+}
