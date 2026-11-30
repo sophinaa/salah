@@ -4,7 +4,7 @@ import { RECITATIONS } from '../data/recitations.js';
 import { Icon } from '../components/Icon.jsx';
 import { Figure, poseLabel } from '../components/Figure.jsx';
 import { usePrefs } from '../state/prefs.jsx';
-import { useStepKeys, useSwipe, useTitle } from '../hooks.js';
+import { useStepKeys, useSwipe, useTapOnChange, useTitle } from '../hooks.js';
 import { stepHref, stepRecitations, useGuideRoute } from './Guide.jsx';
 
 const PRAYER_MODE_NOTE = 'This learning mode is intended for practice. Once you know the prayer, avoid relying on a screen during salah.';
@@ -20,6 +20,7 @@ export default function PrayerMode() {
   const swipeRef = useRef(null);
   useSwipe(swipeRef, { prev, next });
   useTitle(route ? `Prayer Mode · ${route.step.title}` : 'Prayer Mode');
+  useTapOnChange(route?.n);
 
   useEffect(() => {
     document.body.classList.add('immersive');

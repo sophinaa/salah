@@ -419,30 +419,35 @@ export function Icon({ name }) {
   );
 }
 
-/** Eight-pointed star in pixels (two overlapping squares), used as the logo mark. */
+/**
+ * Eight-pointed star in pixels (two overlapping squares, one turned 45°), used as the
+ * logo mark. '#' = the mark's colour, 'o' = the gold centre, '-' = a gap.
+ */
 const STAR = [
+  '................',
   '.......##.......',
   '......####......',
-  '..############..',
-  '..##........##..',
-  '..#..........#..',
-  '.##..........##.',
-  '##............##',
-  '#......##......#',
-  '#......##......#',
-  '##............##',
-  '.##..........##.',
-  '..#..........#..',
-  '..##........##..',
-  '..############..',
+  '...##########...',
+  '...##########...',
+  '...####--####...',
+  '..####-##-####..',
+  '.####-#oo#-####.',
+  '.####-#oo#-####.',
+  '..####-##-####..',
+  '...####--####...',
+  '...##########...',
+  '...##########...',
   '......####......',
   '.......##.......',
+  '................',
 ];
 const STAR_RECTS = rectsFor(STAR);
+const STAR_CENTRE = rectsFor(STAR.map((r) => r.replace(/[#-]/g, '.').replace(/o/g, '#')));
 export function StarMark({ className = 'star-mark' }) {
   return (
     <svg className={className} viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="currentColor" shapeRendering="crispEdges">
       {STAR_RECTS}
+      <g className="star-centre">{STAR_CENTRE}</g>
     </svg>
   );
 }

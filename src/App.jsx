@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, Outlet, Route, Routes, useLocation } from 'react-router';
 import { Sidebar, TopBar, TabBar, useMeta, useTransition } from './components/AppShell.jsx';
 import { PickerDialog, SettingsDialog } from './components/Dialogs.jsx';
+import { ReminderSync } from './components/NotificationSettings.jsx';
 import { PageHead } from './components/common.jsx';
 import { useUI } from './state/ui.jsx';
 import { useTitle } from './hooks.js';
@@ -141,6 +142,7 @@ export default function App() {
       </Routes>
       <SettingsDialog />
       <PickerDialog />
+      <ReminderSync />
     </>
   );
 }

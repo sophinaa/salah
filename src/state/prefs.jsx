@@ -1,7 +1,10 @@
 /**
- * User preferences, persisted in localStorage. No account, no server.
+ * User preferences, saved only on this device (see state/storage.js). No account, no server.
  */
 import { DEFAULT_TIMES } from '../times/compute.js';
+import { storage } from './storage.js';
+import { DEFAULT_REMINDERS } from '../times/reminders.js';
+import { native } from '../native.js';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 
 const KEY = 'pwu:prefs:v1';
@@ -23,6 +26,7 @@ const DEFAULTS = {
   seen: {}, // pages visited on the learning path, e.g. { madhhabs: true, compare: true }
   place: null, // { name, country, lat, lng, tz, source: 'device' | 'city' }: stored only on this device
   times: DEFAULT_TIMES, // calculation settings: see src/times/compute.js
+  reminders: DEFAULT_REMINDERS, // prayer reminders (native app only): see src/times/reminders.js
 };
 
 const AR_SCALE = [0.85, 1, 1.2, 1.45, 1.75];
@@ -45,10 +49,11 @@ export const resolveTheme = (pref, systemDark) => {
 
 function load() {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = storage.getItem(KEY);
     const p = raw ? { ...DEFAULTS, ...JSON.parse(raw) } : { ...DEFAULTS };
     if (LEGACY_THEME[p.theme]) p.theme = LEGACY_THEME[p.theme]; // one-time move from the old light/dark setting
     p.times = { ...DEFAULT_TIMES, ...p.times, adjust: { ...DEFAULT_TIMES.adjust, ...p.times?.adjust } };
+    p.reminders = { ...DEFAULT_REMINDERS, ...p.reminders, on: { ...DEFAULT_REMINDERS.on, ...p.reminders?.on } };
     return p;
   } catch {
     return { ...DEFAULTS };
@@ -68,11 +73,7 @@ export function PrefsProvider({ children }) {
   const systemDark = useSyncExternalStore(subscribeDark, () => darkQuery.matches);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(prefs));
-    } catch {
-      /* storage unavailable (private mode): preferences last for this session only */
-    }
+    storage.setItem(KEY, JSON.stringify(prefs));
   }, [prefs]);
 
   // Reflect preferences onto <html> so CSS can respond.
@@ -83,7 +84,9 @@ export function PrefsProvider({ children }) {
     root.dataset.text = prefs.textSize;
     root.dataset.motion = prefs.reduceMotion ? 'reduce' : 'auto';
     root.style.setProperty('--ar-scale', AR_SCALE[prefs.arabicSize] ?? 1.2);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEMES.find((t) => t.id === theme)?.color);
+    const t = THEMES.find((x) => x.id === theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t?.color);
+    native.setStatusBar(t?.dark, t?.color);
   }, [prefs.theme, prefs.textSize, prefs.reduceMotion, prefs.arabicSize, systemDark]);
 
   const update = useCallback(

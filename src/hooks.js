@@ -1,4 +1,5 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { native } from './native.js';
 import { usePrefs } from './state/prefs.jsx';
 import { useNavigate } from 'react-router';
 
@@ -101,4 +102,16 @@ export function useNow(ms = 30000) {
     };
   }, [ms]);
   return now;
+}
+
+/** A light haptic tap when `value` changes (native app only; not on first render). */
+export function useTapOnChange(value) {
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    native.tap();
+  }, [value]);
 }

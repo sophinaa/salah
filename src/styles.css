@@ -1393,3 +1393,4 @@ h1 { line-height: 1.1; }
 .adjust-list li { grid-template-columns: minmax(0, 1fr) 48px minmax(3.5rem, auto) 48px; }
 .step-strip-wrap, .step-strip { min-width: 0; max-width: 100%; }
 .guide { min-width: 0; overflow-x: clip; }
+.star-centre { fill: var(--highlight); }

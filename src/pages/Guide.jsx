@@ -8,7 +8,7 @@ import { Figure, poseLabel } from '../components/Figure.jsx';
 import { PageHead, ReviewNote, RulingList, SourceStatus, RecitationCard, MadhhabChooser, madhhabName, NextStep } from '../components/common.jsx';
 import { usePrefs } from '../state/prefs.jsx';
 import { useUI } from '../state/ui.jsx';
-import { useMarkSeen, useReducedMotion, useStepKeys, useSwipe, useTitle } from '../hooks.js';
+import { useMarkSeen, useReducedMotion, useStepKeys, useSwipe, useTapOnChange, useTitle } from '../hooks.js';
 
 /** One dot per obligatory rak‘ah: filled where the recitation is generally aloud. */
 function RakahDots({ prayer }) {
@@ -362,6 +362,7 @@ export function GuideStep() {
   }, [route?.madhhab, route?.prayer.id, route?.n]); // eslint-disable-line react-hooks/exhaustive-deps
   const sections = useMemo(() => (route ? prayerSections(route.steps, route.prayer) : []), [route?.steps, route?.prayer]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useTapOnChange(route?.n);
   if (!route) return <Navigate replace to="/guide" />;
   const { madhhab, prayer, steps, n, step } = route;
   const total = steps.length;
