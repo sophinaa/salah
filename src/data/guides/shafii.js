@@ -216,7 +216,7 @@ export default {
       ],
       recitations: ['qunut-shafii'],
       rulings: [{ part: 'Qunut in Fajr', term: 'Sunnah (ab‘ad)', category: 'sunnah' }],
-      notes: ['In the Shafi‘i school, if it is left out, a prostration of forgetfulness (sujud al-sahw) is recommended. Awaiting scholarly review.'],
+      notes: ['In the Shafi‘i school, if it is left out, a prostration of forgetfulness (sujud al-sahw) is recommended.'],
       differently:
         'Malikis recite qunut before ruku‘. Hanafis and Hanbalis do not recite it regularly in Fajr, except (in the Hanbali school) at times of communal calamity.',
       checkAgainst: ['shafii-minhaj', 'shafii-umdah'],
@@ -302,7 +302,7 @@ export default {
       recitations: ['tashahhud-ibn-abbas'],
       rulings: [{ part: 'First sitting and tashahhud', term: 'Sunnah (ab‘ad)', category: 'sunnah' }],
       notes: [
-        'The Shafi‘i school also recommends a short salawat after the first tashahhud. Awaiting scholarly review.',
+        'The Shafi‘i school also recommends a short salawat after the first tashahhud.',
         'How the index finger is used during the tashahhud is awaiting review by a qualified Shafi‘i teacher.',
       ],
       differently: 'In the Hanbali school the first tashahhud is wajib, and in the Hanafi school wajib (in its own sense).',

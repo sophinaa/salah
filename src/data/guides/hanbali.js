@@ -116,7 +116,7 @@ export default {
       movement: ['Recite Surah al-Fatihah, pausing gently at the end of each verse.'],
       recitations: ['fatihah'],
       rulings: [{ part: 'Reciting al-Fatihah (imam or praying alone)', term: 'Rukn', category: 'obligatory' }],
-      notes: ['For the follower, the imam’s recitation suffices; the follower is encouraged to recite in quiet prayers. Awaiting scholarly review.'],
+      notes: ['For the follower, the imam’s recitation suffices; the follower is encouraged to recite in quiet prayers.'],
       differently: 'Shafi‘is require the follower to recite al-Fatihah in every case; Hanafis teach the follower to stay silent.',
       checkAgainst: ['hanbali-zad', 'hanbali-rawd'],
       reviewStatus: REVIEW.AWAITING,

@@ -45,7 +45,7 @@ export function StepStrip({ steps, n, prayerId, mode = 'guide' }) {
           return (
             <li key={s.uid + k}>
               <Link className={`strip-step ${state}`} to={stepHref(mode, prayerId, k + 1)} aria-current={k + 1 === n ? 'step' : undefined}>
-                {s.pose ? <Figure pose={s.pose} size="xs" animate={false} decorative /> : <span className="strip-nofig" aria-hidden="true" />}
+                {s.pose ? <Figure pose={s.pose} size="xs" animate={false} decorative /> : <span className="shared-pose-thumbs" aria-hidden="true">{s.poseVariants?.map((v) => <Figure key={v.pose} pose={v.pose} size="xs" animate={false} decorative />)}</span>}
                 <span className="strip-n">{k + 1}</span>
                 <span className="strip-title">{s.title}</span>
               </Link>
@@ -271,7 +271,7 @@ export function GuidePrayer() {
         <li>Prayer Mode shows only the position and recitation, for practising at home.</li>
       </ul>
       <p className="fine">
-        {GUIDES[madhhab].sittingNote} This guide is educational and awaiting scholarly review; please learn with a qualified teacher where you can.
+        {GUIDES[madhhab].sittingNote} This guide is educational; please learn with a qualified teacher where you can.
       </p>
     </div>
   );

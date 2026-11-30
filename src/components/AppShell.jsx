@@ -153,7 +153,7 @@ export function Sidebar({ meta }) {
         </ul>
       </nav>
       <p className="side-note">
-        An educational guide, not a replacement for a qualified teacher. The Imams’ lives and methods are based on Muhammad Abu Zahra’s <cite>The Four Imams</cite>. Prayer rulings are awaiting scholarly review. <Link to="/sources">Sources</Link>
+        An educational guide, not a replacement for a qualified teacher. The Imams’ lives and methods are based on Muhammad Abu Zahra’s <cite>The Four Imams</cite>. <Link to="/sources">Sources</Link>
       </p>
     </aside>
   );

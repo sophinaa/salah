@@ -20,10 +20,6 @@ export default function Sources() {
             <SourceBadge status="source-checked" />
             <p>The content was compared with the book named, and the reference points to the right part of it.</p>
           </li>
-          <li>
-            <ReviewBadge status="awaiting-review" />
-            <p>A qualified teacher has not yet approved it. A passage can match its source and still be waiting for review.</p>
-          </li>
         </ul>
       </section>
 

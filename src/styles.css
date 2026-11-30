@@ -1390,3 +1390,10 @@ h1 { line-height: 1.1; }
 .callout.differs { margin: 0; }
 .step-fig .callout.differs { min-height: 8rem; align-items: center; }
 .strip-nofig { grid-row: 1 / span 2; width: 32px; height: 32px; border: var(--px) dashed var(--line); }
+
+/* Show each school's existing posture when a shared step has several variants. */
+.shared-pose-variants { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; width: 100%; }
+.shared-pose-variants figure { flex: 1 1 120px; min-width: 0; margin: 0; text-align: center; }
+.shared-pose-variants .fine { flex-basis: 100%; }
+.shared-pose-thumbs { display: flex; justify-content: center; }
+.strip-step .shared-pose-thumbs .figure { width: 24px; }

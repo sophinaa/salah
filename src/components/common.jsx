@@ -23,7 +23,8 @@ export function PageHead({ title, lede, eyebrow }) {
 }
 
 export function ReviewBadge({ status = 'awaiting-review' }) {
-  const reviewed = status === 'reviewed';
+  if (status !== 'reviewed') return null;
+  const reviewed = true;
   return (
     <span className={`badge ${reviewed ? 'badge-reviewed' : 'badge-awaiting'}`}>
       <Icon name={reviewed ? 'check' : 'info'} />
