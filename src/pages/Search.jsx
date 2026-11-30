@@ -4,7 +4,7 @@ import { MADHHABS } from '../data/madhhabs.js';
 import { IMAMS } from '../data/imams.js';
 import { COMPARISON_TOPICS } from '../data/comparison.js';
 import { FAQ } from '../data/faq.js';
-import { RECITATIONS } from '../data/recitations.js';
+import { VISIBLE_RECITATIONS } from '../data/recitations.js';
 import { buildSteps } from '../guide/builder.js';
 import { Icon } from '../components/Icon.jsx';
 import { PageHead, madhhabName } from '../components/common.jsx';
@@ -22,7 +22,7 @@ function buildIndex(selected) {
     items.push({ type: 'Comparison', title: t.title, text: [t.intro, ...Object.values(t.practices)].filter(Boolean).join(' '), to: `/compare?topic=${t.id}` })
   );
   FAQ.forEach((f) => items.push({ type: 'FAQ', title: f.q, text: f.a.join(' '), to: `/faq?q=${f.id}` }));
-  Object.values(RECITATIONS).forEach((r) =>
+  Object.values(VISIBLE_RECITATIONS).forEach((r) =>
     items.push({
       type: 'Recitation',
       title: r.title,

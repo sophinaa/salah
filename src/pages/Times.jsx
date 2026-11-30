@@ -33,7 +33,7 @@ function LocationPicker({ onDone }) {
       <div className="callout">
         <Icon name="info" />
         <p>
-          <strong>Why location?</strong> Prayer times and the qibla depend on where you are. Your location is used only on this device to work them out. It is never sent anywhere, and it is rounded to about 100 metres.
+          <strong>Why location?</strong> Prayer times and the qibla depend on where you are. Your location is used only on this device to work them out. It is never sent anywhere, and it is rounded to about 100 metres. Live location updates while the app is open; choose a city to stop using live location.
         </p>
       </div>
       <LocationButton onDone={onDone} />

@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router';
 import { Icon } from '../components/Icon.jsx';
 import { Figure } from '../components/Figure.jsx';
 import { PageHead, ReviewNote, MadhhabChooser, madhhabName } from '../components/common.jsx';
-import { RECITATIONS } from '../data/recitations.js';
+import { VISIBLE_RECITATIONS } from '../data/recitations.js';
 import { usePrefs } from '../state/prefs.jsx';
 import { useUI } from '../state/ui.jsx';
 import { haptic, useTitle } from '../hooks.js';
@@ -304,7 +304,7 @@ export default function Practise() {
   useTitle(game ? `Practise: ${game.title}` : 'Practise');
 
   const learned = Object.values(prefs.recitationStatus).filter((s) => s === 'learned').length;
-  const totalRecs = Object.values(RECITATIONS).filter((r) => r.lines).length;
+  const totalRecs = Object.values(VISIBLE_RECITATIONS).filter((r) => r.lines).length;
 
   if (!game) {
     return (

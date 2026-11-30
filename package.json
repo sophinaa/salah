@@ -12,7 +12,8 @@
     "contrast": "node scripts/contrast.mjs",
     "sprites": "node scripts/make-sprites.mjs",
     "test": "node --test tests/*.test.mjs",
-    "icons": "node scripts/make-icons.mjs"
+    "icons": "node scripts/make-icons.mjs",
+    "dev:phone": "PWU_HTTPS=1 vite --host"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
@@ -36,6 +37,7 @@
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^8.6.3",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "vite": "^8.4.0"
   }

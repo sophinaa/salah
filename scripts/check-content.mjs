@@ -85,6 +85,20 @@ dq.forEach((q) => Object.values(q.topic.practices).filter((t) => t === q.text).l
 Q.poseQuestions(99).forEach((q) => new Set(q.options.map((o) => o.id)).size !== 4 && err(`pose ${q.id}: duplicate options`));
 console.log(`  practice differences ${dq.length} · poses ${Q.poseQuestions(99).length}`);
 
+// Hidden recitations must not be reachable from anything the app shows.
+{
+  const { HIDDEN_RECITATIONS, RECITATION_GROUPS, VISIBLE_RECITATIONS } = await import('../src/data/recitations.js');
+  for (const id of HIDDEN_RECITATIONS) {
+    if (!RECITATIONS[id]) err(`hidden recitation ${id} does not exist`);
+    if (VISIBLE_RECITATIONS[id]) err(`hidden recitation ${id} is still visible`);
+    for (const m of MADHHABS) for (const p of PRAYERS.filter((x) => x.available)) {
+      if (buildSteps(m.id, p.id).some((s) => (s.recitations || []).includes(id))) err(`hidden recitation ${id} still used by ${m.id}/${p.id}`);
+    }
+  }
+  RECITATION_GROUPS.forEach((g) => Object.values(VISIBLE_RECITATIONS).some((r) => r.group === g) || err(`empty recitation group ${g}`));
+  console.log(`  recitations: ${Object.keys(VISIBLE_RECITATIONS).length} shown, ${HIDDEN_RECITATIONS.size} hidden, ${RECITATION_GROUPS.length} groups`);
+}
+
 // Shared steps (no school chosen): built only from what all four schools have in common.
 {
   const { buildSharedSteps } = await import('../src/guide/shared.js');

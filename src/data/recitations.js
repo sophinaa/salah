@@ -486,7 +486,7 @@ export const RECITATIONS = {
   },
 };
 
-export const RECITATION_GROUPS = [
+const ALL_GROUPS = [
   'Takbir and movement phrases',
   'Opening supplications',
   'Before al-Fatihah',
@@ -498,6 +498,19 @@ export const RECITATION_GROUPS = [
   'Ending the prayer',
   'Qunut',
 ];
+
+/**
+ * Recitations kept in this file but not shown anywhere in the app. The app is for
+ * absolute beginners, so the opening supplications are left out (the guide's opening
+ * step is hidden too: see HIDDEN_STAGES in guide/builder.js). Remove an id to show it again.
+ */
+export const HIDDEN_RECITATIONS = new Set(['istiftah-subhanaka', 'istiftah-wajjahtu']);
+
+/** The recitations the app shows. */
+export const VISIBLE_RECITATIONS = Object.fromEntries(Object.entries(RECITATIONS).filter(([id]) => !HIDDEN_RECITATIONS.has(id)));
+
+/** Groups on the Recite page, leaving out any group whose recitations are all hidden. */
+export const RECITATION_GROUPS = ALL_GROUPS.filter((g) => Object.values(VISIBLE_RECITATIONS).some((r) => r.group === g));
 
 /** Short surahs offered as choices at the "additional surah" step. */
 export const SHORT_SURAH_CHOICES = ['ikhlas', 'kawthar', 'asr', 'falaq', 'nas'];

@@ -1,6 +1,7 @@
 /**
  * User preferences, saved only on this device (see state/storage.js). No account, no server.
  */
+import { watchDevice } from '../times/location.js';
 import { DEFAULT_TIMES } from '../times/compute.js';
 import { storage } from './storage.js';
 import { DEFAULT_REMINDERS } from '../times/reminders.js';
@@ -93,6 +94,24 @@ export function PrefsProvider({ children }) {
     (patch) => setPrefs((p) => ({ ...p, ...(typeof patch === 'function' ? patch(p) : patch) })),
     []
   );
+
+  useEffect(() => {
+    if (prefs.place?.source !== 'device') return;
+    let stop;
+    let active = true;
+    const follow = () => {
+      stop?.();
+      stop = undefined;
+      if (document.visibilityState === 'hidden') return;
+      stop = watchDevice((place) => update((p) => {
+        if (!active || p.place?.source !== 'device' || (p.place.lat === place.lat && p.place.lng === place.lng && p.place.tz === place.tz)) return {};
+        return { place };
+      }), () => { /* Keep the last location; the location button allows a retry. */ });
+    };
+    follow();
+    document.addEventListener('visibilitychange', follow);
+    return () => { active = false; stop?.(); document.removeEventListener('visibilitychange', follow); };
+  }, [prefs.place?.source, update]);
 
   const value = useMemo(() => {
     const same = (b, m, p, u) => b.madhhab === m && b.prayer === p && b.uid === u;

@@ -1,12 +1,12 @@
 import { Link, useSearchParams } from 'react-router';
-import { RECITATIONS, RECITATION_GROUPS } from '../data/recitations.js';
+import { VISIBLE_RECITATIONS, RECITATION_GROUPS } from '../data/recitations.js';
 import { Icon } from '../components/Icon.jsx';
 import { PageHead, RecitationCard, NextStep } from '../components/common.jsx';
 import { Toggle } from '../components/Dialogs.jsx';
 import { usePrefs } from '../state/prefs.jsx';
 import { useTitle } from '../hooks.js';
 
-const idsIn = (g) => Object.keys(RECITATIONS).filter((id) => RECITATIONS[id].group === g);
+const idsIn = (g) => Object.keys(VISIBLE_RECITATIONS).filter((id) => VISIBLE_RECITATIONS[id].group === g);
 const groupHref = (g) => `/recitations?group=${encodeURIComponent(g)}`;
 
 function ReadingBar() {

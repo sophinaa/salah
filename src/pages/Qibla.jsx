@@ -6,53 +6,63 @@ import { usePrefs } from '../state/prefs.jsx';
 import { useTitle } from '../hooks.js';
 import { qiblaBearing } from '../times/compute.js';
 
+import { LocationButton } from '../components/LocationButton.jsx';
+import { compassHeading } from '../times/compass.js';
+
 const POINTS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 const pointOf = (deg) => POINTS[Math.round(deg / 45) % 8];
 
 /**
  * Compass heading from the device, if it has a compass. iOS needs permission,
  * which can only be asked for from a tap, so `start` is called from a button.
- * Returns { heading, status }: status is 'idle' | 'live' | 'denied' | 'unsupported'.
+ * Returns { heading, status }: status is 'idle' | 'waiting' | 'live' | 'denied' | 'unsupported'.
  */
 function useHeading() {
   const [heading, setHeading] = useState(null);
   const [status, setStatus] = useState('idle');
   const got = useRef(false);
+  const generation = useRef(0);
 
   const listen = () => {
     const onOrient = (e) => {
       // iOS gives the compass heading directly; elsewhere an absolute alpha counts clockwise from north the other way.
-      const h = typeof e.webkitCompassHeading === 'number' ? e.webkitCompassHeading : e.absolute && e.alpha != null ? 360 - e.alpha : null;
+      const h = compassHeading(e, window.screen?.orientation?.angle ?? window.orientation ?? 0);
       if (h == null) return;
       got.current = true;
       setHeading((h + 360) % 360);
       setStatus('live');
     };
-    const type = 'ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation';
-    window.addEventListener(type, onOrient);
+    window.addEventListener('deviceorientationabsolute', onOrient);
+    window.addEventListener('deviceorientation', onOrient);
     // If no compass reading arrives, the device has no usable compass here.
-    const t = setTimeout(() => !got.current && setStatus('unsupported'), 2500);
+    const t = setTimeout(() => !got.current && setStatus('unsupported'), 8000);
     return () => {
-      window.removeEventListener(type, onOrient);
+      window.removeEventListener('deviceorientationabsolute', onOrient);
+      window.removeEventListener('deviceorientation', onOrient);
       clearTimeout(t);
     };
   };
 
   const stop = useRef(null);
-  useEffect(() => () => stop.current?.(), []);
+  useEffect(() => () => { generation.current++; stop.current?.(); }, []);
 
   const start = async () => {
-    if (!('DeviceOrientationEvent' in window)) return setStatus('unsupported');
+    const attempt = ++generation.current;
+    stop.current?.();
+    got.current = false;
+    setHeading(null);
+    if (!('DeviceOrientationEvent' in window) || !window.isSecureContext) return setStatus('unsupported');
+    setStatus('waiting');
     try {
       if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-        const r = await DeviceOrientationEvent.requestPermission();
+        const r = await DeviceOrientationEvent.requestPermission(true);
+        if (attempt !== generation.current) return;
         if (r !== 'granted') return setStatus('denied');
       }
       stop.current?.();
       stop.current = listen();
-      setStatus('live');
     } catch {
-      setStatus('denied');
+      if (attempt === generation.current) setStatus('denied');
     }
   };
   return { heading, status, start };
@@ -89,13 +99,21 @@ export default function Qibla() {
   const { heading, status, start } = useHeading();
   const place = prefs.place;
 
+  // Live compass straight away where no permission is needed (Android, most browsers).
+  // iPhones ask for permission, which Apple only allows from a tap on "Use the compass".
+  useEffect(() => {
+    const needsTap = typeof window.DeviceOrientationEvent?.requestPermission === 'function';
+    if (place && !needsTap && window.isSecureContext) start();
+  }, [place?.lat, place?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
+
   if (!place) {
     return (
       <div className="container narrow">
         <PageHead title="Qibla" lede="The direction of the Ka‘bah in Makkah from where you are." />
         <p>To work out the qibla, first set your location.</p>
-        <Link className="btn btn-primary" to="/times">
-          Set your location <Icon name="next" />
+        <LocationButton />
+        <Link className="btn btn-secondary" to="/times">
+          Choose a city <Icon name="next" />
         </Link>
       </div>
     );
@@ -105,7 +123,7 @@ export default function Qibla() {
   const turn = heading == null ? null : ((bearing - heading + 540) % 360) - 180; // −180…180
   return (
     <div className="container narrow qibla-page">
-      <PageHead title="Qibla" lede={`From ${place.name}: the direction of the Ka‘bah in Makkah.`} />
+      <PageHead title="Qibla" lede={`${place.source === 'device' ? 'From where you are' : `From ${place.name}`}: the direction of the Ka‘bah in Makkah.`} />
       <p className="qibla-bearing">
         <span className="qibla-deg">{Math.round(bearing)}°</span> from north ({pointOf(bearing)})
       </p>
@@ -122,7 +140,7 @@ export default function Qibla() {
         {status === 'live' && heading != null && (
           <p className="qibla-turn">{Math.abs(turn) <= 5 ? 'You are facing the qibla.' : `Turn ${turn > 0 ? 'right' : 'left'} about ${Math.abs(Math.round(turn))}°.`}</p>
         )}
-        {status === 'live' && heading == null && <p>Waiting for the compass…</p>}
+        {status === 'waiting' && <p>Waiting for the compass… Hold your phone flat.</p>}
         {(status === 'unsupported' || status === 'denied') && (
           <div className="callout">
             <Icon name="info" />
@@ -131,6 +149,9 @@ export default function Qibla() {
               Use the bearing above with a separate compass: face <strong>{Math.round(bearing)}°</strong> from north ({pointOf(bearing)}).
             </p>
           </div>
+        )}
+        {(status === 'unsupported' || status === 'denied') && (
+          <button type="button" className="btn btn-secondary" onClick={start}>Try compass again</button>
         )}
       </div>
       <p className="fine qibla-hint">
