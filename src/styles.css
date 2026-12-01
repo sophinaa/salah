@@ -1288,8 +1288,13 @@ h1 { line-height: 1.1; }
 /* A movement: five frames side by side, stepped through like a game sprite */
 .sp-strip { animation: sprite-move 520ms steps(5, jump-none) forwards; }
 @keyframes sprite-move { from { transform: translateX(0); } to { transform: translateX(-128px); } }
+/* Eight frames, when the movement passes through a middle pose (e.g. hands raised) */
+.sp-strip-long { animation: sprite-move-long 900ms steps(8, jump-none) forwards; }
+@keyframes sprite-move-long { from { transform: translateX(0); } to { transform: translateX(-224px); } }
 @media (prefers-reduced-motion: reduce) { .sp-strip { animation: none; transform: translateX(-128px); } }
 [data-motion='reduce'] .sp-strip { animation: none; transform: translateX(-128px); }
+@media (prefers-reduced-motion: reduce) { .sp-strip-long { transform: translateX(-224px); } }
+[data-motion='reduce'] .sp-strip-long { transform: translateX(-224px); }
 
 /* Sizes are whole multiples of 32px, so every sprite pixel is the same size */
 .figure-lg { max-width: 288px; }

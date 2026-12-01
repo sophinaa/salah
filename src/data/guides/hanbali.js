@@ -189,6 +189,8 @@ export default {
       title: 'Rising from ruku‘',
       arabicName: 'الرفع من الركوع',
       pose: 'sides',
+      // Hands are raised while rising, then lowered: the movement passes through this pose.
+      via: 'takbir',
       movement: [
         'Rise while raising your hands to shoulder level, saying “Sami‘allahu liman hamidah”.',
         'Once upright, say “Rabbana wa lakal-hamd”.',

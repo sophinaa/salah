@@ -42,20 +42,30 @@ function paths(grid, dx = 0) {
 const spriteOf = (pose) => SPRITES[pose] || SPRITES.standing;
 const FRAMES = [0.25, 0.5, 0.75];
 
-/** The frames for a move from one pose to another: start, three in-betweens, end. */
-function framesBetween(from, to) {
-  const a = (POSES[from] || POSES.standing).j, b = (POSES[to] || POSES.standing).j;
-  return [spriteOf(from), ...FRAMES.map((t) => rasterize(mixJoints(a, b, t))), spriteOf(to)];
+const joints = (pose) => (POSES[pose] || POSES.standing).j;
+const between = (a, b, ts) => ts.map((t) => rasterize(mixJoints(joints(a), joints(b), t)));
+
+/**
+ * The frames for a move from one pose to another: start, three in-betweens, end.
+ * With `via` (e.g. hands raised while rising from ruku‘), the figure passes through
+ * that pose on the way: eight frames instead of five.
+ */
+function framesBetween(from, to, via) {
+  if (via && via !== from && via !== to) {
+    return [spriteOf(from), ...between(from, via, [0.33, 0.67]), spriteOf(via), spriteOf(via), ...between(via, to, [0.33, 0.67]), spriteOf(to)];
+  }
+  return [spriteOf(from), ...between(from, to, FRAMES), spriteOf(to)];
 }
 
 /**
  * @param pose      pose id from the step data
  * @param label     accessible name (defaults to the pose description)
  * @param from      pose to move from when `replay` changes
+ * @param via       optional pose passed through during the movement
  * @param replay    change this value to replay the movement
  * @param animate   false renders a still sprite (e.g. thumbnails)
  */
-export function Figure({ pose, size = 'md', decorative = false, label, from, replay, animate = true }) {
+export function Figure({ pose, size = 'md', decorative = false, label, from, via, replay, animate = true }) {
   const reduce = useReducedMotion();
   const p = POSES[pose] || POSES.standing;
   const name = label || p.label;
@@ -71,7 +81,7 @@ export function Figure({ pose, size = 'md', decorative = false, label, from, rep
     if (was !== pose) setMove({ from: was, to: pose, key: `${was}>${pose}` });
   }, [pose, replay]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const frames = useMemo(() => (move ? framesBetween(move.from, move.to) : null), [move]);
+  const frames = useMemo(() => (move ? framesBetween(move.from, move.to, via) : null), [move]); // eslint-disable-line react-hooks/exhaustive-deps
   const text = (p.accents || []).filter((a) => a.text);
 
   return (
@@ -83,7 +93,7 @@ export function Figure({ pose, size = 'md', decorative = false, label, from, rep
     >
       {!decorative && <title>{name}</title>}
       {frames ? (
-        <g key={move.key} className="sp-strip" onAnimationEnd={() => setMove(null)}>
+        <g key={move.key} className={frames.length > 5 ? 'sp-strip sp-strip-long' : 'sp-strip'} onAnimationEnd={() => setMove(null)}>
           {frames.map((g, i) => paths(g, i * SIZE))}
         </g>
       ) : (
